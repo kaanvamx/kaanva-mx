@@ -14,8 +14,7 @@ import {
   X,
 } from "lucide-react";
 import ContactForm from "./ContactForm";
-
-const WA_BASE = "https://wa.me/" + "529531285659";
+import { getWhatsAppUrl } from "../utils/whatsapp";
 
 const AUDIT_PILLARS = [
   {
@@ -109,6 +108,7 @@ export default function AuditPlansFooter({
               );
             })}
           </div>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={activePillar.id}
@@ -165,13 +165,9 @@ export default function AuditPlansFooter({
 
               <div className="pt-3">
                 <a
-                  href={
-                    WA_BASE +
-                    "?text=" +
-                    encodeURIComponent(
-                      "Hola KAANVA, quiero solicitar mi Diagnóstico Ejecutivo de 5 Días ($3,500 MXN) ahora."
-                    )
-                  }
+                  href={getWhatsAppUrl(
+                    "Hola KAANVA, quiero solicitar mi Diagnóstico Ejecutivo de 5 Días ($3,500 MXN) ahora."
+                  )}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors"
@@ -184,7 +180,6 @@ export default function AuditPlansFooter({
           </motion.div>
         </div>
       </section>
-
       {/* 5.- PLANES */}
       <section id="planes" className="py-20 px-6 border-t border-[#404744]/10">
         <div className="max-w-6xl mx-auto">
@@ -230,10 +225,12 @@ export default function AuditPlansFooter({
                     {plan.level}
                   </span>
                   <h3 className="font-serif text-3xl font-semibold mt-2">{plan.name}</h3>
-                  <div className="font-serif text-2xl font-bold mt-4">{plan.price}</div>
+                  {plan.price && (
+                    <div className="font-serif text-2xl font-bold mt-4">{plan.price}</div>
+                  )}
                   <p
-                    className={`text-xs mt-1 ${
-                      plan.featured ? "text-[#F4F1E9]/80" : "text-[#404744]/65"
+                    className={`text-xs ${plan.price ? "mt-1" : "mt-4 font-semibold"} ${
+                      plan.featured ? "text-[#F4F1E9]/85" : "text-[#404744]/70"
                     }`}
                   >
                     {plan.billing}
@@ -248,7 +245,7 @@ export default function AuditPlansFooter({
                 </div>
 
                 <a
-                  href={WA_BASE + "?text=" + encodeURIComponent(plan.wa)}
+                  href={getWhatsAppUrl(plan.wa)}
                   target="_blank"
                   rel="noreferrer"
                   className={`mt-8 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-medium transition-colors ${
@@ -265,6 +262,7 @@ export default function AuditPlansFooter({
           </div>
         </div>
       </section>
+
       {/* 6.- CONTACTO */}
       <section id="contacto" className="py-24 px-6 border-t border-[#404744]/10">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-10 items-start">
@@ -285,11 +283,11 @@ export default function AuditPlansFooter({
 
             <div className="cantera-block rounded-2xl p-6 border border-[#404744]/15 space-y-4 text-sm">
               <div className="font-serif text-lg font-semibold text-[#404744]">
-                Ubicación y Horario
+                Contacto y Horario
               </div>
 
               <a
-                href={WA_BASE}
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 text-[#404744] hover:text-[#71877B]"
@@ -306,11 +304,6 @@ export default function AuditPlansFooter({
                 <span>Correo Oficial kaanvamx@gmail.com</span>
               </a>
 
-              <div className="flex items-start gap-3 text-[#404744]/85">
-                <MapPin className="w-4 h-4 text-[#C5A36B] shrink-0 mt-0.5" />
-                <span>Heroica Ciudad de Tlaxiaco / Oaxaca, México.</span>
-              </div>
-
               <div className="flex items-center gap-3 text-[#404744]/85">
                 <Clock className="w-4 h-4 text-[#C5A36B] shrink-0" />
                 <span>Lunes a Viernes, 9:00 a 18:00 hrs.</span>
@@ -323,7 +316,6 @@ export default function AuditPlansFooter({
           </div>
         </div>
       </section>
-
       {/* PIE DE PÁGINA */}
       <footer className="bg-[#404744] text-[#F4F1E9] pt-14 pb-20 px-6 border-t-2 border-[#C5A36B]">
         <div className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-[#F4F1E9]/15 text-sm">
@@ -362,7 +354,12 @@ export default function AuditPlansFooter({
               </a>
             </p>
             <p>
-              <a href={WA_BASE} target="_blank" rel="noreferrer" className="hover:text-[#C5A36B]">
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#C5A36B]"
+              >
                 WhatsApp 953 128 5659
               </a>
             </p>
@@ -421,7 +418,7 @@ export default function AuditPlansFooter({
               kaanvamx@gmail.com
             </a>
             <a
-              href={WA_BASE}
+              href={getWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
               className="text-[#C5A36B] font-semibold hover:underline"
