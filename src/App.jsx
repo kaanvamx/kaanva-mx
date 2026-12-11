@@ -124,11 +124,11 @@ const REASONS_DATA = [
 ];
 
 const CLIENT_LOGOS = [
-  { name: "Punto Gráfico", file: "/logos/punto-grafico.png" },
-  { name: "Veeñuusavi", file: "/logos/veenuusavi.png" },
-  { name: "Ruta de Hongos Mixteca", file: "/logos/ruta-hongos.png" },
-  { name: "Nuu México", file: "/logos/nuu-mexico.png" },
-  { name: "Laboratorios de la Mixteca", file: "/logos/laboratorios-mixteca.png" },
+  { name: "Punto Gráfico", file: "/logos/punto-grafico.png", initials: "PG" },
+  { name: "Veeñuusavi", file: "/logos/veenuusavi.png", initials: "VN" },
+  { name: "Ruta de Hongos Mixteca", file: "/logos/ruta-hongos.png", initials: "RH" },
+  { name: "Nuu México", file: "/logos/nuu-mexico.png", initials: "NM" },
+  { name: "Alimentos y Snacks Saludables", file: "/logos/alimentos-snacks.png", initials: "AS" },
 ];
 
 const PLANS_DATA = [
@@ -449,7 +449,7 @@ export default function App() {
 
       {/* Cintilla doble de empresas digitalizadas */}
       <section className="py-16 overflow-hidden border-y border-[#404744]/10 cantera-block">
-        <div className="max-w-6xl mx-auto px-6 text-center mb-8">
+        <div className="max-w-6xl mx-auto px-6 text-center mb-10">
           <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
             Casos Reales
           </span>
@@ -461,23 +461,31 @@ export default function App() {
         <div className="space-y-4">
           <motion.div
             animate={{ x: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
-            className="flex gap-6 w-max"
+            transition={{ repeat: Infinity, duration: 26, ease: "linear" }}
+            className="flex gap-5 w-max"
           >
             {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
               <div
                 key={`r1-${idx}`}
-                className="bg-[#F4F1E9] border border-[#404744]/12 rounded-2xl px-6 py-4 flex items-center gap-3 shadow-sm min-w-[230px]"
+                className="w-[290px] h-[84px] bg-[#F4F1E9] border border-[#404744]/15 hover:border-[#C5A36B] rounded-2xl px-5 flex items-center gap-4 shadow-sm transition-colors group"
               >
-                <img
-                  src={client.file}
-                  alt={client.name}
-                  className="h-9 w-9 object-contain"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-                <span className="font-serif text-lg font-semibold text-[#404744]">
+                <div className="w-12 h-12 rounded-xl bg-[#71877B]/12 border border-[#71877B]/25 flex items-center justify-center shrink-0 overflow-hidden p-1.5">
+                  <img
+                    src={client.file}
+                    alt={client.name}
+                    className="w-full h-full object-contain grayscale contrast-125 opacity-80 group-hover:opacity-100 transition-opacity"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                      if (e.currentTarget.nextSibling) {
+                        e.currentTarget.nextSibling.style.display = "flex";
+                      }
+                    }}
+                  />
+                  <span className="hidden font-serif text-sm font-bold text-[#71877B]">
+                    {client.initials}
+                  </span>
+                </div>
+                <span className="font-serif text-base font-semibold text-[#404744] leading-snug line-clamp-2">
                   {client.name}
                 </span>
               </div>
@@ -486,23 +494,31 @@ export default function App() {
 
           <motion.div
             animate={{ x: ["-50%", "0%"] }}
-            transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
-            className="flex gap-6 w-max"
+            transition={{ repeat: Infinity, duration: 26, ease: "linear" }}
+            className="flex gap-5 w-max"
           >
             {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
               <div
                 key={`r2-${idx}`}
-                className="bg-[#F4F1E9] border border-[#C5A36B]/30 rounded-2xl px-6 py-4 flex items-center gap-3 shadow-sm min-w-[230px]"
+                className="w-[290px] h-[84px] bg-[#F4F1E9] border border-[#C5A36B]/35 hover:border-[#71877B] rounded-2xl px-5 flex items-center gap-4 shadow-sm transition-colors group"
               >
-                <img
-                  src={client.file}
-                  alt={client.name}
-                  className="h-9 w-9 object-contain"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
-                />
-                <span className="font-serif text-lg font-semibold text-[#71877B]">
+                <div className="w-12 h-12 rounded-xl bg-[#404744]/8 border border-[#C5A36B]/30 flex items-center justify-center shrink-0 overflow-hidden p-1.5">
+                  <img
+                    src={client.file}
+                    alt={client.name}
+                    className="w-full h-full object-contain grayscale contrast-125 opacity-80 group-hover:opacity-100 transition-opacity"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                      if (e.currentTarget.nextSibling) {
+                        e.currentTarget.nextSibling.style.display = "flex";
+                      }
+                    }}
+                  />
+                  <span className="hidden font-serif text-sm font-bold text-[#404744]">
+                    {client.initials}
+                  </span>
+                </div>
+                <span className="font-serif text-base font-semibold text-[#71877B] leading-snug line-clamp-2">
                   {client.name}
                 </span>
               </div>
