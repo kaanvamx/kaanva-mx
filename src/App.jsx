@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Calendar, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Calendar, Sparkles } from "lucide-react";
 import { CodexCorner, GrecaFrieze } from "./components/GrecasCantera";
 import AboutAndServices from "./components/AboutAndServices";
 import AuditPlansFooter from "./components/AuditPlansFooter";
+import { getWhatsAppUrl } from "./utils/whatsapp";
 
 const ROTATING_WORDS = [
   "Sitios web",
@@ -30,7 +31,7 @@ const SERVICES_DATA = [
       "Diagnóstico ejecutivo en 5 días donde evaluamos tu atención al cliente, visibilidad en Google Maps, velocidad web y competencia para entregarte un plan exacto de mejora.",
     subItems: [],
     waMessage:
-      "Hola KAANVA, me interesa cotizar el servicio de Auditoría de Fugas de Venta para mi marca",
+      "Hola, Kaanva.mx me interesa maas informacion y cotizar la Auditoria de Fugas de Venta para mi marca/empresa.",
   },
   {
     id: "02",
@@ -60,7 +61,8 @@ const SERVICES_DATA = [
           "Motores de reservación directa para hoteles boutique y experiencias turísticas, reduciendo comisiones de intermediarios.",
       },
     ],
-    waMessage: "Hola KAANVA, me interesa cotizar el servicio de Sitio Web para mi marca",
+    waMessage:
+      "Hola, Kaanva.mx me interesa maas informacion y cotizar Sistemas Web y Comercio Electronico para mi marca/empresa.",
   },
   {
     id: "03",
@@ -70,7 +72,7 @@ const SERVICES_DATA = [
       "Implementación de WhatsApp Business profesional, embudos de seguimiento (CRM) y respuestas rápidas para aprovechar cada oportunidad de venta.",
     subItems: [],
     waMessage:
-      "Hola KAANVA, me interesa cotizar el servicio de Automatización Comercial para mi marca",
+      "Hola, Kaanva.mx me interesa maas informacion y cotizar Automatizacion Comercial y CRM para mi marca/empresa.",
   },
   {
     id: "04",
@@ -80,7 +82,7 @@ const SERVICES_DATA = [
       "Diseño y rediseño de logotipos, papelería y lineamientos visuales sobrios que proyectan confianza ante turistas, inversionistas y compradores exigentes, creando una guía sólida que te permitirá comunicarte de forma profesional y consistente. Obtendrás una base estratégica que fortalecerá la percepción de tu marca y facilitará su crecimiento en cualquier medio.",
     subItems: [],
     waMessage:
-      "Hola KAANVA, me interesa cotizar el servicio de Branding o Logotipo para mi marca",
+      "Hola, Kaanva.mx me interesa maas informacion y cotizar Identidad de Marca (Branding) para mi marca/empresa.",
   },
   {
     id: "05",
@@ -90,7 +92,7 @@ const SERVICES_DATA = [
       "Diseñamos estrategias digitales que transforman tus metas en resultados tangibles y conectan auténticamente con tu público. Analizamos tus objetivos, contexto y áreas de oportunidad, además de estudiar a fondo a tu competencia y público objetivo. Definimos la personalidad de tu marca, su tono, estilo y las palabras que mejor la representan, creando un universo verbal único.",
     subItems: [],
     waMessage:
-      "Hola KAANVA, me interesa cotizar el servicio de Estrategia Digital para mi marca",
+      "Hola, Kaanva.mx me interesa maas informacion y cotizar Estrategia Digital para mi marca/empresa.",
   },
 ];
 
@@ -138,7 +140,7 @@ const PLANS_DATA = [
     description:
       "Consultoría inicial, prueba de cliente incógnito, análisis de competencia y hoja de ruta comercial en 5 días hábiles.",
     cta: "Iniciar con diagnóstico",
-    wa: "Hola KAANVA, quiero iniciar con el Nivel 01: Diagnóstico 360° ($3,500 MXN).",
+    wa: "Hola, Kaanva.mx me interesa maas informacion y cotizar el Diagnostico 360 para mi marca/empresa.",
     featured: false,
   },
   {
@@ -149,22 +151,21 @@ const PLANS_DATA = [
     description:
       "Identidad visual sobria, sitio web o tienda en línea rápida, motor de reservas/cotizador y configuración de WhatsApp Business + CRM.",
     cta: "Cotizar sistema web",
-    wa: "Hola KAANVA, me interesa cotizar el Nivel 02: Sistema Digital de Ventas.",
+    wa: "Hola, Kaanva.mx me interesa maas informacion y cotizar el Sistema Digital de Ventas para mi marca/empresa.",
     featured: true,
   },
   {
     level: "Nivel 03 • Crecimiento",
     name: "Dirección de Marketing",
-    price: "$8,500 – $18,000 MXN/mes",
-    billing: "Iguala mensual (más pauta directa del cliente)",
+    price: "",
+    billing: "Plan mensual a medida (más pauta directa del cliente)",
     description:
       "Campañas en Google y Meta Ads, mantenimiento web, posicionamiento en Google Maps y junta mensual de resultados.",
     cta: "Solicitar asesoría",
-    wa: "Hola KAANVA, me interesa solicitar asesoría para el Nivel 03: Dirección de Marketing.",
+    wa: "Hola, Kaanva.mx me interesa maas informacion y cotizar la Direccion de Marketing para mi marca/empresa.",
     featured: false,
   },
 ];
-
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [consultModalOpen, setConsultModalOpen] = useState(false);
@@ -187,7 +188,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F4F1E9] text-[#404744] font-sans">
-      {/* Barra superior: Botón Agendar consulta (izquierda) + Menú greca + Logo animado (derecha) */}
       <header className="sticky top-0 z-40 bg-[#F4F1E9]/92 backdrop-blur-md border-b border-[#404744]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
           <motion.button
@@ -250,7 +250,6 @@ export default function App() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.96 }}
             className="flex items-center gap-2.5 group"
-            title="Volver al inicio"
           >
             <motion.img
               animate={{ rotate: [0, 3, -3, 0] }}
@@ -318,8 +317,12 @@ export default function App() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
             <a
-              href="#contacto"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#71877B] text-[#F4F1E9] font-medium hover:bg-[#404744] transition-all"
+              href={getWhatsAppUrl(
+                "Hola, Kaanva.mx me interesa maas informacion y cotizar tus servicios para mi marca/empresa."
+              )}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#71877B] text-[#F4F1E9] font-medium hover:bg-[#404744] transition-all shadow-md"
             >
               <span>Contacto</span>
               <ArrowRight className="w-4 h-4" />
@@ -332,20 +335,26 @@ export default function App() {
             </a>
           </div>
 
-          {/* 5 botones de Servicios en Inicio */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 max-w-6xl mx-auto">
-            {SERVICES_DATA.map((srv) => (
+          {/* 5 tarjetas animadas con nueva tipografía editorial */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
+            {SERVICES_DATA.map((srv, index) => (
               <motion.button
                 key={srv.id}
-                whileHover={{ y: -4 }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 + index * 0.08, duration: 0.45 }}
+                whileHover={{ y: -8, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => openServiceFromHero(srv.id)}
-                className="cantera-block text-left p-4 rounded-2xl border border-[#404744]/15 hover:border-[#C5A36B] transition-all flex flex-col justify-between"
+                className="group relative overflow-hidden rounded-2xl p-5 text-left bg-gradient-to-br from-[#EFECE2] to-[#E5E0D3] border border-[#404744]/15 hover:border-[#C5A36B] hover:shadow-xl transition-all flex flex-col justify-between min-h-[145px]"
               >
-                <span className="font-serif text-xl font-bold text-[#C5A36B] block mb-2">
-                  {srv.id}
-                </span>
-                <span className="text-sm font-semibold text-[#404744] leading-snug">
+                <div className="flex items-center justify-between w-full mb-3">
+                  <span className="font-serif italic text-2xl font-bold text-[#C5A36B] group-hover:scale-110 transition-transform">
+                    {srv.id}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[#71877B] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </div>
+                <span className="font-serif text-lg font-semibold text-[#404744] group-hover:text-[#71877B] leading-snug tracking-tight transition-colors">
                   {srv.title}
                 </span>
               </motion.button>
@@ -355,7 +364,6 @@ export default function App() {
       </section>
 
       <GrecaFrieze />
-
       {/* ¿Por qué deberías elegirnos? */}
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
@@ -406,7 +414,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Banner creativo separador */}
+      {/* Banner creativo separador directo a WhatsApp */}
       <section className="px-6 py-8">
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
@@ -426,7 +434,11 @@ export default function App() {
             Diseñamos experiencias que generan resultados reales
           </p>
           <a
-            href="#contacto"
+            href={getWhatsAppUrl(
+              "Hola, Kaanva.mx me interesa maas informacion y cotizar tus servicios para mi marca/empresa."
+            )}
+            target="_blank"
+            rel="noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors"
           >
             <span>Contacto</span>

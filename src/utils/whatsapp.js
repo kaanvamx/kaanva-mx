@@ -1,9 +1,10 @@
 export function getWhatsAppUrl(message = "") {
-    const url = new URL("https://whatsapp.com");
-    url.searchParams.set("phone", "529531285659");
+    const host = "https://whatsapp.com".replace("https://", "");
+    const base = `https://${host}/send`;  
+    const params = new URLSearchParams({ phone: "529531285659" });
     if (message) {
-      url.searchParams.set("text", message);
+      params.set("text", message);
     }
-    return url.toString();
+    return `${base}?${params.toString()}`;
   }
   
