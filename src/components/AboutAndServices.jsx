@@ -1,15 +1,67 @@
-import React from "react";
+import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, X } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, Sparkles, X } from "lucide-react";
 import { Service3DGraphic } from "./GrecasCantera";
+import { getWhatsAppUrl } from "../utils/whatsapp";
 
-const WA_BASE = "https://wa.me/" + "529531285659";
+const SERVICE_ARTICLES = [
+  {
+    id: "tiendas-oaxaca",
+    tag: "Comercio Electrónico",
+    readTime: "Lectura de 2 min",
+    title: "Diseño de tiendas en línea en Oaxaca: cómo vender fuera de la región sin depender de intermediarios",
+    summary:
+      "Productores de café, mezcal, textiles y artesanías oaxaqueñas pierden hasta un 35% de margen en plataformas de terceros. Un catálogo propio con pagos seguros y envíos calculados te devuelve el control de tu marca.",
+    points: [
+      "Catálogo autoadministrable con fotografías optimizadas para carga rápida en celular.",
+      "Integración directa con pasarelas de pago (tarjeta, transferencia SPEI y OXXO) y cierre por WhatsApp.",
+      "Posicionamiento local y nacional para compradores que buscan productos auténticos de Oaxaca.",
+    ],
+    ctaText: "Cotizar mi tienda en línea",
+    waMessage:
+      "Hola, Kaanva.mx lei su guia de tiendas en linea en Oaxaca y me interesa cotizar una para mi marca.",
+  },
+  {
+    id: "whatsapp-business",
+    tag: "Automatización Comercial",
+    readTime: "Lectura de 2 min",
+    title: "Cómo automatizar WhatsApp Business para negocios y cerrar ventas más rápido",
+    summary:
+      "Responder tarde o perder conversaciones entre mensajes personales es la fuga de ventas número uno en empresas de servicios, hoteles y comercios. Ordenar tu embudo multiplica tus cierres sin contratar más personal.",
+    points: [
+      "Menús de bienvenida claros que filtran qué busca el cliente desde el primer segundo.",
+      "Etiquetas de seguimiento (Nuevo prospecto, Cotizado, Por cerrar) para no olvidar ningún mensaje.",
+      "Catálogos y respuestas rápidas con precios, ubicaciones y enlaces directos de pago o reserva.",
+    ],
+    ctaText: "Automatizar mi WhatsApp",
+    waMessage:
+      "Hola, Kaanva.mx lei su guia de automatizacion de WhatsApp Business y me interesa implementarlo en mi negocio.",
+  },
+  {
+    id: "fugas-venta",
+    tag: "Estrategia y Diagnóstico",
+    readTime: "Lectura de 2 min",
+    title: "Por qué un sitio web lento o sin claridad comercial te hace perder clientes todos los días",
+    summary:
+      "El 70% de tus visitantes entran desde su teléfono móvil. Si tu página tarda más de 3 segundos en abrir o no explica claramente qué vendes y cómo contactarte, el cliente regresa a Google y elige a tu competencia.",
+    points: [
+      "Velocidad móvil optimizada y diseño editorial limpio que transmite confianza inmediata.",
+      "Ficha de Google Maps verificada para aparecer cuando turistas o clientes locales buscan tu servicio.",
+      "Llamados a la acción directos hacia WhatsApp o reservación en menos de dos clics.",
+    ],
+    ctaText: "Solicitar diagnóstico de 5 días",
+    waMessage:
+      "Hola, Kaanva.mx lei su articulo sobre fugas de venta y me interesa el Diagnostico Ejecutivo de 5 Dias.",
+  },
+];
 
 export default function AboutAndServices({
   services,
   selectedService,
   setSelectedService,
 }) {
+  const [activeArticleIdx, setActiveArticleIdx] = useState(0);
+  const currentArticle = SERVICE_ARTICLES[activeArticleIdx];
   return (
     <>
       {/* 2.- NOSOTROS */}
@@ -186,13 +238,9 @@ export default function AboutAndServices({
               </p>
             </div>
             <a
-              href={
-                WA_BASE +
-                "?text=" +
-                encodeURIComponent(
-                  "Hola KAANVA, quiero platicar sobre mi negocio y conocer el diagnóstico de 5 días."
-                )
-              }
+href={getWhatsAppUrl(
+  "Hola KAANVA, quiero platicar sobre mi negocio y conocer el diagnóstico de 5 días."
+)}
               target="_blank"
               rel="noreferrer"
               className="shrink-0 inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#71877B] text-[#F4F1E9] font-medium hover:bg-[#404744] transition-colors"
@@ -200,6 +248,96 @@ export default function AboutAndServices({
               <span>Hablemos de tu negocio</span>
               <ArrowRight className="w-4 h-4" />
             </a>
+          {/* Guías y artículos breves interactivos por servicio clave */}
+          <div className="mt-14 pt-12 border-t border-[#404744]/12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Guías Prácticas KAANVA</span>
+                </span>
+                <h3 className="font-serif text-2xl sm:text-4xl font-semibold text-[#404744] mt-1">
+                  Soluciones clave para hacer crecer tu negocio
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {SERVICE_ARTICLES.map((art, index) => {
+                  const isActive = index === activeArticleIdx;
+                  return (
+                    <button
+                      key={art.id}
+                      type="button"
+                      onClick={() => setActiveArticleIdx(index)}
+                      className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                        isActive
+                          ? "bg-[#71877B] text-[#F4F1E9] shadow-sm"
+                          : "cantera-block text-[#404744]/80 border border-[#404744]/15 hover:border-[#C5A36B]"
+                      }`}
+                    >
+                      {art.tag}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="relative overflow-hidden rounded-3xl cantera-block border border-[#C5A36B]/45 p-7 sm:p-10 shadow-sm">
+              <AnimatePresence mode="wait">
+                <motion.article
+                  key={currentArticle.id}
+                  initial={{ opacity: 0, x: 28 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -28 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  className="grid lg:grid-cols-12 gap-8 items-center"
+                >
+                  <div className="lg:col-span-7 space-y-4">
+                    <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#71877B]">
+                      <span className="px-3 py-1 rounded-full bg-[#71877B]/12">
+                        {currentArticle.tag}
+                      </span>
+                      <span className="text-[#404744]/60">{currentArticle.readTime}</span>
+                    </div>
+
+                    <h4 className="font-serif text-2xl sm:text-3xl font-semibold text-[#404744] leading-snug">
+                      {currentArticle.title}
+                    </h4>
+
+                    <p className="text-sm sm:text-base text-[#404744]/80 leading-relaxed">
+                      {currentArticle.summary}
+                    </p>
+                  </div>
+
+                  <div className="lg:col-span-5 bg-[#F4F1E9] rounded-2xl p-6 border border-[#404744]/12 space-y-4">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
+                      <Sparkles className="w-4 h-4" />
+                      <span>Puntos clave de implementación</span>
+                    </div>
+
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-[#404744]/85">
+                      {currentArticle.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#71877B] shrink-0 mt-0.5" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <a
+                      href={getWhatsAppUrl(currentArticle.waMessage)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-[#71877B] text-[#F4F1E9] text-sm font-medium hover:bg-[#404744] transition-colors"
+                    >
+                      <span>{currentArticle.ctaText}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </motion.article>
+              </AnimatePresence>
+            </div>
+          </div>
           </div>
         </div>
       </section>
@@ -263,7 +401,7 @@ export default function AboutAndServices({
               )}
 
               <a
-                href={WA_BASE + "?text=" + encodeURIComponent(selectedService.waMessage)}
+              href={getWhatsAppUrl(selectedService.waMessage)}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-xl bg-[#71877B] text-[#F4F1E9] font-medium hover:bg-[#404744] transition-colors"
