@@ -165,9 +165,9 @@ export default function AuditPlansFooter({
 
               <div className="pt-3">
                 <a
-                  href={getWhatsAppUrl(
-                    "Hola KAANVA, quiero solicitar mi Diagnóstico Ejecutivo de 5 Días ($3,500 MXN) ahora."
-                  )}
+href={getWhatsAppUrl(
+    "Hola, Kaanva.mx me interesa maas informacion y cotizar el Diagnostico Ejecutivo de 5 Dias para mi marca/empresa."
+  )}  
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors"
