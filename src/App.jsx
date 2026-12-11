@@ -526,7 +526,78 @@ export default function App() {
           </motion.div>
         </div>
       </section>
+      {/* Testimonios reales */}
+      <section className="py-20 px-6 bg-[#F4F1E9]">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center max-w-2xl mx-auto mb-12"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
+              Experiencias Reales
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-2">
+              Lo que dicen quienes ya transformaron su marca
+            </h2>
+          </motion.div>
 
+          <div className="grid md:grid-cols-3 gap-7">
+            {[
+              {
+                quote:
+                  "Queríamos que la gente sintiera la magia del bosque y nuestra cultura desde antes de visitarnos, pero no sabíamos cómo transmitirlo en internet. Entendieron perfectamente la esencia de la región para crear nuestro logo y la página web. Ahora los viajeros encuentran toda la información de nuestros recorridos súper rápido y llegan con mucha más confianza. ¡Se nota el cariño y el profesionalismo en cada detalle!",
+                author: "Itahi Bautista",
+                project: "Ruta de Hongos Mixteca",
+              },
+              {
+                quote:
+                  "Dar el salto para que nuestro proyecto se viera formal era todo un reto. Necesitábamos una imagen que honrara nuestras raíces pero que se viera moderna y atractiva para vender fuera de la región. El resultado del logotipo y la tienda digital así como nuestro catálogo automático, superó lo que imaginábamos; hoy nuestros clientes nos toman mucho más en serio y cerrar ventas se volvió mucho más sencillo.",
+                author: "Sil García",
+                project: "Marca Regional",
+              },
+              {
+                quote:
+                  "Yo solo tenía la idea en la cabeza y mucha ilusión, pero cero conocimientos de diseño o páginas web. Me guiaron paso a paso con muchísima paciencia. Ver por fin mi logo listo, catálogo automático de mis productos y servicios de bienes raíces y mi página funcionando en el celular me dio el empujón que necesitaba. Mis clientes siempre me chulean lo bonita y fácil de usar que está la web.",
+                author: "Ivón",
+                project: "Fundadora de Veeñuusavi",
+              },
+            ].map((item, idx) => (
+              <motion.article
+                key={item.author}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                whileHover={{ y: -5 }}
+                className="cantera-block rounded-3xl p-7 sm:p-8 border border-[#404744]/15 hover:border-[#C5A36B] shadow-sm flex flex-col justify-between transition-all"
+              >
+                <div>
+                  <div className="font-serif text-5xl leading-none text-[#C5A36B] mb-3 select-none">
+                    “
+                  </div>
+                  <p className="text-sm sm:text-[15px] text-[#404744]/85 leading-relaxed italic">
+                    {item.quote}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#404744]/10 flex items-center justify-between gap-3">
+                  <div>
+                    <div className="font-serif text-lg font-semibold text-[#404744]">
+                      — {item.author}
+                    </div>
+                    <div className="text-xs font-medium text-[#71877B]">
+                      {item.project}
+                    </div>
+                  </div>
+                  <span className="text-[#C5A36B] text-xs tracking-widest">★★★★★</span>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
       <AboutAndServices
         services={SERVICES_DATA}
         selectedService={selectedService}
