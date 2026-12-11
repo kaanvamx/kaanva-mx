@@ -66,20 +66,113 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "KAANVA Consultoría Digital",
-        "alternateName": "KAANVA.mx",
-        "url": "https://kaanva.mx",
-        "logo": "https://kaanva.mx",
-        "image": "https://kaanva.mx",
-        "description": "Consultoría digital especializada en diagnóstico de ventas, sitios web, comercio electrónico, branding y automatización comercial en Oaxaca y el sur-sureste de México.",
-        "telephone": "+52-953-128-5659",
-        "email": "kaanvamx@gmail.com",
-        "areaServed": {
-          "@type": "State",
-          "name": "Oaxaca"
-        },
-        "priceRange": "$$"
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://kaanva.mx",
+            "name": "KAANVA Consultoría Digital",
+            "alternateName": "KAANVA.mx",
+            "url": "https://kaanva.mx",
+            "logo": "https://kaanva.mx",
+            "image": "https://kaanva.mx",
+            "description": "Consultoría digital en Oaxaca especializada en diagnóstico de fugas de venta, desarrollo web, comercio electrónico, branding y automatización comercial con WhatsApp Business y CRM.",
+            "slogan": "Hablamos claro. Generamos resultados.",
+            "telephone": "+52-953-128-5659",
+            "email": "kaanvamx@gmail.com",
+            "priceRange": "$$",
+            "areaServed": [
+              {
+                "@type": "State",
+                "name": "Oaxaca"
+              },
+              {
+                "@type": "Country",
+                "name": "México"
+              }
+            ],
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday"
+              ],
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Servicios de Consultoría Digital KAANVA",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "price": "3500",
+                  "priceCurrency": "MXN",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Auditoría de Fugas de Venta y Presencia Digital (5 Días)",
+                    "description": "Diagnóstico ejecutivo con prueba de cliente incógnito, evaluación en Google Maps, análisis de velocidad web y comparativa competitiva."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Sistemas Web y Comercio Electrónico",
+                    "description": "Desarrollo de sitios corporativos, tiendas en línea, marketplaces y sistemas de reservas directas."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Automatización Comercial y CRM",
+                    "description": "Implementación de WhatsApp Business profesional, embudos de seguimiento y respuestas automatizadas."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Identidad de Marca (Branding)",
+                    "description": "Diseño y rediseño de logotipos, identidad visual y lineamientos estratégicos."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Estrategia Digital",
+                    "description": "Posicionamiento de marca, universo verbal y planes de crecimiento comercial."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Qué incluye el Diagnóstico Ejecutivo de 5 Días de KAANVA?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Incluye prueba real de cliente incógnito en WhatsApp y redes, radiografía en Google Maps, análisis de velocidad móvil y comparativa contra 2 competidores, con un reporte PDF de 6 a 8 páginas y sesión ejecutiva de 30 minutos por $3,500 MXN (100% bonificable al contratar tu Sistema Digital de Ventas)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿En qué zonas brinda servicio KAANVA Consultoría Digital?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Atendemos empresas en la Región Mixteca Alta y Baja, Oaxaca de Juárez, la Costa y todo el sur-sureste de México."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
