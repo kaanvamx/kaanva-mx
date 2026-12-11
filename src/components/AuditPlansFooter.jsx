@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  ChevronDown,
   Clock,
   Eye,
   Facebook,
@@ -50,7 +51,28 @@ const AUDIT_PILLARS = [
       "Contrastamos tu tiempo de respuesta, facilidad de reserva/cotización y presentación visual frente a 2 negocios similares de tu región.",
   },
 ];
-
+const FAQ_ITEMS = [
+  {
+    q: "¿Cómo funciona la Auditoría de Fugas de Venta de 5 días?",
+    a: "Realizamos una prueba real de cliente incógnito en tu WhatsApp y redes, auditamos tu presencia en Google Maps, medimos la velocidad de carga desde celular y te comparamos contra 2 competidores. En 5 días hábiles recibes un reporte PDF de 6 a 8 páginas con capturas reales y una sesión ejecutiva de 30 minutos. Además, los $3,500 MXN son 100% bonificables si contratas tu Sistema Digital de Ventas en los siguientes 15 días.",
+  },
+  {
+    q: "¿Cuáles son los tiempos de entrega de un sitio web o tienda en línea?",
+    a: "Un sitio web corporativo o catálogo automatizado toma entre 2 y 3 semanas hábiles una vez aprobada la identidad y contenidos. Las tiendas en línea completas, marketplaces o sistemas de reservaciones a medida toman de 4 a 6 semanas hábiles con entregas parciales semanales.",
+  },
+  {
+    q: "¿Qué formas de pago y esquemas manejan?",
+    a: "Trabajamos con transferencia bancaria SPEI y facturación disponible. Para proyectos de Sistema Digital de Ventas manejamos 50% de anticipo al arrancar y 50% contra entrega funcional (o pagos divididos por hitos claros en proyectos de mayor alcance).",
+  },
+  {
+    q: "¿El dominio, el sitio web y los accesos quedan a mi nombre?",
+    a: "Sí, al 100%. Desde el primer día registramos el dominio, correos y plataformas a nombre de tu marca o empresa, y te entregamos todas las credenciales y capacitación para que tengas control total sin dependencias forzadas.",
+  },
+  {
+    q: "¿Atienden negocios fuera de Oaxaca?",
+    a: "Sí. Aunque tenemos raíces en la Mixteca y Oaxaca, trabajamos con procesos 100% digitales y sesiones por videollamada para empresas de todo México y marcas que buscan vender a nivel nacional e internacional.",
+  },
+];
 export default function AuditPlansFooter({
   plans,
   navItems,
@@ -58,6 +80,7 @@ export default function AuditPlansFooter({
   setConsultModalOpen,
 }) {
   const [activePillar, setActivePillar] = useState(AUDIT_PILLARS[0]);
+  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <>
@@ -313,6 +336,73 @@ href={getWhatsAppUrl(
 
           <div className="lg:col-span-3">
             <ContactForm />
+          </div>
+        </div>
+      </section>
+      {/* 7.- PREGUNTAS FRECUENTES (FAQ) */}
+      <section id="faq" className="py-20 px-6 border-t border-[#404744]/10 bg-[#F4F1E9]">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
+              Claridad Total
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-2">
+              Preguntas Frecuentes
+            </h2>
+            <p className="text-sm sm:text-base text-[#404744]/80 mt-3">
+              Resolvemos tus dudas sobre tiempos de entrega, inversión y forma de trabajo.
+            </p>
+          </motion.div>
+
+          <div className="space-y-3.5">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={item.q}
+                  className={`rounded-2xl border transition-all overflow-hidden ${
+                    isOpen
+                      ? "bg-[#EFECE2] border-[#C5A36B] shadow-sm"
+                      : "cantera-block border-[#404744]/15 hover:border-[#C5A36B]/60"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4"
+                  >
+                    <span className="font-serif text-lg sm:text-xl font-semibold text-[#404744]">
+                      {item.q}
+                    </span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-[#71877B] shrink-0 transition-transform duration-300 ${
+                        isOpen ? "rotate-180 text-[#C5A36B]" : ""
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25 }}
+                      >
+                        <div className="px-6 pb-5 pt-1 text-sm sm:text-base text-[#404744]/85 leading-relaxed border-t border-[#404744]/10">
+                          {item.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
