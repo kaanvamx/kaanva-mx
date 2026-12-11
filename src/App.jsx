@@ -98,7 +98,7 @@ export default function App() {
 
       const textoWhatsApp = `Hola KAANVA, soy *${datos.nombre}* de *${datos.empresa}* (${datos.sector}).\n\nNecesito resolver:\n${datos.mensaje}`;
       window.open(
-        `https://wa.me{encodeURIComponent(textoWhatsApp)}`,
+        "https://wa.me" + "529531285659" + "?text=" + encodeURIComponent(textoWhatsApp),
         "_blank",
         "noopener,noreferrer"
       );
@@ -337,7 +337,7 @@ export default function App() {
                 <span>kaanvamx@gmail.com</span>
               </a>
               <a
-                href="https://wa.me/"
+                href={"https://wa.me" + "529531285659"}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 text-[#404744] hover:text-[#71877B] transition-colors"
