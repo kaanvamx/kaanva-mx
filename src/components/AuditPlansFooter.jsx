@@ -365,19 +365,19 @@ href={getWhatsAppUrl(
             </p>
             <div className="flex items-center gap-4 pt-2">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/kaanva.mx/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#C5A36B]"
+                className="inline-flex items-center gap-1.5 hover:text-[#C5A36B] transition-colors"
               >
                 <Instagram className="w-4 h-4 text-[#C5A36B]" />
                 <span>Instagram</span>
               </a>
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/share/1A4bwpiEKa/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#C5A36B]"
+                className="inline-flex items-center gap-1.5 hover:text-[#C5A36B] transition-colors"
               >
                 <Facebook className="w-4 h-4 text-[#C5A36B]" />
                 <span>Facebook</span>
