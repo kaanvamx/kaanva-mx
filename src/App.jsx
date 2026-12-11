@@ -66,9 +66,9 @@ const REASONS = [
 export default function App() {
   const [formData, setFormData] = useState({
     nombre: "",
-    email: "",
     telefono: "",
-    servicio: "Arquitectura Web a Medida",
+    empresa: "",
+    sector: "Turismo y Hospitalidad",
     mensaje: "",
   });
   const [status, setStatus] = useState("idle");
@@ -82,37 +82,32 @@ export default function App() {
     setStatus("loading");
 
     const scriptUrl = import.meta.env.VITE_GOOGLE_SCRIPT_URL;
+    const datos = { ...formData };
 
     try {
-      if (!scriptUrl || scriptUrl.includes("TU_ID_AQUI") || scriptUrl === "https://google.com") {
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        setStatus("success");
-        setFormData({
-          nombre: "",
-          email: "",
-          telefono: "",
-          servicio: "Arquitectura Web a Medida",
-          mensaje: "",
+      if (scriptUrl && !scriptUrl.includes("TU_ID_AQUI")) {
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos),
         });
-        return;
       }
 
-      await fetch(scriptUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          origen: "kaanva.mx",
-        }),
-      });
-
       setStatus("success");
+
+      const textoWhatsApp = `Hola KAANVA, soy *${datos.nombre}* de *${datos.empresa}* (${datos.sector}).\n\nNecesito resolver:\n${datos.mensaje}`;
+      window.open(
+        `https://wa.me{encodeURIComponent(textoWhatsApp)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
       setFormData({
         nombre: "",
-        email: "",
         telefono: "",
-        servicio: "Arquitectura Web a Medida",
+        empresa: "",
+        sector: "Turismo y Hospitalidad",
         mensaje: "",
       });
     } catch (error) {
@@ -318,7 +313,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Contacto + Google Sheets */}
+      {/* Contacto + Google Sheets + WhatsApp */}
       <section id="contacto" className="py-24 px-6 border-t border-[#404744]/10">
         <div className="max-w-5xl mx-auto grid md:grid-cols-5 gap-10 items-start">
           <div className="md:col-span-2 space-y-6">
@@ -339,16 +334,16 @@ export default function App() {
                 className="flex items-center gap-3 text-[#404744] hover:text-[#71877B] transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#C5A36B]" />
-                kaanvamx@gmail.com
+                <span>kaanvamx@gmail.com</span>
               </a>
               <a
-                href="https://wa.me"
+                href="https://wa.me/"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 text-[#404744] hover:text-[#71877B] transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#C5A36B]" />
-                +52 953 128 5659
+                <span>+52 953 128 5659</span>
               </a>
               <div className="flex items-center gap-3 text-[#404744]/75">
                 <MessageSquare className="w-4 h-4 text-[#C5A36B]" />
@@ -361,40 +356,25 @@ export default function App() {
             onSubmit={handleSubmit}
             className="md:col-span-3 cantera-block rounded-2xl p-6 sm:p-8 border space-y-5"
           >
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#404744]/80 mb-2">
-                Nombre completo
-              </label>
-              <input
-                type="text"
-                name="nombre"
-                required
-                value={formData.nombre}
-                onChange={handleChange}
-                placeholder="Ej. Andrea Morales"
-                className="w-full px-4 py-3 rounded-xl bg-[#F4F1E9] border border-[#404744]/15 text-sm focus:outline-none focus:border-[#71877B]"
-              />
-            </div>
-
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#404744]/80 mb-2">
-                  Correo electrónico
+                  Tu nombre *
                 </label>
                 <input
-                  type="email"
-                  name="email"
+                  type="text"
+                  name="nombre"
                   required
-                  value={formData.email}
+                  value={formData.nombre}
                   onChange={handleChange}
-                  placeholder="nombre@empresa.com"
+                  placeholder="Ej. Andrea Morales"
                   className="w-full px-4 py-3 rounded-xl bg-[#F4F1E9] border border-[#404744]/15 text-sm focus:outline-none focus:border-[#71877B]"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-[#404744]/80 mb-2">
-                  WhatsApp / Teléfono
+                  WhatsApp / Teléfono *
                 </label>
                 <input
                   type="tel"
@@ -408,25 +388,46 @@ export default function App() {
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#404744]/80 mb-2">
-                Servicio de interés
-              </label>
-              <select
-                name="servicio"
-                value={formData.servicio}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-xl bg-[#F4F1E9] border border-[#404744]/15 text-sm focus:outline-none focus:border-[#71877B]"
-              >
-                <option value="Arquitectura Web a Medida">Arquitectura Web a Medida</option>
-                <option value="Ecosistemas con Google Sheets">Ecosistemas con Google Sheets</option>
-                <option value="Automatización de Procesos">Automatización de Procesos</option>
-              </select>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#404744]/80 mb-2">
+                  Nombre de tu empresa *
+                </label>
+                <input
+                  type="text"
+                  name="empresa"
+                  required
+                  value={formData.empresa}
+                  onChange={handleChange}
+                  placeholder="Ej. Grupo Cantera"
+                  className="w-full px-4 py-3 rounded-xl bg-[#F4F1E9] border border-[#404744]/15 text-sm focus:outline-none focus:border-[#71877B]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#404744]/80 mb-2">
+                  Sector
+                </label>
+                <select
+                  name="sector"
+                  value={formData.sector}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 rounded-xl bg-[#F4F1E9] border border-[#404744]/15 text-sm focus:outline-none focus:border-[#71877B]"
+                >
+                  <option value="Turismo y Hospitalidad">Turismo y Hospitalidad</option>
+                  <option value="Bienes Raíces y Construcción">Bienes Raíces y Construcción</option>
+                  <option value="Comercio Regional">Comercio Regional</option>
+                  <option value="Productos Regionales">Productos Regionales</option>
+                  <option value="Mezcal / Café">Mezcal / Café</option>
+                  <option value="Servicios Profesionales">Servicios Profesionales</option>
+                  <option value="Otro sector">Otro sector</option>
+                </select>
+              </div>
             </div>
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#404744]/80 mb-2">
-                Detalles del proyecto
+                ¿Qué necesitas resolver hoy?
               </label>
               <textarea
                 name="mensaje"
@@ -434,7 +435,7 @@ export default function App() {
                 required
                 value={formData.mensaje}
                 onChange={handleChange}
-                placeholder="Describe brevemente qué necesitas construir o automatizar..."
+                placeholder="Cuéntanos brevemente sobre tu proyecto o proceso..."
                 className="w-full px-4 py-3 rounded-xl bg-[#F4F1E9] border border-[#404744]/15 text-sm focus:outline-none focus:border-[#71877B]"
               />
             </div>
@@ -444,21 +445,28 @@ export default function App() {
               disabled={status === "loading"}
               className="w-full py-3.5 rounded-xl bg-[#71877B] text-[#F4F1E9] font-medium hover:bg-[#404744] transition-colors disabled:opacity-60"
             >
-              {status === "loading" ? "Registrando solicitud..." : "Enviar solicitud"}
+              {status === "loading"
+                ? "Registrando solicitud..."
+                : "Enviar solicitud y abrir WhatsApp →"}
             </button>
 
             {status === "success" && (
               <div className="flex items-center gap-2 text-sm text-[#71877B] bg-[#71877B]/10 p-3 rounded-xl">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>¡Solicitud enviada! Nos pondremos en contacto contigo muy pronto.</span>
+                <span>¡Solicitud registrada! Abriendo WhatsApp para atención directa...</span>
               </div>
             )}
 
             {status === "error" && (
               <p className="text-sm text-red-700 bg-red-50 p-3 rounded-xl">
-                Ocurrió un error al enviar. Escríbenos directo a kaanvamx@gmail.com.
+                Ocurrió un error al registrar. Escríbenos directo a kaanvamx@gmail.com.
               </p>
             )}
+
+            <p className="text-xs text-[#404744]/65 leading-relaxed text-center pt-1">
+              Tus datos se utilizan exclusivamente para preparar tu diagnóstico comercial conforme a
+              nuestro aviso de confidencialidad.
+            </p>
           </form>
         </div>
       </section>
