@@ -389,11 +389,7 @@ export default function App() {
             </div>
           </div>
           <div
-            className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto"
-            style={{ perspective: 1200 }}
-          >
-          <div
-            className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 max-w-6xl mx-auto"
+            className="w-full grid sm:grid-cols-2 lg:grid-cols-5 gap-5 max-w-6xl mx-auto"
             style={{ perspective: 1300 }}
           >
             {SERVICES_DATA.map((srv, index) => (
@@ -649,15 +645,27 @@ export default function App() {
                       </span>
                     </div>
                   ) : (
-                    <img
-                      src={client.file}
-                      alt={client.name}
-                      className="max-h-14 max-w-full object-contain"
-                      style={{
-                        filter:
-                          "grayscale(100%) contrast(150%) brightness(110%) sepia(100%) hue-rotate(355deg) saturate(260%)",
-                      }}
-                    />
+                    <>
+                      <img
+                        src={client.file}
+                        alt={client.name}
+                        className="max-h-14 max-w-full object-contain"
+                        style={{
+                          filter:
+                            "grayscale(100%) contrast(150%) brightness(110%) sepia(100%) hue-rotate(355deg) saturate(260%)",
+                        }}
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                          e.currentTarget.nextSibling.style.display = "block";
+                        }}
+                      />
+                      <span
+                        style={{ display: "none" }}
+                        className="text-xs font-bold uppercase tracking-wider text-[#C5A36B] text-center"
+                      >
+                        {client.name}
+                      </span>
+                    </>
                   )}
                 </motion.div>
               ))}
@@ -665,7 +673,6 @@ export default function App() {
                   ))}
                 </div>
               </div>
-            </div>
             </div>
               </section>
               <AboutAndServices
