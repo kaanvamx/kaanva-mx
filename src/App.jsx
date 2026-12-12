@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Calendar, Sparkles, Leaf } from "lucide-react";
 import { CodexCorner, GrecaFrieze, HeroCodex3D } from "./components/GrecasCantera";
 import AboutAndServices from "./components/AboutAndServices";
+import PortalHud3D from "./components/PortalHud3D";
 import AuditPlansFooter from "./components/AuditPlansFooter";
 import { getWhatsAppUrl } from "./utils/whatsapp";
 
@@ -184,6 +185,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F4F1E9] text-[#404744] font-sans">
+      <PortalHud3D />
       <header className="sticky top-0 z-40 bg-[#F4F1E9]/92 backdrop-blur-md border-b border-[#404744]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
           <motion.button
