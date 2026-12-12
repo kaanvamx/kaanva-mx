@@ -1,19 +1,25 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 export function GrecaFrieze({ className = "", variant = "light" }) {
   const isDark = variant === "dark";
   return (
     <div
-      className={`w-full overflow-hidden py-3.5 select-none relative ${
-        isDark ? "bg-[#404744]/5" : ""
+      className={`w-full overflow-hidden py-4 select-none relative border-y border-[#C5A36B]/20 ${
+        isDark ? "bg-[#404744]/10" : "bg-[#71877B]/5"
       } ${className}`}
       aria-hidden="true"
     >
       <motion.div
+        animate={{ x: ["-100%", "200%"] }}
+        transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
+        className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#C5A36B]/20 to-transparent pointer-events-none z-10"
+      />
+
+      <motion.div
         animate={{ x: ["0%", "-50%"] }}
-        transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
-        className="flex w-[200%] opacity-75"
+        transition={{ repeat: Infinity, duration: 22, ease: "linear" }}
+        className="flex w-[200%] opacity-85"
       >
         {[0, 1].map((loop) => (
           <svg
@@ -38,11 +44,14 @@ export function GrecaFrieze({ className = "", variant = "light" }) {
                     width="7"
                     height="7"
                     fill="#C5A36B"
-                    animate={{ opacity: [0.45, 1, 0.45], scale: [0.9, 1.15, 0.9] }}
+                    animate={{
+                      opacity: [0.35, 1, 0.35],
+                      scale: [0.85, 1.25, 0.85],
+                    }}
                     transition={{
                       repeat: Infinity,
-                      duration: 2.6,
-                      delay: (i % 5) * 0.25,
+                      duration: 2.2,
+                      delay: (i % 5) * 0.2,
                       ease: "easeInOut",
                     }}
                   />
@@ -59,34 +68,35 @@ export function GrecaFrieze({ className = "", variant = "light" }) {
 export function CodexCorner({ className = "" }) {
   return (
     <motion.div
-      style={{ perspective: 800 }}
-      className={`w-32 h-32 pointer-events-none ${className}`}
+      style={{ perspective: 900 }}
+      className={`w-36 h-36 pointer-events-none ${className}`}
       aria-hidden="true"
     >
       <motion.svg
-        initial={{ opacity: 0, scale: 0.85 }}
+        initial={{ opacity: 0, scale: 0.8 }}
         animate={{
-          opacity: [0.4, 0.75, 0.4],
-          rotateZ: [0, 3, -3, 0],
-          rotateY: [-10, 10, -10],
-          scale: [0.98, 1.04, 0.98],
+          opacity: [0.45, 0.85, 0.45],
+          rotateZ: [0, 4, -4, 0],
+          rotateY: [-14, 14, -14],
+          rotateX: [8, -8, 8],
+          scale: [0.96, 1.05, 0.96],
         }}
         transition={{
           repeat: Infinity,
-          duration: 7,
+          duration: 6.5,
           ease: "easeInOut",
         }}
         viewBox="0 0 140 140"
-        className="w-full h-full"
+        className="w-full h-full drop-shadow-[0_6px_16px_rgba(197,163,107,0.2)]"
         fill="none"
       >
         <motion.path
           d="M8 132 V8 H132 M22 118 V22 H118 M36 104 V36 H104 V64 H68 V50 H86 M36 78 H56 V104"
           stroke="#71877B"
-          strokeWidth="2.5"
+          strokeWidth="2.6"
           initial={{ pathLength: 0.2 }}
-          animate={{ pathLength: [0.65, 1, 0.65] }}
-          transition={{ repeat: Infinity, duration: 5.5, ease: "easeInOut" }}
+          animate={{ pathLength: [0.55, 1, 0.55] }}
+          transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
         />
         <motion.rect
           x="50"
@@ -94,78 +104,101 @@ export function CodexCorner({ className = "" }) {
           width="10"
           height="10"
           fill="#C5A36B"
-          animate={{ rotate: 180, scale: [0.9, 1.2, 0.9] }}
-          transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
+          animate={{ rotate: 360, scale: [0.85, 1.25, 0.85] }}
+          transition={{ repeat: Infinity, duration: 5, ease: "linear" }}
         />
-        <circle cx="104" cy="104" r="4" fill="#C5A36B" />
+        <motion.circle
+          cx="104"
+          cy="104"
+          r="4.5"
+          fill="#C5A36B"
+          animate={{ scale: [1, 1.5, 1], opacity: [0.6, 1, 0.6] }}
+          transition={{ repeat: Infinity, duration: 2.5 }}
+        />
       </motion.svg>
     </motion.div>
   );
 }
-
 export function HeroCodex3D() {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { damping: 18, stiffness: 140 };
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [22, -22]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-22, 22]), springConfig);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    setTilt({ x: -ny * 18, y: nx * 18 });
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx);
+    mouseY.set(ny);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
   };
 
   return (
     <div
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      style={{ perspective: 1100 }}
-      className="relative w-full max-w-[430px] aspect-square mx-auto flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
+      onMouseLeave={handleMouseLeave}
+      style={{ perspective: 1200 }}
+      className="relative w-full max-w-[440px] aspect-square mx-auto flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
     >
-      {/* Aura ambiental tecnológica */}
       <motion.div
-        animate={{ scale: [0.92, 1.08, 0.92], opacity: [0.25, 0.45, 0.25] }}
-        transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
-        className="absolute inset-8 rounded-full bg-gradient-to-tr from-[#71877B]/30 via-[#C5A36B]/25 to-transparent blur-2xl pointer-events-none"
+        animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.3, 0.55, 0.3] }}
+        transition={{ repeat: Infinity, duration: 5.5, ease: "easeInOut" }}
+        className="absolute inset-6 rounded-full bg-gradient-to-tr from-[#71877B]/35 via-[#C5A36B]/30 to-transparent blur-2xl pointer-events-none"
       />
 
-      {/* Escena 3D interactiva al cursor */}
       <motion.div
-        animate={{ rotateX: tilt.x, rotateY: tilt.y }}
-        transition={{ type: "spring", stiffness: 120, damping: 16 }}
-        style={{ transformStyle: "preserve-3d" }}
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center"
       >
-        {/* Anillo orbital exterior */}
         <motion.div
           animate={{ rotateZ: 360 }}
-          transition={{ repeat: Infinity, duration: 22, ease: "linear" }}
-          style={{ transform: "translateZ(15px)" }}
-          className="absolute inset-0 rounded-full border border-dashed border-[#71877B]/45"
+          transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+          style={{ transform: "translateZ(20px)" }}
+          className="absolute inset-0 rounded-full border border-dashed border-[#71877B]/55"
         />
 
-        {/* Anillo orbital dorado inclinado */}
         <motion.div
           animate={{ rotateZ: -360 }}
-          transition={{ repeat: Infinity, duration: 16, ease: "linear" }}
-          style={{ transform: "translateZ(35px) rotateX(55deg)" }}
-          className="absolute inset-4 rounded-full border-2 border-[#C5A36B]/65 shadow-[0_0_25px_rgba(197,163,107,0.25)]"
+          transition={{ repeat: Infinity, duration: 15, ease: "linear" }}
+          style={{ transform: "translateZ(40px) rotateX(62deg)" }}
+          className="absolute inset-3 rounded-full border-2 border-[#C5A36B]/75 shadow-[0_0_25px_rgba(197,163,107,0.3)]"
         />
 
-        {/* Núcleo geométrico de códice mixteco 3D */}
         <motion.div
-          animate={{ y: [-6, 6, -6], rotateZ: [0, 4, -4, 0] }}
-          transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-          style={{ transform: "translateZ(60px)" }}
-          className="w-44 h-44 sm:w-48 sm:h-48 rounded-3xl bg-gradient-to-br from-[#404744] via-[#4d5c55] to-[#71877B] border border-[#C5A36B]/60 shadow-2xl p-5 flex items-center justify-center relative overflow-hidden"
+          animate={{ rotateZ: 360 }}
+          transition={{ repeat: Infinity, duration: 18, ease: "linear" }}
+          style={{ transform: "translateZ(45px) rotateY(62deg)" }}
+          className="absolute inset-5 rounded-full border border-[#71877B]/70"
+        />
+
+        <motion.div
+          animate={{ y: [-7, 7, -7], rotateZ: [0, 3, -3, 0] }}
+          transition={{ repeat: Infinity, duration: 4.8, ease: "easeInOut" }}
+          style={{ transform: "translateZ(65px)" }}
+          className="w-44 h-44 sm:w-48 sm:h-48 rounded-3xl bg-gradient-to-br from-[#404744] via-[#4d5c55] to-[#71877B] border-2 border-[#C5A36B]/70 shadow-[0_20px_50px_rgba(64,71,68,0.45)] p-5 flex items-center justify-center relative overflow-hidden"
         >
-          <svg viewBox="0 0 120 120" className="w-full h-full" fill="none">
+          <motion.div
+            animate={{ y: ["-120%", "220%"] }}
+            transition={{ repeat: Infinity, duration: 3.2, ease: "linear" }}
+            className="absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-[#C5A36B]/30 to-transparent pointer-events-none"
+          />
+
+          <svg viewBox="0 0 120 120" className="w-full h-full relative z-10" fill="none">
             <motion.path
               d="M16 104 V16 H104 V104 H36 V36 H84 V84 H52 V52 H68 V68"
               stroke="#C5A36B"
-              strokeWidth="3.2"
+              strokeWidth="3.4"
               strokeLinecap="square"
               initial={{ pathLength: 0.3 }}
-              animate={{ pathLength: [0.4, 1, 0.4] }}
-              transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
+              animate={{ pathLength: [0.35, 1, 0.35] }}
+              transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
             />
             <motion.rect
               x="55"
@@ -173,107 +206,60 @@ export function HeroCodex3D() {
               width="10"
               height="10"
               fill="#F4F1E9"
-              animate={{ scale: [0.85, 1.25, 0.85], opacity: [0.7, 1, 0.7] }}
-              transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
+              animate={{
+                scale: [0.85, 1.3, 0.85],
+                opacity: [0.7, 1, 0.7],
+              }}
+              transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
             />
           </svg>
         </motion.div>
 
-        {/* Nodos satelitales flotantes */}
         <motion.div
-          animate={{ y: [5, -7, 5] }}
-          transition={{ repeat: Infinity, duration: 3.6, ease: "easeInOut" }}
-          style={{ transform: "translateZ(80px)" }}
-          className="absolute -top-2 right-4 px-3 py-1.5 rounded-full bg-[#F4F1E9] border border-[#C5A36B] shadow-md text-[11px] font-semibold text-[#404744] flex items-center gap-1.5"
+          animate={{ y: [5, -8, 5] }}
+          transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
+          style={{ transform: "translateZ(90px)" }}
+          className="absolute -top-2 right-2 px-3.5 py-1.5 rounded-full bg-[#F4F1E9] border border-[#C5A36B] shadow-lg text-[11px] font-semibold text-[#404744] flex items-center gap-2"
         >
           <span className="w-2 h-2 rounded-full bg-[#C5A36B] animate-ping" />
-          <span>Estrategia 360°</span>
+          <span>Estrategia Integral</span>
         </motion.div>
 
         <motion.div
-          animate={{ y: [-6, 6, -6] }}
-          transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-          style={{ transform: "translateZ(75px)" }}
-          className="absolute -bottom-2 left-2 px-3 py-1.5 rounded-full bg-[#71877B] border border-[#F4F1E9]/40 shadow-md text-[11px] font-semibold text-[#F4F1E9]"
+          animate={{ y: [-6, 7, -6] }}
+          transition={{ repeat: Infinity, duration: 4.1, ease: "easeInOut" }}
+          style={{ transform: "translateZ(85px)" }}
+          className="absolute -bottom-2 left-2 px-3.5 py-1.5 rounded-full bg-[#71877B] border border-[#C5A36B]/60 shadow-lg text-[11px] font-semibold text-[#F4F1E9] flex items-center gap-1.5"
         >
-          Identidad + Automatización
+          <span className="text-[#C5A36B]">◆</span>
+          <span>Identidad + Automatización</span>
         </motion.div>
       </motion.div>
     </div>
   );
 }
 
-export function Service3DGraphic({ id }) {
-  const variants = {
-    "01": (
-      <div className="relative w-16 h-16 mx-auto" style={{ perspective: "600px" }}>
+export function Service3DGraphic() {
+  return (
+    <div className="relative w-16 h-16 mx-auto shrink-0" style={{ perspective: "700px" }}>
+      <motion.div
+        animate={{
+          rotateY: [-18, 18, -18],
+          rotateX: [12, -12, 12],
+          y: [-3, 3, -3],
+        }}
+        transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
+        style={{ transformStyle: "preserve-3d" }}
+        className="w-full h-full rounded-2xl bg-gradient-to-br from-[#71877B] to-[#404744] shadow-lg flex items-center justify-center border border-[#C5A36B]/50 relative overflow-hidden"
+      >
         <motion.div
-          animate={{ rotateY: [-18, 18, -18], rotateX: [12, -12, 12] }}
-          transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
-          className="w-full h-full rounded-2xl bg-gradient-to-br from-[#71877B] to-[#404744] shadow-lg flex items-center justify-center border border-[#C5A36B]/40"
+          animate={{ rotateZ: 360 }}
+          transition={{ repeat: Infinity, duration: 10, ease: "linear" }}
+          className="w-9 h-9 rounded-xl border border-dashed border-[#C5A36B]/80 flex items-center justify-center"
         >
-          <div className="w-8 h-8 rounded-full border-2 border-[#C5A36B] flex items-center justify-center">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#F4F1E9] animate-ping" />
-          </div>
+          <div className="w-4 h-4 rounded-sm bg-[#C5A36B]" />
         </motion.div>
-      </div>
-    ),
-    "02": (
-      <div className="relative w-16 h-16 mx-auto" style={{ perspective: "600px" }}>
-        <motion.div
-          animate={{ rotateY: [20, -20, 20], y: [-3, 3, -3] }}
-          transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-          className="w-full h-full rounded-2xl bg-gradient-to-tr from-[#404744] to-[#71877B] shadow-lg p-2.5 flex flex-col justify-between border border-[#C5A36B]/40"
-        >
-          <div className="flex gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A36B]" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F4F1E9]/60" />
-          </div>
-          <div className="grid grid-cols-2 gap-1.5">
-            <div className="h-5 rounded bg-[#F4F1E9]/20" />
-            <div className="h-5 rounded bg-[#C5A36B]/80" />
-          </div>
-        </motion.div>
-      </div>
-    ),
-    "03": (
-      <div className="relative w-16 h-16 mx-auto" style={{ perspective: "600px" }}>
-        <motion.div
-          animate={{ rotateZ: [-5, 5, -5], rotateY: [-18, 18, -18] }}
-          transition={{ repeat: Infinity, duration: 4.8, ease: "easeInOut" }}
-          className="w-full h-full rounded-2xl bg-gradient-to-br from-[#71877B] via-[#5a6f63] to-[#404744] shadow-lg p-3 flex flex-col justify-center gap-1.5 border border-[#C5A36B]/40"
-        >
-          <div className="w-10 h-2 rounded-full bg-[#C5A36B]" />
-          <div className="w-7 h-2 rounded-full bg-[#F4F1E9]/85" />
-          <div className="w-4 h-2 rounded-full bg-[#F4F1E9]/50" />
-        </motion.div>
-      </div>
-    ),
-    "04": (
-      <div className="relative w-16 h-16 mx-auto" style={{ perspective: "600px" }}>
-        <motion.div
-          animate={{ rotateY: [0, 180, 360] }}
-          transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
-          className="w-full h-full rounded-2xl bg-gradient-to-br from-[#C5A36B] to-[#8e7142] shadow-lg flex items-center justify-center"
-        >
-          <div className="w-7 h-7 rotate-45 border-2 border-[#404744] bg-[#F4F1E9]/90" />
-        </motion.div>
-      </div>
-    ),
-    "05": (
-      <div className="relative w-16 h-16 mx-auto" style={{ perspective: "600px" }}>
-        <motion.div
-          animate={{ rotateX: [-14, 14, -14], rotateY: [14, -14, 14] }}
-          transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
-          className="w-full h-full rounded-2xl bg-gradient-to-tr from-[#404744] to-[#71877B] shadow-lg p-3 flex items-end justify-between gap-1 border border-[#C5A36B]/40"
-        >
-          <div className="w-2 h-4 rounded-t bg-[#F4F1E9]/50" />
-          <div className="w-2 h-6 rounded-t bg-[#F4F1E9]/80" />
-          <div className="w-2 h-9 rounded-t bg-[#C5A36B]" />
-        </motion.div>
-      </div>
-    ),
-  };
-
-  return variants[id] || variants["01"];
+      </motion.div>
+    </div>
+  );
 }

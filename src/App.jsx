@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Calendar, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Calendar, Sparkles, Leaf } from "lucide-react";
 import { CodexCorner, GrecaFrieze, HeroCodex3D } from "./components/GrecasCantera";
 import AboutAndServices from "./components/AboutAndServices";
 import AuditPlansFooter from "./components/AuditPlansFooter";
@@ -98,25 +98,21 @@ const SERVICES_DATA = [
 
 const REASONS_DATA = [
   {
-    num: "01",
     title: "Diferenciador: Traducción Comercial Real",
     text: "No vendemos adornos digitales ni tecnicismos vacíos: traducimos el valor auténtico de tu empresa en sistemas claros que venden y operan solos.",
     highlight: true,
   },
   {
-    num: "02",
     title: "Enfoque en Ventas Directas",
     text: "Reducimos tu dependencia de intermediarios y comisiones altas conectando tu marca directamente con turistas, inversionistas y compradores.",
     highlight: false,
   },
   {
-    num: "03",
     title: "Diagnóstico Antes de Invertir",
     text: "Auditamos tu operación real en 5 días antes de proponer desarrollo o pauta, asegurando que cada peso invertido tenga retorno medible.",
     highlight: false,
   },
   {
-    num: "04",
     title: "Raíz Oaxaqueña, Estándar Global",
     text: "Cercanía, palabra y acompañamiento honesto desde la Mixteca, respaldados por tecnología moderna y velocidad de clase internacional.",
     highlight: false,
@@ -124,30 +120,30 @@ const REASONS_DATA = [
 ];
 
 const CLIENT_LOGOS = [
-  { name: "Punto Gráfico", file: "/logos/punto-grafico.png", initials: "PG" },
-  { name: "Veeñuusavi", file: "/logos/veenuusavi.png", initials: "VN" },
-  { name: "Ruta de Hongos Mixteca", file: "/logos/ruta-hongos.png", initials: "RH" },
-  { name: "Nuu México", file: "/logos/nuu-mexico.png", initials: "NM" },
-  { name: "Alimentos y Snacks Saludables", file: "/logos/alimentos-snacks.png", initials: "AS" },
+  { name: "Punto Gráfico", file: "/logos/punto-grafico.png" },
+  { name: "Veeñuusavi", file: "/logos/veenuusavi.png" },
+  { name: "Ruta de Hongos Mixteca", file: "/logos/ruta-hongos.png" },
+  { name: "Nuu México", file: "/logos/nuu-mexico.png" },
+  { name: "Alimentos y Snacks Saludables", file: "/logos/alimentos-snacks.png" },
 ];
 
 const PLANS_DATA = [
   {
-    level: "Nivel 01 • Entrada",
-    name: "Diagnóstico 360°",
-    price: "$3,500 MXN",
-    billing: "Pago único • Bonificable al Nivel 02",
+    level: "Etapa Inicial",
+    name: "Diagnóstico Integral",
+    price: "",
+    billing: "Evaluación completa y hoja de ruta comercial",
     description:
-      "Consultoría inicial, prueba de cliente incógnito, análisis de competencia y hoja de ruta comercial en 5 días hábiles.",
+      "Consultoría inicial, prueba de cliente incógnito, análisis de competencia y hoja de ruta comercial personalizada.",
     cta: "Iniciar con diagnóstico",
-    wa: "Hola, Kaanva.mx me interesa maas informacion y cotizar el Diagnostico 360 para mi marca/empresa.",
+    wa: "Hola, Kaanva.mx me interesa maas informacion y cotizar el Diagnostico Integral para mi marca/empresa.",
     featured: false,
   },
   {
-    level: "Nivel 02 • Cimientos",
+    level: "Etapa Cimientos",
     name: "Sistema Digital de Ventas",
     price: "Proyecto a Medida",
-    billing: "50% anticipo / 50% entrega (o por hitos)",
+    billing: "Desarrollo por hitos claros",
     description:
       "Identidad visual sobria, sitio web o tienda en línea rápida, motor de reservas/cotizador y configuración de WhatsApp Business + CRM.",
     cta: "Cotizar sistema web",
@@ -155,10 +151,10 @@ const PLANS_DATA = [
     featured: true,
   },
   {
-    level: "Nivel 03 • Crecimiento",
+    level: "Etapa Crecimiento",
     name: "Dirección de Marketing",
     price: "",
-    billing: "Plan mensual a medida (más pauta directa del cliente)",
+    billing: "Acompañamiento mensual estratégico",
     description:
       "Campañas en Google y Meta Ads, mantenimiento web, posicionamiento en Google Maps y junta mensual de resultados.",
     cta: "Solicitar asesoría",
@@ -191,30 +187,50 @@ export default function App() {
       <header className="sticky top-0 z-40 bg-[#F4F1E9]/92 backdrop-blur-md border-b border-[#404744]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
           <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.04, y: -1 }}
+            whileTap={{ scale: 0.96 }}
             onClick={() => setConsultModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#71877B] text-[#F4F1E9] text-xs sm:text-sm font-medium shadow-sm hover:bg-[#404744] transition-colors"
+            className="group inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#71877B] text-[#F4F1E9] text-xs sm:text-sm font-medium shadow-md hover:bg-[#404744] transition-colors"
           >
-            <Calendar className="w-4 h-4 text-[#C5A36B]" />
+            <motion.span
+              animate={{ rotate: [0, -12, 12, 0] }}
+              transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
+              className="inline-flex"
+            >
+              <Calendar className="w-4 h-4 text-[#C5A36B]" />
+            </motion.span>
             <span>Agendar consulta</span>
           </motion.button>
 
           <div className="relative">
             <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="cantera-block px-4 py-2 rounded-xl border border-[#404744]/15 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-[#404744] hover:border-[#C5A36B] transition-all shadow-sm"
+              className="group cantera-block px-4 py-2 rounded-xl border border-[#404744]/15 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-[#404744] hover:border-[#C5A36B] transition-all shadow-sm"
             >
-              <svg viewBox="0 0 36 24" className="w-7 h-5 text-[#71877B]" fill="none">
+              <motion.svg
+                animate={{ rotate: menuOpen ? 90 : 0 }}
+                transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                viewBox="0 0 36 24"
+                className="w-7 h-5 text-[#71877B] group-hover:text-[#C5A36B] transition-colors"
+                fill="none"
+              >
                 <path
                   d="M2 20 V4 H16 V14 H8 V9 H12 M20 20 H34 V4 H24 V12 H30"
                   stroke="currentColor"
                   strokeWidth="2.3"
                 />
-                <rect x="16" y="17" width="4" height="4" fill="#C5A36B" />
-              </svg>
+                <motion.rect
+                  x="16"
+                  y="17"
+                  width="4"
+                  height="4"
+                  fill="#C5A36B"
+                  animate={{ scale: [1, 1.4, 1], opacity: [0.7, 1, 0.7] }}
+                  transition={{ repeat: Infinity, duration: 2 }}
+                />
+              </motion.svg>
               <span>{menuOpen ? "Cerrar" : "Menú"}</span>
             </motion.button>
 
@@ -273,26 +289,25 @@ export default function App() {
         </div>
       </header>
 
-      {/* INICIO */}
       <section id="inicio" className="relative pt-12 pb-20 px-6 overflow-hidden">
         <CodexCorner className="absolute top-4 left-4" />
         <CodexCorner className="absolute top-4 right-4 rotate-90" />
 
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="grid lg:grid-cols-12 gap-10 items-center mb-14">
-            {/* Columna izquierda: Textos cinéticos */}
             <div className="lg:col-span-7 text-center lg:text-left">
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#71877B]/12 border border-[#71877B]/25 text-[#71877B] text-xs font-semibold tracking-wider uppercase mb-6"
+                whileHover={{ scale: 1.04 }}
+                className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#71877B]/15 border border-[#C5A36B]/50 text-[#404744] text-xs font-semibold tracking-wider uppercase mb-6 shadow-sm"
               >
                 <motion.span
-                  animate={{ rotate: 360, scale: [1, 1.2, 1] }}
-                  transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
+                  animate={{ scale: [1, 1.3, 1] }}
+                  transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
                   className="inline-flex"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#C5A36B]" />
+                  <Sparkles className="w-4 h-4 text-[#C5A36B]" />
                 </motion.span>
                 <span>Hablamos claro • Generamos resultados</span>
               </motion.div>
@@ -354,13 +369,10 @@ export default function App() {
               </div>
             </div>
 
-            {/* Columna derecha: Escena 3D interactiva */}
             <div className="lg:col-span-5">
               <HeroCodex3D />
             </div>
           </div>
-
-          {/* 5 tarjetas cinéticas sin números */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
             {SERVICES_DATA.map((srv, index) => (
               <motion.button
@@ -386,325 +398,229 @@ export default function App() {
         </div>
       </section>
       <GrecaFrieze />
-      {/* ¿Por qué deberías elegirnos? (Sin números) */}
-      <section className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
-              Nuestro Diferenciador
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-2">
-              ¿Por qué deberías elegirnos?
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {REASONS_DATA.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                whileHover={{ y: -5, scale: 1.01 }}
-                className={`rounded-2xl p-7 border transition-shadow hover:shadow-lg ${
-                  item.highlight
-                    ? "bg-[#71877B] text-[#F4F1E9] border-[#C5A36B]"
-                    : "cantera-block text-[#404744] border-[#404744]/15"
-                }`}
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      item.highlight ? "bg-[#C5A36B]" : "bg-[#71877B]"
-                    }`}
-                  />
-                  <span
-                    className={`text-[11px] font-bold uppercase tracking-widest ${
-                      item.highlight ? "text-[#C5A36B]" : "text-[#71877B]"
-                    }`}
-                  >
-                    Ventaja Estratégica
-                  </span>
-                </div>
-                <h3 className="font-serif text-2xl font-semibold mb-2">{item.title}</h3>
-                <p
-                  className={`text-sm leading-relaxed ${
-                    item.highlight ? "text-[#F4F1E9]/90" : "text-[#404744]/80"
-                  }`}
-                >
-                  {item.text}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <GrecaFrieze />
-
-      {/* Cintilla Futurista de Alta Tecnología */}
-      <section className="px-6 py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-6xl mx-auto rounded-3xl bg-[#404744] text-[#F4F1E9] p-8 sm:p-14 relative overflow-hidden border border-[#C5A36B]/40 shadow-2xl"
-        >
-          <div
-            className="absolute inset-0 opacity-15 pointer-events-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, #C5A36B 1px, transparent 1px), linear-gradient(to bottom, #C5A36B 1px, transparent 1px)",
-              backgroundSize: "38px 38px",
-            }}
-          />
-
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: 28, ease: "linear" }}
-            className="w-80 h-80 border border-dashed border-[#C5A36B]/35 rounded-full absolute -top-28 -right-24 pointer-events-none"
-          />
-          <motion.div
-            animate={{ rotate: -360 }}
-            transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-            className="w-56 h-56 border border-[#71877B]/50 rounded-full absolute -bottom-24 -left-20 pointer-events-none"
-          />
-
-          <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#71877B]/30 border border-[#C5A36B]/40 text-[#C5A36B] text-[11px] font-semibold uppercase tracking-widest mb-4">
-                <span className="w-2 h-2 rounded-full bg-[#C5A36B] animate-ping" />
-                <span>Arquitectura Digital de Nueva Generación</span>
-              </div>
-
-              <motion.h2
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="font-serif text-3xl sm:text-5xl font-semibold mb-4 leading-tight"
-              >
-                Eleva tu negocio con{" "}
-                <span className="italic text-[#C5A36B]">tecnología e identidad</span>
-              </motion.h2>
-
-              <p className="text-base sm:text-lg text-[#F4F1E9]/85 mb-8 max-w-xl mx-auto lg:mx-0">
-                Diseñamos ecosistemas web rápidos, catálogos automatizados y experiencias visuales
-                que proyectan autoridad y convierten visitas en ventas reales.
-              </p>
-
-              <motion.a
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                href={getWhatsAppUrl(
-                  "Hola, Kaanva.mx me interesa maas informacion y cotizar tus servicios para mi marca/empresa."
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors shadow-lg"
-              >
-                <span>Impulsar mi proyecto</span>
-                <ArrowRight className="w-4 h-4" />
-              </motion.a>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#2f3532]/90 border border-[#C5A36B]/35 p-5 backdrop-blur-md space-y-4">
-                <div className="flex items-center justify-between text-xs text-[#C5A36B] font-semibold">
-                  <span>SISTEMA ACTIVO KAANVA</span>
-                  <span className="px-2 py-0.5 rounded bg-[#71877B]/30 text-[#F4F1E9]">
-                    EN LÍNEA
-                  </span>
-                </div>
-
-                {[
-                  { label: "Velocidad & Experiencia Móvil", val: "99%" },
-                  { label: "Automatización de Respuesta", val: "24/7" },
-                  { label: "Identidad Visual & Confianza", val: "100%" },
-                ].map((metric, i) => (
-                  <div key={metric.label} className="space-y-1.5">
-                    <div className="flex justify-between text-xs text-[#F4F1E9]/85">
-                      <span>{metric.label}</span>
-                      <span className="font-bold text-[#C5A36B]">{metric.val}</span>
-                    </div>
-                    <div className="h-2 rounded-full bg-[#F4F1E9]/10 overflow-hidden">
-                      <motion.div
-                        initial={{ width: "0%" }}
-                        whileInView={{ width: "100%" }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.1, delay: i * 0.2, ease: "easeOut" }}
-                        className="h-full rounded-full bg-gradient-to-r from-[#71877B] to-[#C5A36B]"
-                      />
-                    </div>
+                <section className="py-20 px-6">
+                <div className="max-w-6xl mx-auto">
+                  <div className="text-center max-w-2xl mx-auto mb-12">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
+                      Nuestro Diferenciador
+                    </span>
+                    <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-2">
+                      ¿Por qué deberías elegirnos?
+                    </h2>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
-      <GrecaFrieze />
-
-      {/* Cintilla de Logos en Cantera Verde (#71877B) con logos en Cantera Amarilla (#C5A36B) sin textos */}
-      <section className="py-16 overflow-hidden bg-[#71877B] text-[#F4F1E9] border-y border-[#C5A36B]/35">
-        <div className="max-w-6xl mx-auto px-6 text-center mb-10">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
-            Casos Reales
-          </span>
-          <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#F4F1E9] mt-1">
-            Hemos ayudado a digitalizar a empresas
-          </h2>
-        </div>
-
-        <div className="space-y-5">
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
-            className="flex gap-6 w-max"
-          >
-            {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
-              <motion.div
-                key={`r1-${idx}`}
-                whileHover={{ scale: 1.07, y: -3 }}
-                className="w-[180px] h-[96px] rounded-2xl bg-[#404744]/25 border border-[#C5A36B]/35 hover:border-[#C5A36B] px-6 py-4 flex items-center justify-center backdrop-blur-sm transition-colors"
-                title={client.name}
-              >
-                <div
-                  aria-label={client.name}
-                  className="w-full h-full bg-[#C5A36B]"
-                  style={{
-                    WebkitMaskImage: `url(${client.file})`,
-                    maskImage: `url(${client.file})`,
-                    WebkitMaskSize: "contain",
-                    maskSize: "contain",
-                    WebkitMaskRepeat: "no-repeat",
-                    maskRepeat: "no-repeat",
-                    WebkitMaskPosition: "center",
-                    maskPosition: "center",
-                  }}
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <motion.div
-            animate={{ x: ["-50%", "0%"] }}
-            transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
-            className="flex gap-6 w-max"
-          >
-            {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
-              <motion.div
-                key={`r2-${idx}`}
-                whileHover={{ scale: 1.07, y: -3 }}
-                className="w-[180px] h-[96px] rounded-2xl bg-[#404744]/25 border border-[#C5A36B]/35 hover:border-[#C5A36B] px-6 py-4 flex items-center justify-center backdrop-blur-sm transition-colors"
-                title={client.name}
-              >
-                    <div
-                    aria-label={client.name}
-                    className="w-full h-full bg-[#C5A36B]"
+        
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {REASONS_DATA.map((item, idx) => (
+                      <motion.div
+                        key={item.title}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: idx * 0.08 }}
+                        whileHover={{ y: -5, scale: 1.01 }}
+                        className={`rounded-2xl p-7 border transition-shadow hover:shadow-lg ${
+                          item.highlight
+                            ? "bg-[#71877B] text-[#F4F1E9] border-[#C5A36B]"
+                            : "cantera-block text-[#404744] border-[#404744]/15"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 mb-3">
+                          <span
+                            className={`w-2 h-2 rounded-full ${
+                              item.highlight ? "bg-[#C5A36B]" : "bg-[#71877B]"
+                            }`}
+                          />
+                          <span
+                            className={`text-[11px] font-bold uppercase tracking-widest ${
+                              item.highlight ? "text-[#C5A36B]" : "text-[#71877B]"
+                            }`}
+                          >
+                            Ventaja Estratégica
+                          </span>
+                        </div>
+                        <h3 className="font-serif text-2xl font-semibold mb-2">{item.title}</h3>
+                        <p
+                          className={`text-sm leading-relaxed ${
+                            item.highlight ? "text-[#F4F1E9]/90" : "text-[#404744]/80"
+                          }`}
+                        >
+                          {item.text}
+                        </p>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+        
+              <GrecaFrieze />
+        
+              <section className="px-6 py-12">
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="max-w-6xl mx-auto rounded-3xl bg-[#404744] text-[#F4F1E9] p-8 sm:p-14 relative overflow-hidden border border-[#C5A36B]/45 shadow-2xl"
+                >
+                  <div
+                    className="absolute inset-0 opacity-15 pointer-events-none"
                     style={{
-                      WebkitMaskImage: `url(${client.file})`,
-                      maskImage: `url(${client.file})`,
-                      WebkitMaskSize: "contain",
-                      maskSize: "contain",
-                      WebkitMaskRepeat: "no-repeat",
-                      maskRepeat: "no-repeat",
-                      WebkitMaskPosition: "center",
-                      maskPosition: "center",
+                      backgroundImage:
+                        "linear-gradient(to right, #C5A36B 1px, transparent 1px), linear-gradient(to bottom, #C5A36B 1px, transparent 1px)",
+                      backgroundSize: "38px 38px",
                     }}
                   />
+        
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ repeat: Infinity, duration: 28, ease: "linear" }}
+                    className="w-80 h-80 border border-dashed border-[#C5A36B]/35 rounded-full absolute -top-28 -right-24 pointer-events-none"
+                  />
+                  <motion.div
+                    animate={{ rotate: -360 }}
+                    transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+                    className="w-56 h-56 border border-[#71877B]/50 rounded-full absolute -bottom-24 -left-20 pointer-events-none"
+                  />
+        
+                  <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-7 text-center lg:text-left">
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#71877B]/30 border border-[#C5A36B]/45 text-[#C5A36B] text-[11px] font-semibold uppercase tracking-widest mb-4">
+                        <span className="w-2 h-2 rounded-full bg-[#C5A36B] animate-ping" />
+                        <span>Arquitectura Digital de Nueva Generación</span>
+                      </div>
+        
+                      <motion.h2
+                        initial={{ opacity: 0, x: -20 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        className="font-serif text-3xl sm:text-5xl font-semibold mb-4 leading-tight"
+                      >
+                        Eleva tu negocio con{" "}
+                        <span className="italic text-[#C5A36B]">tecnología e identidad</span>
+                      </motion.h2>
+        
+                      <p className="text-base sm:text-lg text-[#F4F1E9]/85 mb-8 max-w-xl mx-auto lg:mx-0">
+                        Diseñamos ecosistemas web rápidos, catálogos automatizados y experiencias visuales
+                        que proyectan autoridad y convierten visitas en ventas reales.
+                      </p>
+        
+                      <motion.a
+                        whileHover={{ scale: 1.04 }}
+                        whileTap={{ scale: 0.96 }}
+                        href={getWhatsAppUrl(
+                          "Hola, Kaanva.mx me interesa maas informacion y cotizar tus servicios para mi marca/empresa."
+                        )}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors shadow-lg"
+                      >
+                        <span>Impulsar mi proyecto</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </motion.a>
+                    </div>
+        
+                    <div className="lg:col-span-5">
+                      <div className="rounded-2xl bg-[#2f3532]/90 border border-[#C5A36B]/40 p-6 backdrop-blur-md space-y-5 relative overflow-hidden">
+                        <div className="flex items-center justify-between text-xs text-[#C5A36B] font-semibold">
+                          <span className="tracking-widest">ECOSISTEMA KAANVA</span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#71877B]/35 text-[#F4F1E9] flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#C5A36B] animate-pulse" />
+                            ACTIVO
+                          </span>
+                        </div>
+        
+                        {[
+                          { label: "Velocidad & Experiencia Móvil", status: "ÓPTIMO" },
+                          { label: "Automatización de Respuesta", status: "CONTINUO" },
+                          { label: "Identidad Visual & Confianza", status: "AUTÉNTICO" },
+                        ].map((item, i) => (
+                          <div key={item.label} className="space-y-2">
+                            <div className="flex justify-between text-xs text-[#F4F1E9]/90">
+                              <span>{item.label}</span>
+                              <span className="font-bold tracking-wider text-[#C5A36B]">
+                                {item.status}
+                              </span>
+                            </div>
+                            <div className="h-2 rounded-full bg-[#F4F1E9]/10 overflow-hidden">
+                              <motion.div
+                                initial={{ width: "0%" }}
+                                whileInView={{ width: "100%" }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 1.2, delay: i * 0.25, ease: "easeOut" }}
+                                className="h-full rounded-full bg-gradient-to-r from-[#71877B] via-[#C5A36B] to-[#F4F1E9]"
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </section>
-  
-        <GrecaFrieze />  
-      {/* Testimonios reales */}
-      <section className="py-20 px-6 bg-[#F4F1E9]">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center max-w-2xl mx-auto mb-12"
-          >
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
-              Experiencias Reales
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-2">
-              Lo que dicen quienes ya transformaron su marca
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-7">
-            {[
-              {
-                quote:
-                  "Queríamos que la gente sintiera la magia del bosque y nuestra cultura desde antes de visitarnos, pero no sabíamos cómo transmitirlo en internet. Entendieron perfectamente la esencia de la región para crear nuestro logo y la página web. Ahora los viajeros encuentran toda la información de nuestros recorridos súper rápido y llegan con mucha más confianza. ¡Se nota el cariño y el profesionalismo en cada detalle!",
-                author: "Itahi Bautista",
-                project: "Ruta de Hongos Mixteca",
-              },
-              {
-                quote:
-                  "Dar el salto para que nuestro proyecto se viera formal era todo un reto. Necesitábamos una imagen que honrara nuestras raíces pero que se viera moderna y atractiva para vender fuera de la región. El resultado del logotipo y la tienda digital así como nuestro catálogo automático, superó lo que imaginábamos; hoy nuestros clientes nos toman mucho más en serio y cerrar ventas se volvió mucho más sencillo.",
-                author: "Sil García",
-                project: "Marca Regional",
-              },
-              {
-                quote:
-                  "Yo solo tenía la idea en la cabeza y mucha ilusión, pero cero conocimientos de diseño o páginas web. Me guiaron paso a paso con muchísima paciencia. Ver por fin mi logo listo, catálogo automático de mis productos y servicios de bienes raíces y mi página funcionando en el celular me dio el empujón que necesitaba. Mis clientes siempre me chulean lo bonita y fácil de usar que está la web.",
-                author: "Ivón",
-                project: "Fundadora de Veeñuusavi",
-              },
-            ].map((item, idx) => (
-              <motion.article
-                key={item.author}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                whileHover={{ y: -5 }}
-                className="cantera-block rounded-3xl p-7 sm:p-8 border border-[#404744]/15 hover:border-[#C5A36B] shadow-sm flex flex-col justify-between transition-all"
-              >
-                <div>
-                  <div className="font-serif text-5xl leading-none text-[#C5A36B] mb-3 select-none">
-                    “
-                  </div>
-                  <p className="text-sm sm:text-[15px] text-[#404744]/85 leading-relaxed italic">
-                    {item.quote}
-                  </p>
+              </section>
+        
+              <GrecaFrieze />
+        
+              <section className="py-16 overflow-hidden bg-[#71877B] text-[#F4F1E9] border-y border-[#C5A36B]/40">
+                <div className="max-w-6xl mx-auto px-6 text-center mb-10">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
+                    Alianzas y Proyectos
+                  </span>
+                  <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#F4F1E9] mt-1">
+                    Hemos ayudado a digitalizar a empresas
+                  </h2>
                 </div>
-
-                <div className="mt-6 pt-4 border-t border-[#404744]/10 flex items-center justify-between gap-3">
-                  <div>
-                    <div className="font-serif text-lg font-semibold text-[#404744]">
-                      — {item.author}
-                    </div>
-                    <div className="text-xs font-medium text-[#71877B]">
-                      {item.project}
-                    </div>
-                  </div>
-                  <span className="text-[#C5A36B] text-xs tracking-widest">★★★★★</span>
+        
+                <div className="space-y-5">
+                  {[0, 1].map((row) => (
+                    <motion.div
+                      key={row}
+                      animate={{ x: row === 0 ? ["0%", "-50%"] : ["-50%", "0%"] }}
+                      transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
+                      className="flex gap-6 w-max"
+                    >
+                      {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
+                        <motion.div
+                          key={`row-${row}-${idx}`}
+                          whileHover={{ scale: 1.08, y: -3 }}
+                          className="w-[180px] h-[96px] rounded-2xl bg-[#404744]/25 border border-[#C5A36B]/40 hover:border-[#C5A36B] px-6 py-4 flex items-center justify-center backdrop-blur-sm transition-colors"
+                          title={client.name}
+                        >
+                          {client.name === "Alimentos y Snacks Saludables" ? (
+                            <Leaf className="w-11 h-11 text-[#C5A36B]" strokeWidth={1.8} />
+                          ) : (
+                            <div
+                              aria-label={client.name}
+                              className="w-full h-full bg-[#C5A36B]"
+                              style={{
+                                WebkitMaskImage: `url(${client.file})`,
+                                maskImage: `url(${client.file})`,
+                                WebkitMaskSize: "contain",
+                                maskSize: "contain",
+                                WebkitMaskRepeat: "no-repeat",
+                                maskRepeat: "no-repeat",
+                                WebkitMaskPosition: "center",
+                                maskPosition: "center",
+                              }}
+                            />
+                          )}
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  ))}
                 </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <AboutAndServices
-        services={SERVICES_DATA}
-        selectedService={selectedService}
-        setSelectedService={setSelectedService}
-      />
-
-      <AuditPlansFooter
-        plans={PLANS_DATA}
-        navItems={NAV_ITEMS}
-        consultModalOpen={consultModalOpen}
-        setConsultModalOpen={setConsultModalOpen}
-      />
-    </div>
-  );
-}
+              </section>
+        
+              <AboutAndServices
+                services={SERVICES_DATA}
+                selectedService={selectedService}
+                setSelectedService={setSelectedService}
+              />
+        
+              <AuditPlansFooter
+                plans={PLANS_DATA}
+                consultModalOpen={consultModalOpen}
+                setConsultModalOpen={setConsultModalOpen}
+              />
+            </div>
+          );
+        }
+        
