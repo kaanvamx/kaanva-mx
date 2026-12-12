@@ -652,7 +652,7 @@ export default function App() {
                         className="max-h-14 max-w-full object-contain"
                         style={{
                           filter:
-                            "grayscale(100%) contrast(150%) brightness(110%) sepia(100%) hue-rotate(355deg) saturate(260%)",
+                            "brightness(0) invert(1) sepia(55%) saturate(580%) hue-rotate(356deg) brightness(92%) contrast(90%)",
                         }}
                         onError={(e) => {
                           e.currentTarget.style.display = "none";

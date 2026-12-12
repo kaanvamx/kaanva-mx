@@ -246,46 +246,115 @@ export function SittingCanteraSculpture({ isStanding, onToggle }) {
     </motion.button>
   );
 }
-export function HandsComputer3D({ activeStage = 0 }) {
+export function HandsComputer3D({ activeStage = 0, isGlowing = false, onInteract }) {
   return (
-    <div style={{ perspective: 1100 }} className="relative w-full max-w-md mx-auto h-56 flex items-center justify-center select-none">
+    <div
+      onMouseEnter={onInteract}
+      onClick={onInteract}
+      style={{ perspective: 1200 }}
+      className="relative w-full max-w-xl mx-auto h-72 flex items-center justify-center cursor-pointer select-none group"
+    >
+      {/* Aura holográfica alrededor de la terminal */}
       <motion.div
-        animate={{ rotateY: [-8, 8, -8], rotateX: [4, -4, 4] }}
-        transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
+        animate={{
+          scale: isGlowing ? [1, 1.2, 1] : [0.92, 1.04, 0.92],
+          opacity: isGlowing ? [0.45, 0.75, 0.45] : [0.2, 0.35, 0.2],
+        }}
+        transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
+        className="absolute inset-6 rounded-full bg-gradient-to-tr from-[#71877B]/40 via-[#C5A36B]/40 to-transparent blur-2xl pointer-events-none"
+      />
+
+      <motion.div
+        animate={{
+          rotateY: [-7, 7, -7],
+          rotateX: [4, -4, 4],
+          y: [-4, 4, -4],
+        }}
+        transition={{ repeat: Infinity, duration: 5.5, ease: "easeInOut" }}
         style={{ transformStyle: "preserve-3d" }}
-        className="relative w-72 h-48 flex flex-col items-center justify-center"
+        className="relative w-80 sm:w-96 flex flex-col items-center"
       >
+        {/* Marco exterior tallado en Piedra Cantera */}
         <div
-          style={{ transform: "translateZ(35px)" }}
-          className="w-56 h-32 rounded-2xl bg-gradient-to-br from-[#404744] to-[#282d2b] border-2 border-[#C5A36B] shadow-[0_16px_36px_rgba(197,163,107,0.3)] p-3.5 flex flex-col justify-between"
+          style={{ transform: "translateZ(40px)" }}
+          className="w-full h-48 rounded-3xl cantera-stone-block p-3 border-2 border-[#C5A36B] shadow-[0_22px_50px_rgba(64,71,68,0.35)] relative"
         >
-          <span className="text-[10px] font-bold tracking-widest text-[#C5A36B]">
-            ETAPA 0{activeStage + 1} • ACTIVA
-          </span>
-          <div className="space-y-2">
-            <motion.div animate={{ width: ["45%", "90%", "65%"] }} transition={{ repeat: Infinity, duration: 2.4 }} className="h-1.5 rounded-full bg-[#C5A36B]" />
-            <motion.div animate={{ width: ["75%", "40%", "85%"] }} transition={{ repeat: Infinity, duration: 2.8 }} className="h-1.5 rounded-full bg-[#71877B]" />
-          </div>
+          {/* Glifos de cantera en las esquinas del monitor */}
+          <span className="absolute top-1.5 left-2.5 text-[10px] text-[#71877B] font-bold">❖</span>
+          <span className="absolute top-1.5 right-2.5 text-[10px] text-[#71877B] font-bold">❖</span>
+
+          {/* Pantalla Futurista Brillante */}
+          <motion.div
+            animate={{
+              boxShadow: isGlowing
+                ? "0 0 35px rgba(197, 163, 107, 0.75), inset 0 0 25px rgba(197, 163, 107, 0.35)"
+                : "0 0 15px rgba(113, 135, 123, 0.35)",
+            }}
+            className="w-full h-full rounded-2xl bg-gradient-to-br from-[#262b29] via-[#343b38] to-[#1e2220] border border-[#C5A36B]/80 p-4 flex flex-col justify-between relative overflow-hidden"
+          >
+            {/* Destello diagonal al pasar cursor o clic */}
+            <motion.div
+              animate={{ x: ["-130%", "230%"] }}
+              transition={{ repeat: Infinity, duration: isGlowing ? 2.2 : 4.5, ease: "easeInOut" }}
+              className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#C5A36B]/30 to-transparent -skew-x-12 pointer-events-none"
+            />
+
+            <div className="flex items-center justify-between relative z-10">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#C5A36B] animate-ping" />
+                <span className="text-[10px] font-bold tracking-widest text-[#C5A36B] uppercase">
+                  TERMINAL KAANVA • ETAPA 0{activeStage + 1}
+                </span>
+              </div>
+              <span className="text-[10px] px-2 py-0.5 rounded bg-[#71877B]/40 text-[#F4F1E9] font-semibold">
+                {isGlowing ? "VENTANAS ACTIVAS" : "PASA EL CURSOR"}
+              </span>
+            </div>
+
+            {/* Núcleo holográfico central */}
+            <div className="my-auto flex items-center justify-center gap-4 relative z-10">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 12, ease: "linear" }}
+                className="w-12 h-12 rounded-xl border border-dashed border-[#C5A36B] flex items-center justify-center"
+              >
+                <div className="w-5 h-5 rotate-45 bg-[#C5A36B]/80 shadow-[0_0_12px_#C5A36B]" />
+              </motion.div>
+              <div className="space-y-2 flex-1">
+                <motion.div
+                  animate={{ width: ["45%", "95%", "70%"] }}
+                  transition={{ repeat: Infinity, duration: 2.4 }}
+                  className="h-1.5 rounded-full bg-[#C5A36B]"
+                />
+                <motion.div
+                  animate={{ width: ["80%", "45%", "90%"] }}
+                  transition={{ repeat: Infinity, duration: 2.8 }}
+                  className="h-1.5 rounded-full bg-[#71877B]"
+                />
+                <motion.div
+                  animate={{ width: ["60%", "85%", "50%"] }}
+                  transition={{ repeat: Infinity, duration: 2.1 }}
+                  className="h-1.5 rounded-full bg-[#F4F1E9]/60"
+                />
+              </div>
+            </div>
+
+            <div className="text-center text-[10px] tracking-widest uppercase text-[#C5A36B]/90 relative z-10">
+              {isGlowing ? "Explora las etapas flotantes abajo" : "Toca la pantalla para desplegar"}
+            </div>
+          </motion.div>
         </div>
-        <div style={{ transform: "translateZ(20px) rotateX(55deg)" }} className="w-64 h-12 -mt-2 rounded-xl bg-[#71877B] border border-[#C5A36B]/70 shadow-lg" />
-        <motion.div
-          animate={{ y: [0, -5, 0], x: [-3, 3, -3] }}
-          transition={{ repeat: Infinity, duration: 0.7, ease: "easeInOut" }}
-          style={{ transform: "translateZ(55px)" }}
-          className="absolute bottom-3 left-10 w-14 h-9 rounded-full bg-[#C5A36B] border border-[#404744] shadow-md"
+
+        {/* Pedestal monolítico de Piedra Cantera */}
+        <div
+          style={{ transform: "translateZ(25px)" }}
+          className="w-24 h-6 cantera-stone-green border-x-2 border-[#C5A36B]/60"
         />
-        <motion.div
-          animate={{ y: [-4, 1, -4], x: [3, -3, 3] }}
-          transition={{ repeat: Infinity, duration: 0.65, ease: "easeInOut" }}
-          style={{ transform: "translateZ(55px)" }}
-          className="absolute bottom-3 right-10 w-14 h-9 rounded-full bg-[#C5A36B] border border-[#404744] shadow-md"
+        <div
+          style={{ transform: "translateZ(30px) rotateX(45deg)" }}
+          className="w-56 h-7 rounded-xl cantera-stone-block border-2 border-[#C5A36B]/70 shadow-lg"
         />
       </motion.div>
     </div>
   );
-}
-
-export function Service3DGraphic({ id }) {
-  const num = parseInt(String(id || "1"), 10) - 1;
-  return <CanteraStoneSculpture index={isNaN(num) ? 0 : num} />;
 }
