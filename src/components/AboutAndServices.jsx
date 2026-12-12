@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, BookOpen, CheckCircle2, Sparkles, X } from "lucide-react";
-import { GrecaFrieze, Service3DGraphic } from "./GrecasCantera";
+import { GrecaFrieze, Service3DGraphic, SittingCanteraSculpture } from "./GrecasCantera";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 
 const SERVICE_ARTICLES = [
@@ -61,122 +61,118 @@ export default function AboutAndServices({
   setSelectedService,
 }) {
   const [activeArticleIdx, setActiveArticleIdx] = useState(0);
+  const [libroAbierto, setLibroAbierto] = useState(false);
   const currentArticle = SERVICE_ARTICLES[activeArticleIdx];
   return (
     <>
-      {/* NOSOTROS (Con atmósfera 3D/4D futurista) */}
-      <section id="nosotros" className="py-24 px-6 border-t border-[#404744]/10 relative overflow-hidden">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
-          className="w-[520px] h-[520px] rounded-full border border-dashed border-[#71877B]/20 absolute -top-32 -left-40 pointer-events-none"
-        />
-
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-start relative z-10">
-          <motion.div
-            initial={{ opacity: 0, x: -28 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65 }}
-            className="lg:col-span-5"
-          >
+      {/* NOSOTROS: Escultura de Piedra Cantera Sentada -> Se pone de pie y abre como Libro 3D */}
+      <section
+        id="nosotros"
+        onMouseEnter={() => setLibroAbierto(true)}
+        className="py-24 px-6 border-t border-[#404744]/10 relative overflow-hidden"
+      >
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#C5A36B] mb-2">
               <span className="w-2 h-2 rounded-full bg-[#C5A36B] animate-ping" />
               <span>Identidad • Innovación</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-1 mb-6">
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744]">
               Nosotros
             </h2>
-            <p className="text-base text-[#404744]/85 leading-relaxed mb-4">
-              En <strong className="text-[#404744]">Kaanva.mx</strong> entendemos que tu negocio es
-              el resultado de años de esfuerzo. Nuestra misión es traducir ese valor en una
-              presencia digital sólida, funcional y estética.
-            </p>
-            <p className="text-base text-[#404744]/80 leading-relaxed mb-6">
-              Honramos la solidez de lo bien hecho —como la piedra cantera— y lo integramos con
-              herramientas modernas de diseño web, tiendas en línea y automatización.
-            </p>
-            <motion.div
-              whileHover={{ scale: 1.02, x: 6 }}
-              className="relative overflow-hidden p-5 rounded-2xl bg-[#71877B]/15 border-l-4 border-[#C5A36B] text-sm font-medium text-[#404744] shadow-md"
-            >
-              <motion.div
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-                className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#C5A36B]/20 to-transparent pointer-events-none"
-              />
-              "No vendemos páginas de adorno; construimos activos digitales que trabajan por ti."
-            </motion.div>
-          </motion.div>
+          </div>
 
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5" style={{ perspective: 1200 }}>
-            {[
-              {
-                title: "Diseño con Estrategia",
-                desc: "Cada sección, botón y texto está pensado para guiar a tus visitantes hacia el contacto o la compra.",
-              },
-              {
-                title: "Tecnología Accesible",
-                desc: "Implementamos soluciones modernas y autoadministrables sin que tengas que lidiar con tecnicismos.",
-              },
-              {
-                title: "Identidad Auténtica",
-                desc: "Creamos marcas memorables que proyectan confianza profesional y conectan con tus clientes.",
-              },
-              {
-                title: "Acompañamiento Real",
-                desc: "Te guiamos desde la idea inicial hasta el lanzamiento y optimización continua de tu ecosistema.",
-              },
-            ].map((val, idx) => (
+          {/* Escultura central interactiva */}
+          <div className="mb-10">
+            <SittingCanteraSculpture
+              isStanding={libroAbierto}
+              onToggle={() => setLibroAbierto((prev) => !prev)}
+            />
+          </div>
+
+          {/* Libro 3D que se despliega al ponerse de pie la escultura */}
+          <AnimatePresence>
+            {libroAbierto && (
               <motion.div
-                key={val.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                animate={{
-                  y: [0, -6, 0],
-                  rotateY: [-2.5, 2.5, -2.5],
-                }}
-                viewport={{ once: true }}
-                transition={{
-                  opacity: { delay: idx * 0.1, duration: 0.5 },
-                  y: { repeat: Infinity, duration: 3.8 + idx * 0.4, ease: "easeInOut" },
-                  rotateY: { repeat: Infinity, duration: 5 + idx * 0.3, ease: "easeInOut" },
-                }}
-                whileHover={{ y: -12, rotateX: 6, rotateY: -6, scale: 1.03 }}
-                style={{ transformStyle: "preserve-3d" }}
-                className="group relative overflow-hidden cantera-block rounded-2xl p-6 border-2 border-[#404744]/15 hover:border-[#C5A36B] shadow-md hover:shadow-[0_20px_40px_rgba(113,135,123,0.22)] transition-colors"
+                initial={{ opacity: 0, rotateX: -25, scale: 0.94, y: 24 }}
+                animate={{ opacity: 1, rotateX: 0, scale: 1, y: 0 }}
+                exit={{ opacity: 0, rotateX: -20, scale: 0.94, y: 20 }}
+                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                style={{ perspective: 1400, transformOrigin: "top center" }}
+                className="grid lg:grid-cols-12 gap-8 items-stretch"
               >
-                <motion.div
-                  animate={{ x: ["-130%", "230%"] }}
-                  transition={{ repeat: Infinity, duration: 4.5, delay: idx * 0.5, ease: "easeInOut" }}
-                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#C5A36B]/18 to-transparent -skew-x-12 pointer-events-none"
-                />
-
-                <div className="flex items-center justify-between mb-3 relative z-10">
-                  <div className="flex items-center gap-2">
-                    <motion.span
-                      animate={{ scale: [1, 1.45, 1], opacity: [0.7, 1, 0.7] }}
-                      transition={{ repeat: Infinity, duration: 2.2, delay: idx * 0.25 }}
-                      className="w-2.5 h-2.5 rounded-full bg-[#C5A36B] shadow-[0_0_8px_#C5A36B]"
-                    />
-                    <span className="text-[11px] font-semibold uppercase tracking-widest text-[#71877B]">
-                      Pilar KAANVA
+                {/* Página Izquierda del Libro */}
+                <div className="lg:col-span-5 cantera-stone-block rounded-3xl p-8 border-2 border-[#C5A36B]/50 flex flex-col justify-between relative">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#71877B]">
+                      Esencia KAANVA
                     </span>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#404744] mt-2 mb-4">
+                      Solidez de cantera, visión digital
+                    </h3>
+                    <p className="text-sm sm:text-base text-[#404744]/85 leading-relaxed mb-4">
+                      En <strong className="text-[#404744]">Kaanva.mx</strong> entendemos que tu
+                      negocio es el resultado de años de esfuerzo. Nuestra misión es traducir ese
+                      valor en una presencia digital sólida, funcional y estética.
+                    </p>
+                    <p className="text-sm sm:text-base text-[#404744]/80 leading-relaxed mb-6">
+                      Honramos la solidez de lo bien hecho —como la piedra cantera— y lo integramos
+                      con herramientas modernas de diseño web, tiendas en línea y automatización.
+                    </p>
                   </div>
-                  <span className="text-[#C5A36B] text-xs opacity-70 group-hover:rotate-90 transition-transform duration-500">
-                    ❖
-                  </span>
+
+                  <div className="p-4 rounded-2xl bg-[#71877B] text-[#F4F1E9] border-l-4 border-[#C5A36B] text-sm font-medium shadow-md">
+                    "No vendemos páginas de adorno; construimos activos digitales que trabajan por
+                    ti."
+                  </div>
                 </div>
 
-                <h3 className="font-serif text-xl font-semibold text-[#404744] group-hover:text-[#71877B] transition-colors mb-2 relative z-10">
-                  {val.title}
-                </h3>
-                <p className="text-sm text-[#404744]/80 leading-relaxed relative z-10">
-                  {val.desc}
-                </p>
+                {/* Página Derecha del Libro: Los 4 Pilares en Bloques de Cantera */}
+                <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                  {[
+                    {
+                      title: "Diseño con Estrategia",
+                      desc: "Cada sección, botón y texto está pensado para guiar a tus visitantes hacia el contacto o la compra.",
+                    },
+                    {
+                      title: "Tecnología Accesible",
+                      desc: "Implementamos soluciones modernas y autoadministrables sin que tengas que lidiar con tecnicismos.",
+                    },
+                    {
+                      title: "Identidad Auténtica",
+                      desc: "Creamos marcas memorables que proyectan confianza profesional y conectan con tus clientes.",
+                    },
+                    {
+                      title: "Acompañamiento Real",
+                      desc: "Te guiamos desde la idea inicial hasta el lanzamiento y optimización continua de tu ecosistema.",
+                    },
+                  ].map((val, idx) => (
+                    <motion.div
+                      key={val.title}
+                      initial={{ opacity: 0, rotateY: 25, x: 20 }}
+                      animate={{ opacity: 1, rotateY: 0, x: 0 }}
+                      transition={{ delay: 0.1 + idx * 0.08, duration: 0.5 }}
+                      whileHover={{ y: -6, scale: 1.02 }}
+                      className="cantera-stone-block rounded-2xl p-6 border border-[#404744]/20 hover:border-[#C5A36B] transition-colors flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="w-2 h-2 rounded-full bg-[#C5A36B]" />
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-[#71877B]">
+                            Pilar Estratégico
+                          </span>
+                        </div>
+                        <h4 className="font-serif text-xl font-semibold text-[#404744] mb-2">
+                          {val.title}
+                        </h4>
+                        <p className="text-sm text-[#404744]/80 leading-relaxed">{val.desc}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </motion.div>
-            ))}
-          </div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
       <GrecaFrieze />

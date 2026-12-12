@@ -14,6 +14,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { HandsComputer3D } from "./GrecasCantera";
 import ContactForm from "./ContactForm";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 
@@ -81,6 +82,7 @@ export default function AuditPlansFooter({
 }) {
   const [activePillar, setActivePillar] = useState(AUDIT_PILLARS[0]);
   const [openFaq, setOpenFaq] = useState(0);
+  const [hoveredPlan, setHoveredPlan] = useState(0);
 
   return (
     <>
@@ -162,80 +164,17 @@ export default function AuditPlansFooter({
             </motion.div>
           </AnimatePresence>
 
-          {/* Tarjeta especial Diagnóstico Ejecutivo con escáner holográfico */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            whileHover={{ scale: 1.01 }}
-            className="relative overflow-hidden rounded-3xl bg-[#404744] text-[#F4F1E9] p-8 sm:p-12 border-2 border-[#C5A36B] shadow-2xl grid md:grid-cols-5 gap-8 items-center"
-          >
-            {/* Retícula sutil */}
-            <div
-              className="absolute inset-0 opacity-10 pointer-events-none"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, #C5A36B 1px, transparent 1px), linear-gradient(to bottom, #C5A36B 1px, transparent 1px)",
-                backgroundSize: "32px 32px",
-              }}
-            />
-
-            <div className="md:col-span-2 border-b md:border-b-0 md:border-r border-[#F4F1E9]/15 pb-6 md:pb-0 md:pr-8 relative z-10">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
-                Diagnóstico Ejecutivo
-              </span>
-              <div className="font-serif text-4xl sm:text-5xl font-bold mt-2 text-[#F4F1E9]">
-                $3,500 <span className="text-lg font-normal text-[#C5A36B]">MXN</span>
-              </div>
-              <p className="text-xs text-[#C5A36B] mt-3 leading-relaxed">
-                *100% bonificable si contratas tu Sistema Digital de Ventas en los siguientes 15
-                días.
-              </p>
-            </div>
-
-            <div className="md:col-span-3 space-y-4 relative z-10">
-              <ul className="space-y-3 text-sm sm:text-base text-[#F4F1E9]/90">
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A36B] font-bold">✓</span>
-                  <span>Reporte ejecutivo PDF limpio de 6 a 8 páginas con capturas reales.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A36B] font-bold">✓</span>
-                  <span>Semáforo general de salud digital en 4 pilares clave.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-[#C5A36B] font-bold">✓</span>
-                  <span>Sesión ejecutiva de 30 minutos con tu plan de acción en 3 pasos.</span>
-                </li>
-              </ul>
-
-              <div className="pt-3">
-                <motion.a
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
-                  href={getWhatsAppUrl(
-                    "Hola, Kaanva.mx me interesa maas informacion y cotizar el Diagnostico Ejecutivo de 5 Dias para mi marca/empresa."
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors shadow-lg"
-                >
-                  <span>Solicitar mi diagnóstico ahora</span>
-                  <ArrowRight className="w-4 h-4" />
-                </motion.a>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+          </div>
       </section>
-      {/* 5.- PLANES / ESQUEMA DE TRABAJO (Con tarjetas 3D flotantes) */}
+
+      {/* 5.- ESQUEMA DE TRABAJO INTERACTIVO 3D (Manos en computadora + Ventanas flotantes) */}
       <section id="planes" className="py-20 px-6 border-t border-[#404744]/10 relative overflow-hidden">
         <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center max-w-3xl mx-auto mb-14"
+            className="text-center max-w-3xl mx-auto mb-10"
           >
             <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
               Esquema de Trabajo
@@ -243,91 +182,96 @@ export default function AuditPlansFooter({
             <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-2">
               Crecimiento ordenado por etapas.
             </h2>
+            <p className="text-sm text-[#404744]/75 mt-3">
+              Pasa el cursor o selecciona cada etapa para explorar la ventana tridimensional de
+              trabajo.
+            </p>
           </motion.div>
 
+          {/* Escena 3D de Manos Trabajando en Computadora */}
+          <div className="mb-12">
+            <HandsComputer3D activeStage={hoveredPlan} />
+          </div>
+
+          {/* Ventanas Tridimensionales Flotantes */}
           <div className="grid md:grid-cols-3 gap-7" style={{ perspective: 1300 }}>
-            {plans.map((plan, idx) => (
-              <motion.div
-                key={plan.name}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                animate={{
-                  y: [0, -8, 0],
-                  rotateY: [-2.5, 2.5, -2.5],
-                }}
-                viewport={{ once: true }}
-                transition={{
-                  opacity: { delay: idx * 0.12, duration: 0.5 },
-                  y: { repeat: Infinity, duration: 3.8 + idx * 0.4, ease: "easeInOut" },
-                  rotateY: { repeat: Infinity, duration: 5 + idx * 0.3, ease: "easeInOut" },
-                }}
-                whileHover={{ y: -14, rotateX: 5, rotateY: -5, scale: 1.03 }}
-                style={{ transformStyle: "preserve-3d" }}
-                className={`group relative overflow-hidden rounded-3xl p-8 border-2 flex flex-col justify-between transition-colors shadow-lg ${
-                  plan.featured
-                    ? "bg-[#404744] text-[#F4F1E9] border-[#C5A36B] shadow-[0_24px_50px_rgba(64,71,68,0.28)]"
-                    : "cantera-block text-[#404744] border-[#404744]/15 hover:border-[#C5A36B]"
-                }`}
-              >
-                {/* Haz de escaneo diagonal */}
+            {plans.map((plan, idx) => {
+              const isFocused = hoveredPlan === idx;
+              return (
                 <motion.div
-                  animate={{ x: ["-130%", "230%"] }}
-                  transition={{ repeat: Infinity, duration: 4.5, delay: idx * 0.5, ease: "easeInOut" }}
-                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#C5A36B]/20 to-transparent -skew-x-12 pointer-events-none"
-                />
-
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
-                      {plan.level}
-                    </span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#C5A36B] animate-pulse" />
-                  </div>
-
-                  <h3 className="font-serif text-2xl sm:text-3xl font-semibold mb-3">
-                    {plan.name}
-                  </h3>
-
-                  {plan.price && (
-                    <div className="font-serif text-2xl font-bold text-[#C5A36B] mb-1">
-                      {plan.price}
-                    </div>
-                  )}
-
-                  <p
-                    className={`text-xs mb-5 ${
-                      plan.featured ? "text-[#F4F1E9]/70" : "text-[#404744]/65"
-                    }`}
-                  >
-                    {plan.billing}
-                  </p>
-
-                  <p
-                    className={`text-sm leading-relaxed mb-8 ${
-                      plan.featured ? "text-[#F4F1E9]/90" : "text-[#404744]/80"
-                    }`}
-                  >
-                    {plan.description}
-                  </p>
-                </div>
-
-                <motion.a
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  href={getWhatsAppUrl(plan.wa)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`relative z-10 w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full font-semibold text-sm transition-colors ${
-                    plan.featured
-                      ? "bg-[#C5A36B] text-[#404744] hover:bg-[#F4F1E9]"
-                      : "bg-[#71877B] text-[#F4F1E9] hover:bg-[#404744]"
+                  key={plan.name}
+                  onMouseEnter={() => setHoveredPlan(idx)}
+                  onClick={() => setHoveredPlan(idx)}
+                  animate={{
+                    y: isFocused ? -14 : [0, -5, 0],
+                    rotateX: isFocused ? 4 : 0,
+                    rotateY: isFocused ? 0 : idx === 0 ? 5 : idx === 2 ? -5 : 0,
+                    scale: isFocused ? 1.04 : 0.98,
+                  }}
+                  transition={{
+                    y: isFocused
+                      ? { duration: 0.3 }
+                      : { repeat: Infinity, duration: 3.8 + idx * 0.4, ease: "easeInOut" },
+                    scale: { duration: 0.3 },
+                  }}
+                  style={{ transformStyle: "preserve-3d" }}
+                  className={`group relative overflow-hidden rounded-3xl p-8 border-2 flex flex-col justify-between transition-colors cursor-pointer ${
+                    isFocused || plan.featured
+                      ? "cantera-stone-green text-[#F4F1E9] border-[#C5A36B] shadow-[0_24px_50px_rgba(64,71,68,0.28)]"
+                      : "cantera-stone-block text-[#404744] border-[#404744]/20 hover:border-[#C5A36B]"
                   }`}
                 >
-                  <span>{plan.cta}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </motion.a>
-              </motion.div>
-            ))}
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
+                        {plan.level}
+                      </span>
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full ${
+                          isFocused ? "bg-[#C5A36B] animate-ping" : "bg-[#C5A36B]/50"
+                        }`}
+                      />
+                    </div>
+
+                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold mb-3">
+                      {plan.name}
+                    </h3>
+
+                    <p
+                      className={`text-xs mb-5 ${
+                        isFocused || plan.featured ? "text-[#F4F1E9]/75" : "text-[#404744]/65"
+                      }`}
+                    >
+                      {plan.billing}
+                    </p>
+
+                    <p
+                      className={`text-sm leading-relaxed mb-8 ${
+                        isFocused || plan.featured ? "text-[#F4F1E9]/95" : "text-[#404744]/85"
+                      }`}
+                    >
+                      {plan.description}
+                    </p>
+                  </div>
+
+                  <motion.a
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    href={getWhatsAppUrl(plan.wa)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`relative z-10 w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full font-semibold text-sm transition-colors ${
+                      isFocused || plan.featured
+                        ? "bg-[#C5A36B] text-[#404744] hover:bg-[#F4F1E9]"
+                        : "bg-[#71877B] text-[#F4F1E9] hover:bg-[#404744]"
+                    }`}
+                  >
+                    <span>{plan.cta}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.a>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

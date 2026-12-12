@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Calendar, Sparkles, Leaf } from "lucide-react";
-import { CodexCorner, GrecaFrieze, HeroCodex3D } from "./components/GrecasCantera";
+import { CodexCorner, GrecaFrieze, HeroCodex3D, CanteraStoneSculpture } from "./components/GrecasCantera";
 import AboutAndServices from "./components/AboutAndServices";
 import PortalHud3D from "./components/PortalHud3D";
 import AuditPlansFooter from "./components/AuditPlansFooter";
@@ -392,19 +392,23 @@ export default function App() {
             className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto"
             style={{ perspective: 1200 }}
           >
+          <div
+            className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 max-w-6xl mx-auto"
+            style={{ perspective: 1300 }}
+          >
             {SERVICES_DATA.map((srv, index) => (
               <motion.button
                 key={srv.id}
                 initial={{ opacity: 0, y: 28, rotateX: 15 }}
                 animate={{
                   opacity: 1,
-                  y: [0, -8, 0],
+                  y: [0, -7, 0],
                   rotateY: [-4, 4, -4],
                 }}
                 transition={{
                   opacity: { delay: 0.1 + index * 0.08, duration: 0.5 },
-                  y: { repeat: Infinity, duration: 3.2 + index * 0.35, ease: "easeInOut" },
-                  rotateY: { repeat: Infinity, duration: 4.5 + index * 0.4, ease: "easeInOut" },
+                  y: { repeat: Infinity, duration: 3.4 + index * 0.35, ease: "easeInOut" },
+                  rotateY: { repeat: Infinity, duration: 4.6 + index * 0.4, ease: "easeInOut" },
                 }}
                 whileHover={{
                   y: -14,
@@ -415,36 +419,28 @@ export default function App() {
                 whileTap={{ scale: 0.97 }}
                 onClick={() => openServiceFromHero(srv.id)}
                 style={{ transformStyle: "preserve-3d" }}
-                className="group relative overflow-hidden rounded-2xl p-5 text-left bg-gradient-to-br from-[#EFECE2] via-[#E6E1D3] to-[#dcd5c3] border-2 border-[#404744]/15 hover:border-[#C5A36B] shadow-md hover:shadow-[0_20px_40px_rgba(197,163,107,0.28)] transition-colors flex flex-col justify-between min-h-[160px]"
+                className="group relative overflow-hidden cantera-stone-block rounded-2xl p-5 text-center border-2 border-[#404744]/20 hover:border-[#C5A36B] transition-colors flex flex-col justify-between items-center min-h-[205px]"
               >
-                {/* Haz de escaneo futurista continuo */}
-                <motion.div
-                  animate={{ x: ["-120%", "220%"] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 3.6,
-                    delay: index * 0.4,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#C5A36B]/25 to-transparent -skew-x-12 pointer-events-none"
-                />
-
-                <div className="flex items-center justify-between w-full mb-3 relative z-10">
-                  <motion.span
-                    animate={{ scale: [1, 1.45, 1], opacity: [0.7, 1, 0.7] }}
-                    transition={{ repeat: Infinity, duration: 2, delay: index * 0.25 }}
-                    className="w-2.5 h-2.5 rounded-full bg-[#C5A36B] shadow-[0_0_10px_#C5A36B]"
-                  />
+                <div className="flex items-center justify-between w-full mb-2 relative z-10">
+                  <span className="w-2 h-2 rounded-full bg-[#C5A36B] animate-ping" />
                   <ArrowUpRight className="w-4 h-4 text-[#71877B] group-hover:text-[#C5A36B] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
                 </div>
 
-                <span className="font-serif text-lg font-semibold text-[#404744] group-hover:text-[#71877B] leading-snug transition-colors relative z-10">
+                {/* Figura 3D de Piedra Cantera */}
+                <div className="my-2 relative z-10">
+                  <CanteraStoneSculpture index={index} />
+                </div>
+
+                <motion.span
+                  whileHover={{ letterSpacing: "0.02em" }}
+                  className="font-serif text-base sm:text-lg font-semibold text-[#404744] group-hover:text-[#71877B] leading-snug transition-all relative z-10 mt-2"
+                >
                   {srv.title}
-                </span>
+                </motion.span>
               </motion.button>
             ))}
           </div>
-        </div>
+          </div>
       <GrecaFrieze />
                 <div className="max-w-6xl mx-auto">
                   <div className="text-center max-w-2xl mx-auto mb-12">
@@ -456,47 +452,65 @@ export default function App() {
                     </h2>
                   </div>
         
-                  <div className="grid md:grid-cols-2 gap-6">
-                    {REASONS_DATA.map((item, idx) => (
-                      <motion.div
-                        key={item.title}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: idx * 0.08 }}
-                        whileHover={{ y: -5, scale: 1.01 }}
-                        className={`rounded-2xl p-7 border transition-shadow hover:shadow-lg ${
-                          item.highlight
-                            ? "bg-[#71877B] text-[#F4F1E9] border-[#C5A36B]"
-                            : "cantera-block text-[#404744] border-[#404744]/15"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 mb-3">
-                          <span
-                            className={`w-2 h-2 rounded-full ${
-                              item.highlight ? "bg-[#C5A36B]" : "bg-[#71877B]"
-                            }`}
-                          />
-                          <span
-                            className={`text-[11px] font-bold uppercase tracking-widest ${
-                              item.highlight ? "text-[#C5A36B]" : "text-[#71877B]"
-                            }`}
-                          >
-                            Ventaja Estratégica
-                          </span>
-                        </div>
-                        <h3 className="font-serif text-2xl font-semibold mb-2">{item.title}</h3>
-                        <p
-                          className={`text-sm leading-relaxed ${
-                            item.highlight ? "text-[#F4F1E9]/90" : "text-[#404744]/80"
+                  <div className="space-y-5 max-w-5xl mx-auto" style={{ perspective: 1200 }}>
+            {REASONS_DATA.map((item, idx) => {
+              const deDerechaAIzquierda = idx % 2 === 0;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, x: deDerechaAIzquierda ? 90 : -90 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  animate={{
+                    x: deDerechaAIzquierda ? [10, -10, 10] : [-10, 10, -10],
+                    rotateY: deDerechaAIzquierda ? [-2, 2, -2] : [2, -2, 2],
+                  }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    opacity: { duration: 0.6, delay: idx * 0.1 },
+                    x: { repeat: Infinity, duration: 5 + idx * 0.4, ease: "easeInOut" },
+                    rotateY: { repeat: Infinity, duration: 6, ease: "easeInOut" },
+                  }}
+                  whileHover={{ scale: 1.02, y: -4, rotateX: 3 }}
+                  style={{ transformStyle: "preserve-3d" }}
+                  className={`rounded-2xl p-6 sm:p-8 border-2 transition-colors ${
+                    item.highlight
+                      ? "cantera-stone-green text-[#F4F1E9] border-[#C5A36B]"
+                      : "cantera-stone-block text-[#404744] border-[#404744]/20 hover:border-[#C5A36B]"
+                  }`}
+                >
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="md:w-5/12">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <span
+                          className={`w-2.5 h-2.5 rounded-full animate-pulse ${
+                            item.highlight ? "bg-[#C5A36B]" : "bg-[#71877B]"
+                          }`}
+                        />
+                        <span
+                          className={`text-[11px] font-bold uppercase tracking-widest ${
+                            item.highlight ? "text-[#C5A36B]" : "text-[#71877B]"
                           }`}
                         >
-                          {item.text}
-                        </p>
-                      </motion.div>
-                    ))}
+                          Bloque Estratégico
+                        </span>
+                      </div>
+                      <h3 className="font-serif text-xl sm:text-2xl font-semibold">
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    <p
+                      className={`md:w-7/12 text-sm sm:text-base leading-relaxed ${
+                        item.highlight ? "text-[#F4F1E9]/90" : "text-[#404744]/85"
+                      }`}
+                    >
+                      {item.text}
+                    </p>
                   </div>
-                </div>
+                </motion.div>
+              );
+            })}
+          </div>
         
               <GrecaFrieze />
         
@@ -624,7 +638,7 @@ export default function App() {
                 <motion.div
                   key={`row-${row}-${idx}`}
                   whileHover={{ scale: 1.08, y: -4 }}
-                  className="w-[215px] h-[100px] rounded-2xl bg-[#404744]/30 border border-[#C5A36B]/45 hover:border-[#C5A36B] px-5 py-4 flex items-center justify-center backdrop-blur-sm transition-colors"
+                  className="w-[215px] h-[100px] rounded-2xl bg-[#404744]/35 border border-[#C5A36B]/50 hover:border-[#C5A36B] px-5 py-4 flex items-center justify-center backdrop-blur-sm transition-colors"
                   title={client.name}
                 >
                   {client.name === "Alimentos y Snacks Saludables" ? (
@@ -635,18 +649,13 @@ export default function App() {
                       </span>
                     </div>
                   ) : (
-                    <div
-                      aria-label={client.name}
-                      className="w-full h-full bg-[#C5A36B]"
+                    <img
+                      src={client.file}
+                      alt={client.name}
+                      className="max-h-14 max-w-full object-contain"
                       style={{
-                        WebkitMaskImage: `url(${client.file})`,
-                        maskImage: `url(${client.file})`,
-                        WebkitMaskSize: "contain",
-                        maskSize: "contain",
-                        WebkitMaskRepeat: "no-repeat",
-                        maskRepeat: "no-repeat",
-                        WebkitMaskPosition: "center",
-                        maskPosition: "center",
+                        filter:
+                          "grayscale(100%) contrast(150%) brightness(110%) sepia(100%) hue-rotate(355deg) saturate(260%)",
                       }}
                     />
                   )}
@@ -656,7 +665,8 @@ export default function App() {
                   ))}
                 </div>
               </div>
-            
+            </div>
+            </div>
               </section>
               <AboutAndServices
                 services={SERVICES_DATA}
