@@ -304,7 +304,7 @@ export default function App() {
           </motion.a>
         </div>
       </header>
-
+      <main id="kaanva-universo-3d" className="origin-center will-change-transform">
       <section id="inicio" className="group/section relative pt-12 pb-20 px-6 overflow-hidden">
         <CodexCorner className="absolute top-4 left-4" />
         <CodexCorner className="absolute top-4 right-4 rotate-90" />
@@ -676,6 +676,7 @@ export default function App() {
                 consultModalOpen={consultModalOpen}
                 setConsultModalOpen={setConsultModalOpen}
               />
+              </main>
             </div>
           );
         }
