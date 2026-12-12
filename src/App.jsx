@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Calendar, Sparkles } from "lucide-react";
-import { CodexCorner, GrecaFrieze } from "./components/GrecasCantera";
+import { CodexCorner, GrecaFrieze, HeroCodex3D } from "./components/GrecasCantera";
 import AboutAndServices from "./components/AboutAndServices";
 import AuditPlansFooter from "./components/AuditPlansFooter";
 import { getWhatsAppUrl } from "./utils/whatsapp";
@@ -273,69 +273,94 @@ export default function App() {
         </div>
       </header>
 
-      {/* 1.- INICIO */}
-      <section id="inicio" className="relative pt-14 pb-20 px-6 overflow-hidden">
+      {/* INICIO */}
+      <section id="inicio" className="relative pt-12 pb-20 px-6 overflow-hidden">
         <CodexCorner className="absolute top-4 left-4" />
         <CodexCorner className="absolute top-4 right-4 rotate-90" />
 
-        <div className="max-w-6xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#71877B]/12 text-[#71877B] text-xs font-semibold uppercase tracking-widest mb-6 border border-[#C5A36B]/30">
-            <Sparkles className="w-3.5 h-3.5 text-[#C5A36B]" />
-            <span>Hablamos claro • Generamos resultados</span>
-          </div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="font-serif text-4xl sm:text-6xl font-semibold leading-tight text-[#404744] max-w-4xl mx-auto mb-5"
-          >
-            Somos el elemento que{" "}
-            <span className="italic text-[#71877B] underline decoration-[#C5A36B] decoration-2 underline-offset-8">
-              transforma tu marca
-            </span>
-          </motion.h1>
-
-          <div className="h-12 flex items-center justify-center mb-5">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={ROTATING_WORDS[wordIndex]}
-                initial={{ opacity: 0, y: 12 }}
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="grid lg:grid-cols-12 gap-10 items-center mb-14">
+            {/* Columna izquierda: Textos cinéticos */}
+            <div className="lg:col-span-7 text-center lg:text-left">
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.4 }}
-                className="font-serif text-2xl sm:text-3xl font-semibold text-[#C5A36B]"
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#71877B]/12 border border-[#71877B]/25 text-[#71877B] text-xs font-semibold tracking-wider uppercase mb-6"
               >
-                {ROTATING_WORDS[wordIndex]}
-              </motion.span>
-            </AnimatePresence>
+                <motion.span
+                  animate={{ rotate: 360, scale: [1, 1.2, 1] }}
+                  transition={{ repeat: Infinity, duration: 6, ease: "linear" }}
+                  className="inline-flex"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#C5A36B]" />
+                </motion.span>
+                <span>Hablamos claro • Generamos resultados</span>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+                className="font-serif text-4xl sm:text-6xl font-semibold leading-tight text-[#404744] mb-4"
+              >
+                Somos el elemento que{" "}
+                <span className="italic text-[#71877B] underline decoration-[#C5A36B] decoration-2 underline-offset-8">
+                  transforma tu marca
+                </span>
+              </motion.h1>
+
+              <div className="h-12 flex items-center justify-center lg:justify-start mb-4">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={ROTATING_WORDS[wordIndex]}
+                    initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -14, filter: "blur(4px)" }}
+                    transition={{ duration: 0.38 }}
+                    className="font-serif text-2xl sm:text-3xl font-semibold text-[#C5A36B]"
+                  >
+                    {ROTATING_WORDS[wordIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+
+              <p className="max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-[#404744]/80 leading-relaxed mb-8">
+                Modernizamos y automatizamos la atención con estrategia que convierte visitantes en
+                clientes.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                <motion.a
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  href={getWhatsAppUrl(
+                    "Hola, Kaanva.mx me interesa maas informacion y cotizar tus servicios para mi marca/empresa."
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#71877B] text-[#F4F1E9] font-medium hover:bg-[#404744] transition-colors shadow-md"
+                >
+                  <span>Contacto</span>
+                  <ArrowRight className="w-4 h-4" />
+                </motion.a>
+                <motion.a
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  href="#servicios"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full border border-[#404744]/25 text-[#404744] font-medium hover:border-[#C5A36B] hover:text-[#71877B] transition-colors"
+                >
+                  Servicios
+                </motion.a>
+              </div>
+            </div>
+
+            {/* Columna derecha: Escena 3D interactiva */}
+            <div className="lg:col-span-5">
+              <HeroCodex3D />
+            </div>
           </div>
 
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#404744]/80 leading-relaxed mb-9">
-            Modernizamos y automatizamos la atención con estrategia que convierten visitantes en
-            clientes.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            <a
-              href={getWhatsAppUrl(
-                "Hola, Kaanva.mx me interesa maas informacion y cotizar tus servicios para mi marca/empresa."
-              )}
-              target="_blank"
-              rel="noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#71877B] text-[#F4F1E9] font-medium hover:bg-[#404744] transition-all shadow-md"
-            >
-              <span>Contacto</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="#servicios"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full border border-[#404744]/25 text-[#404744] font-medium hover:border-[#C5A36B]"
-            >
-              Servicios
-            </a>
-          </div>
-
-          {/* 5 tarjetas animadas con nueva tipografía editorial */}
+          {/* 5 tarjetas cinéticas sin números */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
             {SERVICES_DATA.map((srv, index) => (
               <motion.button
@@ -346,15 +371,13 @@ export default function App() {
                 whileHover={{ y: -8, scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => openServiceFromHero(srv.id)}
-                className="group relative overflow-hidden rounded-2xl p-5 text-left bg-gradient-to-br from-[#EFECE2] to-[#E5E0D3] border border-[#404744]/15 hover:border-[#C5A36B] hover:shadow-xl transition-all flex flex-col justify-between min-h-[145px]"
+                className="group relative overflow-hidden rounded-2xl p-5 text-left bg-gradient-to-br from-[#EFECE2] to-[#E6E1D3] border border-[#404744]/15 hover:border-[#C5A36B] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between min-h-[145px]"
               >
                 <div className="flex items-center justify-between w-full mb-3">
-                  <span className="font-serif italic text-2xl font-bold text-[#C5A36B] group-hover:scale-110 transition-transform">
-                    {srv.id}
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-[#71877B] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#C5A36B] group-hover:scale-125 transition-transform" />
+                  <ArrowUpRight className="w-4 h-4 text-[#71877B] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
-                <span className="font-serif text-lg font-semibold text-[#404744] group-hover:text-[#71877B] leading-snug tracking-tight transition-colors">
+                <span className="font-serif text-lg font-semibold text-[#404744] group-hover:text-[#71877B] leading-snug transition-colors">
                   {srv.title}
                 </span>
               </motion.button>
@@ -362,9 +385,8 @@ export default function App() {
           </div>
         </div>
       </section>
-
       <GrecaFrieze />
-      {/* ¿Por qué deberías elegirnos? */}
+      {/* ¿Por qué deberías elegirnos? (Sin números) */}
       <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -379,27 +401,32 @@ export default function App() {
           <div className="grid md:grid-cols-2 gap-6">
             {REASONS_DATA.map((item, idx) => (
               <motion.div
-                key={item.num}
-                initial={{ opacity: 0, y: 18 }}
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
-                whileHover={{ y: -4 }}
-                className={`rounded-2xl p-7 border ${
+                whileHover={{ y: -5, scale: 1.01 }}
+                className={`rounded-2xl p-7 border transition-shadow hover:shadow-lg ${
                   item.highlight
                     ? "bg-[#71877B] text-[#F4F1E9] border-[#C5A36B]"
                     : "cantera-block text-[#404744] border-[#404744]/15"
                 }`}
               >
-                <span
-                  className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 ${
-                    item.highlight
-                      ? "bg-[#C5A36B] text-[#404744]"
-                      : "bg-[#71877B]/15 text-[#71877B]"
-                  }`}
-                >
-                  {item.num}
-                </span>
+                <div className="flex items-center gap-2 mb-3">
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      item.highlight ? "bg-[#C5A36B]" : "bg-[#71877B]"
+                    }`}
+                  />
+                  <span
+                    className={`text-[11px] font-bold uppercase tracking-widest ${
+                      item.highlight ? "text-[#C5A36B]" : "text-[#71877B]"
+                    }`}
+                  >
+                    Ventaja Estratégica
+                  </span>
+                </div>
                 <h3 className="font-serif text-2xl font-semibold mb-2">{item.title}</h3>
                 <p
                   className={`text-sm leading-relaxed ${
@@ -414,118 +441,186 @@ export default function App() {
         </div>
       </section>
 
-      {/* Banner creativo separador directo a WhatsApp */}
-      <section className="px-6 py-8">
+      <GrecaFrieze />
+
+      {/* Cintilla Futurista de Alta Tecnología */}
+      <section className="px-6 py-12">
         <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-5xl mx-auto rounded-3xl bg-[#404744] text-[#F4F1E9] p-10 sm:p-14 text-center relative overflow-hidden border-2 border-[#C5A36B]/50 shadow-xl"
+          className="max-w-6xl mx-auto rounded-3xl bg-[#404744] text-[#F4F1E9] p-8 sm:p-14 relative overflow-hidden border border-[#C5A36B]/40 shadow-2xl"
         >
+          <div
+            className="absolute inset-0 opacity-15 pointer-events-none"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #C5A36B 1px, transparent 1px), linear-gradient(to bottom, #C5A36B 1px, transparent 1px)",
+              backgroundSize: "38px 38px",
+            }}
+          />
+
           <motion.div
             animate={{ rotate: 360 }}
-            transition={{ repeat: Infinity, duration: 40, ease: "linear" }}
-            className="w-64 h-64 border border-[#C5A36B]/20 rounded-full absolute -top-24 -right-24 pointer-events-none"
+            transition={{ repeat: Infinity, duration: 28, ease: "linear" }}
+            className="w-80 h-80 border border-dashed border-[#C5A36B]/35 rounded-full absolute -top-28 -right-24 pointer-events-none"
           />
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold mb-4">
-            Eleva tu negocio con <span className="italic text-[#C5A36B]">herramientas digitales</span>
-          </h2>
-          <p className="text-base sm:text-lg text-[#F4F1E9]/85 mb-8">
-            Diseñamos experiencias que generan resultados reales
-          </p>
-          <a
-            href={getWhatsAppUrl(
-              "Hola, Kaanva.mx me interesa maas informacion y cotizar tus servicios para mi marca/empresa."
-            )}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors"
-          >
-            <span>Contacto</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
+          <motion.div
+            animate={{ rotate: -360 }}
+            transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
+            className="w-56 h-56 border border-[#71877B]/50 rounded-full absolute -bottom-24 -left-20 pointer-events-none"
+          />
+
+          <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#71877B]/30 border border-[#C5A36B]/40 text-[#C5A36B] text-[11px] font-semibold uppercase tracking-widest mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#C5A36B] animate-ping" />
+                <span>Arquitectura Digital de Nueva Generación</span>
+              </div>
+
+              <motion.h2
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="font-serif text-3xl sm:text-5xl font-semibold mb-4 leading-tight"
+              >
+                Eleva tu negocio con{" "}
+                <span className="italic text-[#C5A36B]">tecnología e identidad</span>
+              </motion.h2>
+
+              <p className="text-base sm:text-lg text-[#F4F1E9]/85 mb-8 max-w-xl mx-auto lg:mx-0">
+                Diseñamos ecosistemas web rápidos, catálogos automatizados y experiencias visuales
+                que proyectan autoridad y convierten visitas en ventas reales.
+              </p>
+
+              <motion.a
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                href={getWhatsAppUrl(
+                  "Hola, Kaanva.mx me interesa maas informacion y cotizar tus servicios para mi marca/empresa."
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors shadow-lg"
+              >
+                <span>Impulsar mi proyecto</span>
+                <ArrowRight className="w-4 h-4" />
+              </motion.a>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-[#2f3532]/90 border border-[#C5A36B]/35 p-5 backdrop-blur-md space-y-4">
+                <div className="flex items-center justify-between text-xs text-[#C5A36B] font-semibold">
+                  <span>SISTEMA ACTIVO KAANVA</span>
+                  <span className="px-2 py-0.5 rounded bg-[#71877B]/30 text-[#F4F1E9]">
+                    EN LÍNEA
+                  </span>
+                </div>
+
+                {[
+                  { label: "Velocidad & Experiencia Móvil", val: "99%" },
+                  { label: "Automatización de Respuesta", val: "24/7" },
+                  { label: "Identidad Visual & Confianza", val: "100%" },
+                ].map((metric, i) => (
+                  <div key={metric.label} className="space-y-1.5">
+                    <div className="flex justify-between text-xs text-[#F4F1E9]/85">
+                      <span>{metric.label}</span>
+                      <span className="font-bold text-[#C5A36B]">{metric.val}</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-[#F4F1E9]/10 overflow-hidden">
+                      <motion.div
+                        initial={{ width: "0%" }}
+                        whileInView={{ width: "100%" }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1.1, delay: i * 0.2, ease: "easeOut" }}
+                        className="h-full rounded-full bg-gradient-to-r from-[#71877B] to-[#C5A36B]"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </motion.div>
       </section>
 
-      {/* Cintilla doble de empresas digitalizadas */}
-      <section className="py-16 overflow-hidden border-y border-[#404744]/10 cantera-block">
+      <GrecaFrieze />
+
+      {/* Cintilla de Logos en Cantera Verde (#71877B) con logos en Cantera Amarilla (#C5A36B) sin textos */}
+      <section className="py-16 overflow-hidden bg-[#71877B] text-[#F4F1E9] border-y border-[#C5A36B]/35">
         <div className="max-w-6xl mx-auto px-6 text-center mb-10">
           <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
             Casos Reales
           </span>
-          <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#404744] mt-1">
+          <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-[#F4F1E9] mt-1">
             Hemos ayudado a digitalizar a empresas
           </h2>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           <motion.div
             animate={{ x: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, duration: 26, ease: "linear" }}
-            className="flex gap-5 w-max"
+            transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
+            className="flex gap-6 w-max"
           >
             {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
-              <div
+              <motion.div
                 key={`r1-${idx}`}
-                className="w-[290px] h-[84px] bg-[#F4F1E9] border border-[#404744]/15 hover:border-[#C5A36B] rounded-2xl px-5 flex items-center gap-4 shadow-sm transition-colors group"
+                whileHover={{ scale: 1.07, y: -3 }}
+                className="w-[180px] h-[96px] rounded-2xl bg-[#404744]/25 border border-[#C5A36B]/35 hover:border-[#C5A36B] px-6 py-4 flex items-center justify-center backdrop-blur-sm transition-colors"
+                title={client.name}
               >
-                <div className="w-12 h-12 rounded-xl bg-[#71877B]/12 border border-[#71877B]/25 flex items-center justify-center shrink-0 overflow-hidden p-1.5">
-                  <img
-                    src={client.file}
-                    alt={client.name}
-                    className="w-full h-full object-contain grayscale contrast-125 opacity-80 group-hover:opacity-100 transition-opacity"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                      if (e.currentTarget.nextSibling) {
-                        e.currentTarget.nextSibling.style.display = "flex";
-                      }
-                    }}
-                  />
-                  <span className="hidden font-serif text-sm font-bold text-[#71877B]">
-                    {client.initials}
-                  </span>
-                </div>
-                <span className="font-serif text-base font-semibold text-[#404744] leading-snug line-clamp-2">
-                  {client.name}
-                </span>
-              </div>
+                <div
+                  aria-label={client.name}
+                  className="w-full h-full bg-[#C5A36B]"
+                  style={{
+                    WebkitMaskImage: `url(${client.file})`,
+                    maskImage: `url(${client.file})`,
+                    WebkitMaskSize: "contain",
+                    maskSize: "contain",
+                    WebkitMaskRepeat: "no-repeat",
+                    maskRepeat: "no-repeat",
+                    WebkitMaskPosition: "center",
+                    maskPosition: "center",
+                  }}
+                />
+              </motion.div>
             ))}
           </motion.div>
 
           <motion.div
             animate={{ x: ["-50%", "0%"] }}
-            transition={{ repeat: Infinity, duration: 26, ease: "linear" }}
-            className="flex gap-5 w-max"
+            transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
+            className="flex gap-6 w-max"
           >
             {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
-              <div
+              <motion.div
                 key={`r2-${idx}`}
-                className="w-[290px] h-[84px] bg-[#F4F1E9] border border-[#C5A36B]/35 hover:border-[#71877B] rounded-2xl px-5 flex items-center gap-4 shadow-sm transition-colors group"
+                whileHover={{ scale: 1.07, y: -3 }}
+                className="w-[180px] h-[96px] rounded-2xl bg-[#404744]/25 border border-[#C5A36B]/35 hover:border-[#C5A36B] px-6 py-4 flex items-center justify-center backdrop-blur-sm transition-colors"
+                title={client.name}
               >
-                <div className="w-12 h-12 rounded-xl bg-[#404744]/8 border border-[#C5A36B]/30 flex items-center justify-center shrink-0 overflow-hidden p-1.5">
-                  <img
-                    src={client.file}
-                    alt={client.name}
-                    className="w-full h-full object-contain grayscale contrast-125 opacity-80 group-hover:opacity-100 transition-opacity"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                      if (e.currentTarget.nextSibling) {
-                        e.currentTarget.nextSibling.style.display = "flex";
-                      }
+                    <div
+                    aria-label={client.name}
+                    className="w-full h-full bg-[#C5A36B]"
+                    style={{
+                      WebkitMaskImage: `url(${client.file})`,
+                      maskImage: `url(${client.file})`,
+                      WebkitMaskSize: "contain",
+                      maskSize: "contain",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskPosition: "center",
+                      maskPosition: "center",
                     }}
                   />
-                  <span className="hidden font-serif text-sm font-bold text-[#404744]">
-                    {client.initials}
-                  </span>
-                </div>
-                <span className="font-serif text-base font-semibold text-[#71877B] leading-snug line-clamp-2">
-                  {client.name}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+  
+        <GrecaFrieze />  
       {/* Testimonios reales */}
       <section className="py-20 px-6 bg-[#F4F1E9]">
         <div className="max-w-6xl mx-auto">
