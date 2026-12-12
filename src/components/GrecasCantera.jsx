@@ -358,3 +358,7 @@ export function HandsComputer3D({ activeStage = 0, isGlowing = false, onInteract
     </div>
   );
 }
+export function Service3DGraphic({ id }) {
+  const num = parseInt(String(id || "1"), 10) - 1;
+  return <CanteraStoneSculpture index={isNaN(num) ? 0 : num} />;
+}
