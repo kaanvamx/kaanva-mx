@@ -168,6 +168,7 @@ export default function App() {
   const [consultModalOpen, setConsultModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const [wordIndex, setWordIndex] = useState(0);
+  const [seccionActiva, setSeccionActiva] = useState("inicio");
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -178,14 +179,17 @@ export default function App() {
 
   const openServiceFromHero = (serviceId) => {
     const found = SERVICES_DATA.find((s) => s.id === serviceId);
-    const section = document.getElementById("servicios");
-    if (section) section.scrollIntoView({ behavior: "smooth" });
-    if (found) setTimeout(() => setSelectedService(found), 350);
-  };
+    setSeccionActiva("servicios");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (found) setTimeout(() => setSelectedService(found), 250);
+  };  
 
   return (
-    <div className="min-h-screen bg-[#F4F1E9] text-[#404744] font-sans">
-      <PortalHud3D />
+    <div data-vista={seccionActiva} className="min-h-screen bg-[#F4F1E9] text-[#404744] font-sans pb-24">
+    <PortalHud3D
+  seccionActiva={seccionActiva}
+  onSeleccionar={(id) => setSeccionActiva(id)}
+/>
       <header className="sticky top-0 z-40 bg-[#F4F1E9]/92 backdrop-blur-md border-b border-[#404744]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
           <motion.button
@@ -261,14 +265,19 @@ export default function App() {
                   <ul className="divide-y divide-[#404744]/10">
                     {NAV_ITEMS.map((item) => (
                       <li key={item.href}>
-                        <a
-                          href={item.href}
-                          onClick={() => setMenuOpen(false)}
-                          className="flex items-center justify-between px-5 py-3 text-sm font-medium text-[#404744] hover:bg-[#71877B] hover:text-[#F4F1E9] transition-colors"
-                        >
-                          <span>{item.label}</span>
-                          <span className="w-2 h-2 rotate-45 bg-[#C5A36B]" />
-                        </a>
+<a
+  href={item.href}
+  onClick={(e) => {
+    e.preventDefault();
+    setSeccionActiva(item.href.replace("#", ""));
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }}
+  className="flex items-center justify-between px-5 py-3 text-sm font-medium text-[#404744] hover:bg-[#71877B] hover:text-[#F4F1E9] transition-colors"
+>
+  <span>{item.label}</span>
+  <span className="w-2 h-2 rotate-45 bg-[#C5A36B]" />
+</a>
                       </li>
                     ))}
                   </ul>
@@ -373,14 +382,18 @@ export default function App() {
                   <span>Contacto</span>
                   <ArrowRight className="w-4 h-4" />
                 </motion.a>
-                <motion.a
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  href="#servicios"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full border border-[#404744]/25 text-[#404744] font-medium hover:border-[#C5A36B] hover:text-[#71877B] transition-colors"
-                >
-                  Servicios
-                </motion.a>
+                <motion.button
+  type="button"
+  whileHover={{ scale: 1.03 }}
+  whileTap={{ scale: 0.97 }}
+  onClick={() => {
+    setSeccionActiva("servicios");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }}
+  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full border border-[#404744]/25 text-[#404744] font-medium hover:border-[#C5A36B] hover:text-[#71877B] transition-colors"
+>
+  Servicios
+</motion.button>
               </div>
             </div>
 
