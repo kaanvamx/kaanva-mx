@@ -84,17 +84,18 @@ export default function AuditPlansFooter({
 
   return (
     <>
-      {/* 4.- AUDITORÍA 5 DÍAS */}
-      <section id="auditoria" className="py-20 px-6 border-t border-[#404744]/10">
-        <div className="max-w-6xl mx-auto">
+      {/* 4.- AUDITORÍA 5 DÍAS (Con atmósfera 3D/4D futurista) */}
+      <section id="auditoria" className="py-20 px-6 border-t border-[#404744]/10 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center max-w-3xl mx-auto mb-12"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#C5A36B]/20 text-[#404744] text-xs font-bold uppercase tracking-widest border border-[#C5A36B]">
-              Primer Paso Recomendado • 5 Días Hábiles
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C5A36B]/20 text-[#404744] text-xs font-bold uppercase tracking-widest border border-[#C5A36B]">
+              <span className="w-2 h-2 rounded-full bg-[#C5A36B] animate-ping" />
+              <span>Primer Paso Recomendado • 5 Días Hábiles</span>
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-4">
               Auditoría de Fugas de Venta y Presencia Digital
@@ -105,27 +106,38 @@ export default function AuditPlansFooter({
             </p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            {AUDIT_PILLARS.map((pillar) => {
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" style={{ perspective: 1100 }}>
+            {AUDIT_PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               const isSelected = activePillar.id === pillar.id;
               return (
                 <motion.button
                   key={pillar.id}
-                  whileHover={{ y: -3 }}
-                  whileTap={{ scale: 0.98 }}
+                  animate={{ y: isSelected ? -6 : [0, -4, 0] }}
+                  transition={{
+                    y: isSelected
+                      ? { duration: 0.25 }
+                      : { repeat: Infinity, duration: 3.2 + idx * 0.3, ease: "easeInOut" },
+                  }}
+                  whileHover={{ y: -8, scale: 1.03, rotateY: 4 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => setActivePillar(pillar)}
-                  className={`p-5 rounded-2xl border text-left transition-all flex items-center gap-3 ${
+                  className={`relative overflow-hidden p-5 rounded-2xl border-2 text-left transition-colors flex items-center gap-3.5 ${
                     isSelected
-                      ? "bg-[#71877B] text-[#F4F1E9] border-[#C5A36B] shadow-md"
+                      ? "bg-[#71877B] text-[#F4F1E9] border-[#C5A36B] shadow-[0_14px_30px_rgba(113,135,123,0.3)]"
                       : "cantera-block text-[#404744] border-[#404744]/15 hover:border-[#C5A36B]"
                   }`}
                 >
-                  <Icon
-                    className={`w-5 h-5 shrink-0 ${
-                      isSelected ? "text-[#C5A36B]" : "text-[#71877B]"
-                    }`}
-                  />
+                  <motion.div
+                    animate={isSelected ? { rotate: [0, -10, 10, 0], scale: [1, 1.15, 1] } : {}}
+                    transition={{ repeat: Infinity, duration: 3 }}
+                  >
+                    <Icon
+                      className={`w-5 h-5 shrink-0 ${
+                        isSelected ? "text-[#C5A36B]" : "text-[#71877B]"
+                      }`}
+                    />
+                  </motion.div>
                   <span className="font-serif text-lg font-semibold">{pillar.title}</span>
                 </motion.button>
               );
@@ -135,11 +147,11 @@ export default function AuditPlansFooter({
           <AnimatePresence mode="wait">
             <motion.div
               key={activePillar.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
-              className="cantera-block rounded-2xl p-6 sm:p-8 border border-[#C5A36B]/50 mb-12"
+              initial={{ opacity: 0, y: 12, rotateX: 8 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3 }}
+              className="cantera-block rounded-2xl p-6 sm:p-8 border-2 border-[#C5A36B]/50 mb-12 shadow-md"
             >
               <h3 className="font-serif text-2xl font-semibold text-[#71877B] mb-2">
                 {activePillar.subtitle}
@@ -150,14 +162,25 @@ export default function AuditPlansFooter({
             </motion.div>
           </AnimatePresence>
 
-          {/* Tabla especial Diagnóstico Ejecutivo $3,500 MXN */}
+          {/* Tarjeta especial Diagnóstico Ejecutivo con escáner holográfico */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="rounded-3xl bg-[#404744] text-[#F4F1E9] p-8 sm:p-12 border-2 border-[#C5A36B] shadow-xl grid md:grid-cols-5 gap-8 items-center"
+            whileHover={{ scale: 1.01 }}
+            className="relative overflow-hidden rounded-3xl bg-[#404744] text-[#F4F1E9] p-8 sm:p-12 border-2 border-[#C5A36B] shadow-2xl grid md:grid-cols-5 gap-8 items-center"
           >
-            <div className="md:col-span-2 border-b md:border-b-0 md:border-r border-[#F4F1E9]/15 pb-6 md:pb-0 md:pr-8">
+            {/* Retícula sutil */}
+            <div
+              className="absolute inset-0 opacity-10 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, #C5A36B 1px, transparent 1px), linear-gradient(to bottom, #C5A36B 1px, transparent 1px)",
+                backgroundSize: "32px 32px",
+              }}
+            />
+
+            <div className="md:col-span-2 border-b md:border-b-0 md:border-r border-[#F4F1E9]/15 pb-6 md:pb-0 md:pr-8 relative z-10">
               <span className="text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
                 Diagnóstico Ejecutivo
               </span>
@@ -170,7 +193,7 @@ export default function AuditPlansFooter({
               </p>
             </div>
 
-            <div className="md:col-span-3 space-y-4">
+            <div className="md:col-span-3 space-y-4 relative z-10">
               <ul className="space-y-3 text-sm sm:text-base text-[#F4F1E9]/90">
                 <li className="flex items-start gap-2.5">
                   <span className="text-[#C5A36B] font-bold">✓</span>
@@ -187,25 +210,27 @@ export default function AuditPlansFooter({
               </ul>
 
               <div className="pt-3">
-                <a
-href={getWhatsAppUrl(
-    "Hola, Kaanva.mx me interesa maas informacion y cotizar el Diagnostico Ejecutivo de 5 Dias para mi marca/empresa."
-  )}  
+                <motion.a
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  href={getWhatsAppUrl(
+                    "Hola, Kaanva.mx me interesa maas informacion y cotizar el Diagnostico Ejecutivo de 5 Dias para mi marca/empresa."
+                  )}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#C5A36B] text-[#404744] font-semibold hover:bg-[#F4F1E9] transition-colors shadow-lg"
                 >
                   <span>Solicitar mi diagnóstico ahora</span>
                   <ArrowRight className="w-4 h-4" />
-                </a>
+                </motion.a>
               </div>
             </div>
           </motion.div>
         </div>
       </section>
-      {/* 5.- PLANES */}
-      <section id="planes" className="py-20 px-6 border-t border-[#404744]/10">
-        <div className="max-w-6xl mx-auto">
+      {/* 5.- PLANES / ESQUEMA DE TRABAJO (Con tarjetas 3D flotantes) */}
+      <section id="planes" className="py-20 px-6 border-t border-[#404744]/10 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -218,60 +243,81 @@ href={getWhatsAppUrl(
             <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-2">
               Crecimiento ordenado por etapas.
             </h2>
-            <p className="text-sm sm:text-base text-[#404744]/80 mt-4">
-              Transparencia total desde el primer día. Avanza conforme tu negocio lo necesite, con
-              reglas claras y sin letras chiquitas.
-            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-7">
+          <div className="grid md:grid-cols-3 gap-7" style={{ perspective: 1300 }}>
             {plans.map((plan, idx) => (
               <motion.div
-                key={plan.level}
-                initial={{ opacity: 0, y: 22 }}
+                key={plan.name}
+                initial={{ opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                animate={{
+                  y: [0, -8, 0],
+                  rotateY: [-2.5, 2.5, -2.5],
+                }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                whileHover={{ y: -6 }}
-                className={`rounded-3xl p-8 border-2 flex flex-col justify-between transition-all shadow-md ${
+                transition={{
+                  opacity: { delay: idx * 0.12, duration: 0.5 },
+                  y: { repeat: Infinity, duration: 3.8 + idx * 0.4, ease: "easeInOut" },
+                  rotateY: { repeat: Infinity, duration: 5 + idx * 0.3, ease: "easeInOut" },
+                }}
+                whileHover={{ y: -14, rotateX: 5, rotateY: -5, scale: 1.03 }}
+                style={{ transformStyle: "preserve-3d" }}
+                className={`group relative overflow-hidden rounded-3xl p-8 border-2 flex flex-col justify-between transition-colors shadow-lg ${
                   plan.featured
-                    ? "bg-[#71877B] text-[#F4F1E9] border-[#C5A36B]"
-                    : "cantera-block text-[#404744] border-[#404744]/15"
+                    ? "bg-[#404744] text-[#F4F1E9] border-[#C5A36B] shadow-[0_24px_50px_rgba(64,71,68,0.28)]"
+                    : "cantera-block text-[#404744] border-[#404744]/15 hover:border-[#C5A36B]"
                 }`}
               >
-                <div>
-                  <span
-                    className={`text-xs font-bold uppercase tracking-widest ${
-                      plan.featured ? "text-[#C5A36B]" : "text-[#71877B]"
-                    }`}
-                  >
-                    {plan.level}
-                  </span>
-                  <h3 className="font-serif text-3xl font-semibold mt-2">{plan.name}</h3>
+                {/* Haz de escaneo diagonal */}
+                <motion.div
+                  animate={{ x: ["-130%", "230%"] }}
+                  transition={{ repeat: Infinity, duration: 4.5, delay: idx * 0.5, ease: "easeInOut" }}
+                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#C5A36B]/20 to-transparent -skew-x-12 pointer-events-none"
+                />
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
+                      {plan.level}
+                    </span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#C5A36B] animate-pulse" />
+                  </div>
+
+                  <h3 className="font-serif text-2xl sm:text-3xl font-semibold mb-3">
+                    {plan.name}
+                  </h3>
+
                   {plan.price && (
-                    <div className="font-serif text-2xl font-bold mt-4">{plan.price}</div>
+                    <div className="font-serif text-2xl font-bold text-[#C5A36B] mb-1">
+                      {plan.price}
+                    </div>
                   )}
+
                   <p
-                    className={`text-xs ${plan.price ? "mt-1" : "mt-4 font-semibold"} ${
-                      plan.featured ? "text-[#F4F1E9]/85" : "text-[#404744]/70"
+                    className={`text-xs mb-5 ${
+                      plan.featured ? "text-[#F4F1E9]/70" : "text-[#404744]/65"
                     }`}
                   >
                     {plan.billing}
                   </p>
+
                   <p
-                    className={`text-sm mt-5 leading-relaxed ${
-                      plan.featured ? "text-[#F4F1E9]/95" : "text-[#404744]/80"
+                    className={`text-sm leading-relaxed mb-8 ${
+                      plan.featured ? "text-[#F4F1E9]/90" : "text-[#404744]/80"
                     }`}
                   >
                     {plan.description}
                   </p>
                 </div>
 
-                <a
+                <motion.a
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
                   href={getWhatsAppUrl(plan.wa)}
                   target="_blank"
                   rel="noreferrer"
-                  className={`mt-8 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-medium transition-colors ${
+                  className={`relative z-10 w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full font-semibold text-sm transition-colors ${
                     plan.featured
                       ? "bg-[#C5A36B] text-[#404744] hover:bg-[#F4F1E9]"
                       : "bg-[#71877B] text-[#F4F1E9] hover:bg-[#404744]"
@@ -279,13 +325,12 @@ href={getWhatsAppUrl(
                 >
                   <span>{plan.cta}</span>
                   <ArrowRight className="w-4 h-4" />
-                </a>
+                </motion.a>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
-
       {/* 6.- CONTACTO */}
       <section id="contacto" className="py-24 px-6 border-t border-[#404744]/10">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-10 items-start">

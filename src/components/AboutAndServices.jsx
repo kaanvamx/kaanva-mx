@@ -64,14 +64,20 @@ export default function AboutAndServices({
   const currentArticle = SERVICE_ARTICLES[activeArticleIdx];
   return (
     <>
-      {/* NOSOTROS */}
+      {/* NOSOTROS (Con atmósfera 3D/4D futurista) */}
       <section id="nosotros" className="py-24 px-6 border-t border-[#404744]/10 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-start">
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
+          className="w-[520px] h-[520px] rounded-full border border-dashed border-[#71877B]/20 absolute -top-32 -left-40 pointer-events-none"
+        />
+
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-start relative z-10">
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
+            initial={{ opacity: 0, x: -28 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.65 }}
             className="lg:col-span-5"
           >
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#C5A36B] mb-2">
@@ -90,12 +96,20 @@ export default function AboutAndServices({
               Honramos la solidez de lo bien hecho —como la piedra cantera— y lo integramos con
               herramientas modernas de diseño web, tiendas en línea y automatización.
             </p>
-            <div className="p-5 rounded-2xl bg-[#71877B]/10 border-l-4 border-[#71877B] text-sm font-medium text-[#404744]">
+            <motion.div
+              whileHover={{ scale: 1.02, x: 6 }}
+              className="relative overflow-hidden p-5 rounded-2xl bg-[#71877B]/15 border-l-4 border-[#C5A36B] text-sm font-medium text-[#404744] shadow-md"
+            >
+              <motion.div
+                animate={{ x: ["-100%", "200%"] }}
+                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#C5A36B]/20 to-transparent pointer-events-none"
+              />
               "No vendemos páginas de adorno; construimos activos digitales que trabajan por ti."
-            </div>
+            </motion.div>
           </motion.div>
 
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5" style={{ perspective: 1000 }}>
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5" style={{ perspective: 1200 }}>
             {[
               {
                 title: "Diseño con Estrategia",
@@ -116,34 +130,65 @@ export default function AboutAndServices({
             ].map((val, idx) => (
               <motion.div
                 key={val.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                animate={{
+                  y: [0, -6, 0],
+                  rotateY: [-2.5, 2.5, -2.5],
+                }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                whileHover={{ y: -6, rotateX: 3, rotateY: -3 }}
-                className="cantera-block rounded-2xl p-6 border border-[#404744]/15 hover:border-[#C5A36B] shadow-sm hover:shadow-lg transition-all"
+                transition={{
+                  opacity: { delay: idx * 0.1, duration: 0.5 },
+                  y: { repeat: Infinity, duration: 3.8 + idx * 0.4, ease: "easeInOut" },
+                  rotateY: { repeat: Infinity, duration: 5 + idx * 0.3, ease: "easeInOut" },
+                }}
+                whileHover={{ y: -12, rotateX: 6, rotateY: -6, scale: 1.03 }}
+                style={{ transformStyle: "preserve-3d" }}
+                className="group relative overflow-hidden cantera-block rounded-2xl p-6 border-2 border-[#404744]/15 hover:border-[#C5A36B] shadow-md hover:shadow-[0_20px_40px_rgba(113,135,123,0.22)] transition-colors"
               >
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#C5A36B]" />
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-[#71877B]">
-                    Pilar KAANVA
+                <motion.div
+                  animate={{ x: ["-130%", "230%"] }}
+                  transition={{ repeat: Infinity, duration: 4.5, delay: idx * 0.5, ease: "easeInOut" }}
+                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#C5A36B]/18 to-transparent -skew-x-12 pointer-events-none"
+                />
+
+                <div className="flex items-center justify-between mb-3 relative z-10">
+                  <div className="flex items-center gap-2">
+                    <motion.span
+                      animate={{ scale: [1, 1.45, 1], opacity: [0.7, 1, 0.7] }}
+                      transition={{ repeat: Infinity, duration: 2.2, delay: idx * 0.25 }}
+                      className="w-2.5 h-2.5 rounded-full bg-[#C5A36B] shadow-[0_0_8px_#C5A36B]"
+                    />
+                    <span className="text-[11px] font-semibold uppercase tracking-widest text-[#71877B]">
+                      Pilar KAANVA
+                    </span>
+                  </div>
+                  <span className="text-[#C5A36B] text-xs opacity-70 group-hover:rotate-90 transition-transform duration-500">
+                    ❖
                   </span>
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-[#404744] mb-2">
+
+                <h3 className="font-serif text-xl font-semibold text-[#404744] group-hover:text-[#71877B] transition-colors mb-2 relative z-10">
                   {val.title}
                 </h3>
-                <p className="text-sm text-[#404744]/80 leading-relaxed">{val.desc}</p>
+                <p className="text-sm text-[#404744]/80 leading-relaxed relative z-10">
+                  {val.desc}
+                </p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
       <GrecaFrieze />
-
-      {/* 3.- SERVICIOS */}
-      <section id="servicios" className="py-20 px-6 border-t border-[#404744]/10">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+      {/* 3.- PORTAFOLIO / SERVICIOS (Con efecto 3D/4D continuo) */}
+      <section id="servicios" className="py-20 px-6 border-t border-[#404744]/10 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center max-w-3xl mx-auto mb-14"
+          >
             <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
               Portafolio
             </span>
@@ -154,44 +199,65 @@ export default function AboutAndServices({
               Soluciones diseñadas específicamente para hoteles boutique, desarrollos inmobiliarios
               y productores o comercios regionales.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mb-14" style={{ perspective: 1300 }}>
             {services.map((service, idx) => (
               <motion.button
                 key={service.id}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                animate={{
+                  y: [0, -7, 0],
+                  rotateX: [-2, 2, -2],
+                }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                whileHover={{ y: -6 }}
+                transition={{
+                  opacity: { delay: idx * 0.08, duration: 0.5 },
+                  y: { repeat: Infinity, duration: 3.6 + idx * 0.35, ease: "easeInOut" },
+                  rotateX: { repeat: Infinity, duration: 4.8 + idx * 0.3, ease: "easeInOut" },
+                }}
+                whileHover={{ y: -14, rotateX: 6, rotateY: -6, scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setSelectedService(service)}
-                className="cantera-block rounded-2xl p-7 border border-[#404744]/15 hover:border-[#C5A36B] text-center flex flex-col items-center justify-between transition-all shadow-sm group"
+                style={{ transformStyle: "preserve-3d" }}
+                className="group relative overflow-hidden cantera-block rounded-3xl p-7 border-2 border-[#404744]/15 hover:border-[#C5A36B] text-center flex flex-col items-center justify-between transition-colors shadow-md hover:shadow-[0_24px_48px_rgba(64,71,68,0.2)]"
               >
-<div className="w-full">
-  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#71877B] mb-4">
-    <span className="w-2 h-2 rounded-full bg-[#C5A36B]" />
-    <span>Solución Integral</span>
-  </span>
-                  <div className="mb-5">
+                <motion.div
+                  animate={{ x: ["-130%", "230%"] }}
+                  transition={{ repeat: Infinity, duration: 4.2, delay: idx * 0.45, ease: "easeInOut" }}
+                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#C5A36B]/22 to-transparent -skew-x-12 pointer-events-none"
+                />
+
+                <div className="w-full relative z-10">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#71877B] mb-5">
+                    <span className="w-2 h-2 rounded-full bg-[#C5A36B] animate-ping" />
+                    <span>Solución Integral</span>
+                  </span>
+                  <div className="mb-6">
                     <Service3DGraphic id={service.id} />
                   </div>
-                  <h3 className="font-serif text-2xl font-semibold text-[#404744] mb-2">
+                  <h3 className="font-serif text-2xl font-semibold text-[#404744] group-hover:text-[#71877B] transition-colors mb-2.5">
                     {service.title}
                   </h3>
                   <p className="text-sm text-[#404744]/75 leading-relaxed">{service.short}</p>
                 </div>
 
-                <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#71877B] group-hover:text-[#404744]">
+                <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#71877B] group-hover:text-[#C5A36B] transition-colors relative z-10">
                   <span>Abrir detalle</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </motion.button>
             ))}
           </div>
 
           {/* ¿No sabes por dónde empezar? */}
-          <div className="cantera-block rounded-3xl p-8 sm:p-10 border-2 border-[#C5A36B]/40 flex flex-col md:flex-row items-center justify-between gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="cantera-block rounded-3xl p-8 sm:p-10 border-2 border-[#C5A36B]/45 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md"
+          >
             <div className="max-w-2xl">
               <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#404744]">
                 ¿No sabes por dónde empezar?
@@ -201,107 +267,101 @@ export default function AboutAndServices({
                 y trazamos una hoja de ruta clara sin compromisos forzosos.
               </p>
             </div>
-            <a
-href={getWhatsAppUrl(
-  "Hola KAANVA, quiero platicar sobre mi negocio y conocer el diagnóstico de 5 días."
-)}
+            <motion.a
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              href={getWhatsAppUrl(
+                "Hola KAANVA, quiero platicar sobre mi negocio y conocer el diagnóstico de 5 días."
+              )}
               target="_blank"
               rel="noreferrer"
-              className="shrink-0 inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#71877B] text-[#F4F1E9] font-medium hover:bg-[#404744] transition-colors"
+              className="shrink-0 inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#71877B] text-[#F4F1E9] font-medium hover:bg-[#404744] transition-colors shadow-md"
             >
               <span>Hablemos de tu negocio</span>
               <ArrowRight className="w-4 h-4" />
-            </a>
-          {/* Guías y artículos breves interactivos por servicio clave */}
-          <div className="mt-14 pt-12 border-t border-[#404744]/12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            </motion.a>
+          </motion.div>
+
+          {/* Guías Prácticas KAANVA A PANTALLA COMPLETA Y ANIMADAS */}
+          <div className="mt-16 pt-14 border-t border-[#404744]/15 w-full">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
-                  <BookOpen className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
+                  <BookOpen className="w-4 h-4" />
                   <span>Guías Prácticas KAANVA</span>
                 </span>
-                <h3 className="font-serif text-2xl sm:text-4xl font-semibold text-[#404744] mt-1">
+                <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#404744] mt-2">
                   Soluciones clave para hacer crecer tu negocio
                 </h3>
               </div>
-
-              <div className="flex flex-wrap gap-2">
-                {SERVICE_ARTICLES.map((art, index) => {
-                  const isActive = index === activeArticleIdx;
-                  return (
-                    <button
-                      key={art.id}
-                      type="button"
-                      onClick={() => setActiveArticleIdx(index)}
-                      className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-                        isActive
-                          ? "bg-[#71877B] text-[#F4F1E9] shadow-sm"
-                          : "cantera-block text-[#404744]/80 border border-[#404744]/15 hover:border-[#C5A36B]"
-                      }`}
-                    >
-                      {art.tag}
-                    </button>
-                  );
-                })}
+              <div className="flex flex-wrap gap-2.5">
+                {SERVICE_ARTICLES.map((art, idx) => (
+                  <motion.button
+                    key={art.id}
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    onClick={() => setActiveArticleIdx(idx)}
+                    className={`px-4 py-2.5 rounded-full text-xs font-semibold transition-all ${
+                      activeArticleIdx === idx
+                        ? "bg-[#71877B] text-[#F4F1E9] shadow-md border border-[#C5A36B]"
+                        : "cantera-block text-[#404744] border border-[#404744]/15 hover:border-[#C5A36B]"
+                    }`}
+                  >
+                    {art.tag}
+                  </motion.button>
+                ))}
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-3xl cantera-block border border-[#C5A36B]/45 p-7 sm:p-10 shadow-sm">
-              <AnimatePresence mode="wait">
-                <motion.article
-                  key={currentArticle.id}
-                  initial={{ opacity: 0, x: 28 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -28 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="grid lg:grid-cols-12 gap-8 items-center"
-                >
-                  <div className="lg:col-span-7 space-y-4">
-                    <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#71877B]">
-                      <span className="px-3 py-1 rounded-full bg-[#71877B]/12">
-                        {currentArticle.tag}
-                      </span>
-                      <span className="text-[#404744]/60">{currentArticle.readTime}</span>
-                    </div>
-
-                    <h4 className="font-serif text-2xl sm:text-3xl font-semibold text-[#404744] leading-snug">
-                      {currentArticle.title}
-                    </h4>
-
-                    <p className="text-sm sm:text-base text-[#404744]/80 leading-relaxed">
-                      {currentArticle.summary}
-                    </p>
+            <AnimatePresence mode="wait">
+              <motion.article
+                key={currentArticle.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.35 }}
+                className="w-full cantera-block rounded-3xl p-8 sm:p-12 border border-[#C5A36B]/40 shadow-lg grid lg:grid-cols-12 gap-8 items-center"
+              >
+                <div className="lg:col-span-7">
+                  <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[#71877B] mb-3">
+                    <span>{currentArticle.tag}</span>
+                    <span>•</span>
+                    <span>{currentArticle.readTime}</span>
                   </div>
+                  <h4 className="font-serif text-2xl sm:text-3xl font-semibold text-[#404744] mb-4 leading-snug">
+                    {currentArticle.title}
+                  </h4>
+                  <p className="text-sm sm:text-base text-[#404744]/80 leading-relaxed mb-6">
+                    {currentArticle.summary}
+                  </p>
+                  <motion.a
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    href={getWhatsAppUrl(currentArticle.waMessage)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#71877B] text-[#F4F1E9] text-sm font-medium hover:bg-[#404744] transition-colors"
+                  >
+                    <span>{currentArticle.ctaText}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.a>
+                </div>
 
-                  <div className="lg:col-span-5 bg-[#F4F1E9] rounded-2xl p-6 border border-[#404744]/12 space-y-4">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
-                      <Sparkles className="w-4 h-4" />
-                      <span>Puntos clave de implementación</span>
-                    </div>
-
-                    <ul className="space-y-2.5 text-xs sm:text-sm text-[#404744]/85">
-                      {currentArticle.points.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-[#71877B] shrink-0 mt-0.5" />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <a
-                      href={getWhatsAppUrl(currentArticle.waMessage)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-[#71877B] text-[#F4F1E9] text-sm font-medium hover:bg-[#404744] transition-colors"
-                    >
-                      <span>{currentArticle.ctaText}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                  </div>
-                </motion.article>
-              </AnimatePresence>
-            </div>
-          </div>
+                <div className="lg:col-span-5 rounded-2xl bg-[#F4F1E9] border border-[#404744]/10 p-6">
+                  <span className="block text-xs font-bold uppercase tracking-widest text-[#C5A36B] mb-4">
+                    Puntos Clave de Implementación
+                  </span>
+                  <ul className="space-y-3">
+                    {currentArticle.points.map((pt, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-[#404744]/85">
+                        <CheckCircle2 className="w-4 h-4 text-[#71877B] shrink-0 mt-0.5" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            </AnimatePresence>
           </div>
         </div>
       </section>

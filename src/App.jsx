@@ -373,23 +373,57 @@ export default function App() {
               <HeroCodex3D />
             </div>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
+          <div
+            className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto"
+            style={{ perspective: 1200 }}
+          >
             {SERVICES_DATA.map((srv, index) => (
               <motion.button
                 key={srv.id}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 + index * 0.08, duration: 0.45 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+                initial={{ opacity: 0, y: 28, rotateX: 15 }}
+                animate={{
+                  opacity: 1,
+                  y: [0, -8, 0],
+                  rotateY: [-4, 4, -4],
+                }}
+                transition={{
+                  opacity: { delay: 0.1 + index * 0.08, duration: 0.5 },
+                  y: { repeat: Infinity, duration: 3.2 + index * 0.35, ease: "easeInOut" },
+                  rotateY: { repeat: Infinity, duration: 4.5 + index * 0.4, ease: "easeInOut" },
+                }}
+                whileHover={{
+                  y: -14,
+                  scale: 1.05,
+                  rotateX: 8,
+                  rotateY: -8,
+                }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => openServiceFromHero(srv.id)}
-                className="group relative overflow-hidden rounded-2xl p-5 text-left bg-gradient-to-br from-[#EFECE2] to-[#E6E1D3] border border-[#404744]/15 hover:border-[#C5A36B] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between min-h-[145px]"
+                style={{ transformStyle: "preserve-3d" }}
+                className="group relative overflow-hidden rounded-2xl p-5 text-left bg-gradient-to-br from-[#EFECE2] via-[#E6E1D3] to-[#dcd5c3] border-2 border-[#404744]/15 hover:border-[#C5A36B] shadow-md hover:shadow-[0_20px_40px_rgba(197,163,107,0.28)] transition-colors flex flex-col justify-between min-h-[160px]"
               >
-                <div className="flex items-center justify-between w-full mb-3">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#C5A36B] group-hover:scale-125 transition-transform" />
-                  <ArrowUpRight className="w-4 h-4 text-[#71877B] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                {/* Haz de escaneo futurista continuo */}
+                <motion.div
+                  animate={{ x: ["-120%", "220%"] }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 3.6,
+                    delay: index * 0.4,
+                    ease: "easeInOut",
+                  }}
+                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#C5A36B]/25 to-transparent -skew-x-12 pointer-events-none"
+                />
+
+                <div className="flex items-center justify-between w-full mb-3 relative z-10">
+                  <motion.span
+                    animate={{ scale: [1, 1.45, 1], opacity: [0.7, 1, 0.7] }}
+                    transition={{ repeat: Infinity, duration: 2, delay: index * 0.25 }}
+                    className="w-2.5 h-2.5 rounded-full bg-[#C5A36B] shadow-[0_0_10px_#C5A36B]"
+                  />
+                  <ArrowUpRight className="w-4 h-4 text-[#71877B] group-hover:text-[#C5A36B] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
                 </div>
-                <span className="font-serif text-lg font-semibold text-[#404744] group-hover:text-[#71877B] leading-snug transition-colors">
+
+                <span className="font-serif text-lg font-semibold text-[#404744] group-hover:text-[#71877B] leading-snug transition-colors relative z-10">
                   {srv.title}
                 </span>
               </motion.button>
@@ -577,33 +611,38 @@ export default function App() {
                       transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
                       className="flex gap-6 w-max"
                     >
-                      {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
-                        <motion.div
-                          key={`row-${row}-${idx}`}
-                          whileHover={{ scale: 1.08, y: -3 }}
-                          className="w-[180px] h-[96px] rounded-2xl bg-[#404744]/25 border border-[#C5A36B]/40 hover:border-[#C5A36B] px-6 py-4 flex items-center justify-center backdrop-blur-sm transition-colors"
-                          title={client.name}
-                        >
-                          {client.name === "Alimentos y Snacks Saludables" ? (
-                            <Leaf className="w-11 h-11 text-[#C5A36B]" strokeWidth={1.8} />
-                          ) : (
-                            <div
-                              aria-label={client.name}
-                              className="w-full h-full bg-[#C5A36B]"
-                              style={{
-                                WebkitMaskImage: `url(${client.file})`,
-                                maskImage: `url(${client.file})`,
-                                WebkitMaskSize: "contain",
-                                maskSize: "contain",
-                                WebkitMaskRepeat: "no-repeat",
-                                maskRepeat: "no-repeat",
-                                WebkitMaskPosition: "center",
-                                maskPosition: "center",
-                              }}
-                            />
-                          )}
-                        </motion.div>
-                      ))}
+              {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((client, idx) => (
+                <motion.div
+                  key={`row-${row}-${idx}`}
+                  whileHover={{ scale: 1.08, y: -4 }}
+                  className="w-[215px] h-[100px] rounded-2xl bg-[#404744]/30 border border-[#C5A36B]/45 hover:border-[#C5A36B] px-5 py-4 flex items-center justify-center backdrop-blur-sm transition-colors"
+                  title={client.name}
+                >
+                  {client.name === "Alimentos y Snacks Saludables" ? (
+                    <div className="flex items-center justify-center gap-2.5 text-[#C5A36B]">
+                      <Leaf className="w-8 h-8 shrink-0" strokeWidth={1.9} />
+                      <span className="text-left text-xs font-bold leading-tight tracking-wide uppercase">
+                        Alimentos y Snacks Saludables
+                      </span>
+                    </div>
+                  ) : (
+                    <div
+                      aria-label={client.name}
+                      className="w-full h-full bg-[#C5A36B]"
+                      style={{
+                        WebkitMaskImage: `url(${client.file})`,
+                        maskImage: `url(${client.file})`,
+                        WebkitMaskSize: "contain",
+                        maskSize: "contain",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskPosition: "center",
+                        maskPosition: "center",
+                      }}
+                    />
+                  )}
+                </motion.div>
+              ))}
                     </motion.div>
                   ))}
                 </div>
@@ -617,6 +656,7 @@ export default function App() {
         
               <AuditPlansFooter
                 plans={PLANS_DATA}
+                navItems={NAV_ITEMS}
                 consultModalOpen={consultModalOpen}
                 setConsultModalOpen={setConsultModalOpen}
               />
