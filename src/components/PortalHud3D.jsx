@@ -1,204 +1,234 @@
-import React, { useEffect, useState } from "react";
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "framer-motion";
-import { Compass, Navigation } from "lucide-react";
+import React, { useEffect, useState, useRef } from "react";
+import { motion } from "framer-motion";
+import { Layers, ChevronUp, ChevronDown } from "lucide-react";
 
-const CONSTELACION = [
-  { id: "inicio", label: "Inicio", coords: "X:00 • Y:00" },
-  { id: "nosotros", label: "Nosotros", coords: "X:14 • Y:-08" },
-  { id: "servicios", label: "Portafolio", coords: "X:-18 • Y:12" },
-  { id: "auditoria", label: "Auditoría", coords: "X:22 • Y:19" },
-  { id: "planes", label: "Esquema", coords: "X:-11 • Y:28" },
-  { id: "contacto", label: "Contacto", coords: "X:00 • Y:36" },
+const PANELES = [
+  { id: "inicio", label: "Inicio" },
+  { id: "nosotros", label: "Nosotros" },
+  { id: "servicios", label: "Portafolio" },
+  { id: "auditoria", label: "Auditoría" },
+  { id: "planes", label: "Esquema" },
+  { id: "contacto", label: "Contacto" },
 ];
 
 export default function PortalHud3D() {
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 20,
-    restDelta: 0.001,
-  });
+  const [indiceActivo, setIndiceActivo] = useState(0);
+  const bloqueadoRef = useRef(false);
+  const touchStartYRef = useRef(0);
 
-  // Parallax espacial profundo conectado al avance
-  const starfieldRotate = useTransform(smoothProgress, [0, 1], [0, 180]);
-  const starfieldScale = useTransform(smoothProgress, [0, 0.5, 1], [1, 1.25, 1.05]);
-  const gridX = useTransform(smoothProgress, [0, 1], ["0%", "-8%"]);
-  const gridY = useTransform(smoothProgress, [0, 1], ["0%", "-12%"]);
+  // Aplica la transformación física de Baraja 3D a las secciones reales del DOM
+  const actualizarBarajaDOM = (nuevoIdx) => {
+    PANELES.forEach((panel, i) => {
+      const el = document.getElementById(panel.id);
+      if (!el) return;
 
-  const [nodoActivo, setNodoActivo] = useState(CONSTELACION[0]);
-  const [enVuelo, setEnVuelo] = useState(false);
+      const distancia = i - nuevoIdx;
 
-  // Detecta qué estrella/sección está en pantalla
-  useEffect(() => {
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        entradas.forEach((entrada) => {
-          if (entrada.isIntersecting) {
-            const encontrado = CONSTELACION.find((n) => n.id === entrada.target.id);
-            if (encontrado) setNodoActivo(encontrado);
-          }
-        });
-      },
-      { rootMargin: "-30% 0px -45% 0px", threshold: 0.05 }
-    );
+      el.style.position = "fixed";
+      el.style.top = "80px";
+      el.style.left = "0";
+      el.style.right = "0";
+      el.style.bottom = "0";
+      el.style.overflowY = "auto";
+      el.style.paddingBottom = "96px";
+      el.style.transformOrigin = "center top";
+      el.style.transition =
+        "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease";
 
-    CONSTELACION.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observador.observe(el);
-    });
-
-    return () => observador.disconnect();
-  }, []);
-
-  // Ejecuta el vuelo de cámara 3D (Zoom Out -> Traslación -> Zoom In)
-  const volarHacia = (id) => {
-    const targetEl = document.getElementById(id);
-    const universoEl = document.getElementById("kaanva-universo-3d");
-    const destino = CONSTELACION.find((n) => n.id === id);
-
-    if (!targetEl || !destino) return;
-
-    setEnVuelo(true);
-    setNodoActivo(destino);
-
-    if (universoEl) {
-      universoEl.style.transition = "transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease";
-      universoEl.style.transform = "scale(0.86) perspective(1200px) rotateX(4deg)";
-      universoEl.style.filter = "blur(2px)";
-    }
-
-    setTimeout(() => {
-      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 160);
-
-    setTimeout(() => {
-      if (universoEl) {
-        universoEl.style.transform = "scale(1) perspective(1200px) rotateX(0deg)";
-        universoEl.style.filter = "blur(0px)";
+      if (distancia === 0) {
+        // Panel activo al frente
+        el.style.zIndex = "20";
+        el.style.opacity = "1";
+        el.style.pointerEvents = "auto";
+        el.style.filter = "blur(0px)";
+        el.style.transform = "perspective(1400px) translateY(0px) translateZ(0px) rotateX(0deg) scale(1)";
+      } else if (distancia < 0) {
+        // Paneles ya vistos (se inclinan hacia atrás y suben)
+        el.style.zIndex = String(10 + distancia);
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
+        el.style.filter = "blur(6px)";
+        el.style.transform =
+          "perspective(1400px) translateY(-14%) translateZ(-180px) rotateX(14deg) scale(0.88)";
+      } else {
+        // Paneles siguientes en la baraja (esperando abajo en profundidad)
+        const offset = Math.min(distancia, 3);
+        el.style.zIndex = String(15 - offset);
+        el.style.opacity = distancia === 1 ? "0.25" : "0";
+        el.style.pointerEvents = "none";
+        el.style.filter = "blur(4px)";
+        el.style.transform = `perspective(1400px) translateY(${88 + offset * 4}%) translateZ(-${
+          offset * 60
+        }px) rotateX(-8deg) scale(${1 - offset * 0.04})`;
       }
-      setEnVuelo(false);
+    });
+  };
+
+  const cambiarPanel = (nuevoIdx) => {
+    if (nuevoIdx < 0 || nuevoIdx >= PANELES.length || bloqueadoRef.current) return;
+    bloqueadoRef.current = true;
+    setIndiceActivo(nuevoIdx);
+    actualizarBarajaDOM(nuevoIdx);
+
+    // Resetea el scroll interno del nuevo panel al inicio
+    const panelEl = document.getElementById(PANELES[nuevoIdx].id);
+    if (panelEl) panelEl.scrollTop = 0;
+
+    setTimeout(() => {
+      bloqueadoRef.current = false;
     }, 680);
   };
 
-  // Intercepta clics en cualquier enlace #seccion del menú o botones para activar el vuelo 3D
+  // Inicializa la baraja al cargar la página
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    actualizarBarajaDOM(0);
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  // Control con rueda del mouse (solo cambia de carta si el panel interno llegó a su tope)
+  useEffect(() => {
+    const manejarRueda = (e) => {
+      const panelActual = document.getElementById(PANELES[indiceActivo].id);
+      if (!panelActual) return;
+
+      const enTopeSuperior = panelActual.scrollTop <= 2;
+      const enTopeInferior =
+        panelActual.scrollTop + panelActual.clientHeight >= panelActual.scrollHeight - 4;
+
+      if (e.deltaY > 28 && enTopeInferior) {
+        cambiarPanel(indiceActivo + 1);
+      } else if (e.deltaY < -28 && enTopeSuperior) {
+        cambiarPanel(indiceActivo - 1);
+      }
+    };
+
+    window.addEventListener("wheel", manejarRueda, { passive: true });
+    return () => window.removeEventListener("wheel", manejarRueda);
+  }, [indiceActivo]);
+
+  // Control táctil para celulares (Swipe arriba / abajo)
+  useEffect(() => {
+    const onTouchStart = (e) => {
+      touchStartYRef.current = e.touches[0].clientY;
+    };
+    const onTouchEnd = (e) => {
+      const deltaY = touchStartYRef.current - e.changedTouches[0].clientY;
+      const panelActual = document.getElementById(PANELES[indiceActivo].id);
+      if (!panelActual) return;
+
+      const enTopeSuperior = panelActual.scrollTop <= 4;
+      const enTopeInferior =
+        panelActual.scrollTop + panelActual.clientHeight >= panelActual.scrollHeight - 6;
+
+      if (deltaY > 55 && enTopeInferior) {
+        cambiarPanel(indiceActivo + 1);
+      } else if (deltaY < -55 && enTopeSuperior) {
+        cambiarPanel(indiceActivo - 1);
+      }
+    };
+
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [indiceActivo]);
+
+  // Intercepta clics en el menú superior o botones con #seccion
   useEffect(() => {
     const interceptarAnclas = (e) => {
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
       const hash = link.getAttribute("href")?.replace("#", "");
-      if (CONSTELACION.some((n) => n.id === hash)) {
+      const idx = PANELES.findIndex((p) => p.id === hash);
+      if (idx !== -1) {
         e.preventDefault();
-        volarHacia(hash);
+        cambiarPanel(idx);
       }
     };
     document.addEventListener("click", interceptarAnclas);
     return () => document.removeEventListener("click", interceptarAnclas);
   }, []);
 
-  // Navegación espacial con flechas del teclado (Arriba/Abajo/Izquierda/Derecha)
+  // Teclado (Flechas arriba / abajo)
   useEffect(() => {
     const manejarTeclas = (e) => {
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
-      const idx = CONSTELACION.findIndex((n) => n.id === nodoActivo.id);
-      if ((e.key === "ArrowDown" || e.key === "ArrowRight") && idx < CONSTELACION.length - 1) {
+      if (e.key === "ArrowDown") {
         e.preventDefault();
-        volarHacia(CONSTELACION[idx + 1].id);
-      } else if ((e.key === "ArrowUp" || e.key === "ArrowLeft") && idx > 0) {
+        cambiarPanel(indiceActivo + 1);
+      } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        volarHacia(CONSTELACION[idx - 1].id);
+        cambiarPanel(indiceActivo - 1);
       }
     };
     window.addEventListener("keydown", manejarTeclas);
     return () => window.removeEventListener("keydown", manejarTeclas);
-  }, [nodoActivo]);
+  }, [indiceActivo]);
 
   return (
     <>
-      {/* 1. CONSTELACIÓN DE FONDO 3D CON LÍNEAS DE CONEXIÓN */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <motion.div
-          style={{ x: gridX, y: gridY }}
-          className="absolute -inset-12 opacity-[0.055]"
-        >
-          <div
-            className="w-full h-full"
-            style={{
-              backgroundImage:
-                "radial-gradient(#C5A36B 1.5px, transparent 1.5px), linear-gradient(to right, #71877B 1px, transparent 1px), linear-gradient(to bottom, #71877B 1px, transparent 1px)",
-              backgroundSize: "64px 64px",
-            }}
-          />
-        </motion.div>
-
-        {/* Órbitas de constelación conectadas */}
-        <motion.svg
-          style={{ rotate: starfieldRotate, scale: starfieldScale }}
-          viewBox="0 0 800 800"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] opacity-25"
-          fill="none"
-        >
-          <circle cx="400" cy="400" r="340" stroke="#71877B" strokeDasharray="6 8" strokeWidth="1.2" />
-          <circle cx="400" cy="400" r="220" stroke="#C5A36B" strokeDasharray="3 6" strokeWidth="1.2" />
-          <polygon points="400,60 695,230 695,570 400,740 105,570 105,230" stroke="#C5A36B" strokeWidth="0.9" />
-          <line x1="400" y1="60" x2="400" y2="740" stroke="#71877B" strokeWidth="0.7" />
-          <line x1="105" y1="230" x2="695" y2="570" stroke="#71877B" strokeWidth="0.7" />
-          <line x1="695" y1="230" x2="105" y2="570" stroke="#71877B" strokeWidth="0.7" />
-        </motion.svg>
+      {/* Fondo ambiental fijo */}
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[#F4F1E9]" aria-hidden="true">
+        <div
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #71877B 1px, transparent 1px), linear-gradient(to bottom, #71877B 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
+        />
       </div>
 
-      {/* 2. TELEMETRÍA DE VUELO (Indicador superior de salto espacial) */}
-      <AnimatePresence>
-        {enVuelo && (
-          <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -15, scale: 0.9 }}
-            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2 rounded-full bg-[#404744]/95 border border-[#C5A36B] text-[#F4F1E9] shadow-2xl flex items-center gap-2.5 pointer-events-none"
-          >
-            <Navigation className="w-3.5 h-3.5 text-[#C5A36B] animate-spin" />
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#C5A36B]">
-              Saltando a: {nodoActivo.label}
-            </span>
-            <span className="text-[10px] text-[#F4F1E9]/60 font-mono">{nodoActivo.coords}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* 3. MAPA ESTELAR INTERACTIVO (HUD Inferior tipo Constelación conectada) */}
+      {/* Control flotante de Baraja 3D en la parte inferior */}
       <nav
-        aria-label="Mapa de constelación KAANVA"
+        aria-label="Selector de paneles 3D"
         className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[96vw]"
       >
-        <div className="relative flex items-center gap-2 sm:gap-4 px-4 py-2.5 rounded-full bg-[#404744]/92 backdrop-blur-xl border border-[#C5A36B]/55 shadow-[0_16px_40px_rgba(0,0,0,0.4)] overflow-x-auto no-scrollbar">
-          <Compass className="w-4 h-4 text-[#C5A36B] shrink-0 hidden sm:block animate-pulse" />
+        <div className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-full bg-[#404744]/95 backdrop-blur-xl border border-[#C5A36B]/55 shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
+          <button
+            onClick={() => cambiarPanel(indiceActivo - 1)}
+            disabled={indiceActivo === 0}
+            className="p-1.5 rounded-full text-[#C5A36B] disabled:opacity-30 hover:bg-[#71877B]/30 transition-colors"
+            title="Panel anterior"
+          >
+            <ChevronUp className="w-4 h-4" />
+          </button>
 
-          {CONSTELACION.map((estrella, index) => {
-            const activo = nodoActivo.id === estrella.id;
-            return (
-              <React.Fragment key={estrella.id}>
+          <Layers className="w-3.5 h-3.5 text-[#C5A36B] hidden sm:block shrink-0" />
+
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+            {PANELES.map((panel, idx) => {
+              const activo = indiceActivo === idx;
+              return (
                 <button
-                  onClick={() => volarHacia(estrella.id)}
-                  className={`group relative flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase whitespace-nowrap transition-all ${
+                  key={panel.id}
+                  onClick={() => cambiarPanel(idx)}
+                  className={`px-3 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase whitespace-nowrap transition-all ${
                     activo
-                      ? "bg-[#C5A36B] text-[#404744] shadow-[0_0_16px_rgba(197,163,107,0.6)] scale-105"
+                      ? "bg-[#C5A36B] text-[#404744] shadow-md scale-105"
                       : "text-[#F4F1E9]/80 hover:text-[#C5A36B]"
                   }`}
                 >
-                  <span
-                    className={`w-2 h-2 rounded-full transition-transform ${
-                      activo ? "bg-[#404744] scale-125" : "bg-[#C5A36B]/60 group-hover:scale-125"
-                    }`}
-                  />
-                  <span>{estrella.label}</span>
+                  {panel.label}
                 </button>
+              );
+            })}
+          </div>
 
-                {/* Línea de constelación entre nodos */}
-                {index < CONSTELACION.length - 1 && (
-                  <span className="hidden md:block w-4 h-[1px] bg-gradient-to-r from-[#C5A36B]/60 to-[#71877B]/60 shrink-0" />
-                )}
-              </React.Fragment>
-            );
-          })}
+          <button
+            onClick={() => cambiarPanel(indiceActivo + 1)}
+            disabled={indiceActivo === PANELES.length - 1}
+            className="p-1.5 rounded-full text-[#C5A36B] disabled:opacity-30 hover:bg-[#71877B]/30 transition-colors"
+            title="Siguiente panel"
+          >
+            <ChevronDown className="w-4 h-4" />
+          </button>
         </div>
       </nav>
     </>

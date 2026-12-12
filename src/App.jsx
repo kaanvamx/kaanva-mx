@@ -304,7 +304,6 @@ export default function App() {
           </motion.a>
         </div>
       </header>
-      <main id="kaanva-universo-3d" className="origin-center will-change-transform">
       <section id="inicio" className="group/section relative pt-12 pb-20 px-6 overflow-hidden">
         <CodexCorner className="absolute top-4 left-4" />
         <CodexCorner className="absolute top-4 right-4 rotate-90" />
@@ -446,9 +445,7 @@ export default function App() {
             ))}
           </div>
         </div>
-      </section>
       <GrecaFrieze />
-                <section className="py-20 px-6">
                 <div className="max-w-6xl mx-auto">
                   <div className="text-center max-w-2xl mx-auto mb-12">
                     <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
@@ -500,11 +497,9 @@ export default function App() {
                     ))}
                   </div>
                 </div>
-              </section>
         
               <GrecaFrieze />
         
-              <section className="px-6 py-12">
                 <motion.div
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -605,11 +600,9 @@ export default function App() {
                     </div>
                   </div>
                 </motion.div>
-              </section>
         
               <GrecaFrieze />
-        
-              <section className="py-16 overflow-hidden bg-[#71877B] text-[#F4F1E9] border-y border-[#C5A36B]/40">
+              <div className="-mx-6 py-16 overflow-hidden bg-[#71877B] text-[#F4F1E9] border-y border-[#C5A36B]/40 mt-12">
                 <div className="max-w-6xl mx-auto px-6 text-center mb-10">
                   <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
                     Alianzas y Proyectos
@@ -662,8 +655,9 @@ export default function App() {
                     </motion.div>
                   ))}
                 </div>
+              </div>
+            
               </section>
-        
               <AboutAndServices
                 services={SERVICES_DATA}
                 selectedService={selectedService}
@@ -676,7 +670,6 @@ export default function App() {
                 consultModalOpen={consultModalOpen}
                 setConsultModalOpen={setConsultModalOpen}
               />
-              </main>
             </div>
           );
         }
