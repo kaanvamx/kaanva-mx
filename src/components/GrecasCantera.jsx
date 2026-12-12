@@ -69,51 +69,42 @@ export function CodexCorner({ className = "" }) {
   return (
     <motion.div
       style={{ perspective: 900 }}
-      className={`w-36 h-36 pointer-events-none ${className}`}
+      className={`w-28 h-28 sm:w-32 sm:h-32 pointer-events-none z-0 opacity-30 transition-opacity duration-500 group-hover/section:opacity-10 ${className}`}
       aria-hidden="true"
     >
       <motion.svg
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{
-          opacity: [0.45, 0.85, 0.45],
-          rotateZ: [0, 4, -4, 0],
-          rotateY: [-14, 14, -14],
-          rotateX: [8, -8, 8],
-          scale: [0.96, 1.05, 0.96],
+          opacity: [0.35, 0.65, 0.35],
+          rotateZ: [0, 3, -3, 0],
+          rotateY: [-10, 10, -10],
+          scale: [0.96, 1.03, 0.96],
         }}
         transition={{
           repeat: Infinity,
-          duration: 6.5,
+          duration: 7,
           ease: "easeInOut",
         }}
         viewBox="0 0 140 140"
-        className="w-full h-full drop-shadow-[0_6px_16px_rgba(197,163,107,0.2)]"
+        className="w-full h-full"
         fill="none"
       >
         <motion.path
           d="M8 132 V8 H132 M22 118 V22 H118 M36 104 V36 H104 V64 H68 V50 H86 M36 78 H56 V104"
           stroke="#71877B"
-          strokeWidth="2.6"
+          strokeWidth="2.2"
           initial={{ pathLength: 0.2 }}
           animate={{ pathLength: [0.55, 1, 0.55] }}
-          transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
+          transition={{ repeat: Infinity, duration: 5.5, ease: "easeInOut" }}
         />
         <motion.rect
           x="50"
           y="50"
-          width="10"
-          height="10"
+          width="9"
+          height="9"
           fill="#C5A36B"
-          animate={{ rotate: 360, scale: [0.85, 1.25, 0.85] }}
-          transition={{ repeat: Infinity, duration: 5, ease: "linear" }}
-        />
-        <motion.circle
-          cx="104"
-          cy="104"
-          r="4.5"
-          fill="#C5A36B"
-          animate={{ scale: [1, 1.5, 1], opacity: [0.6, 1, 0.6] }}
-          transition={{ repeat: Infinity, duration: 2.5 }}
+          animate={{ scale: [0.85, 1.2, 0.85] }}
+          transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
         />
       </motion.svg>
     </motion.div>

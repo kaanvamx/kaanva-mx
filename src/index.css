@@ -20,3 +20,13 @@
   background-color: #EDE8DC;
   border-color: rgba(64, 71, 68, 0.12);
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+@media (min-width: 1024px) {
+  body {
+    overflow-x: hidden;
+  }
+}

@@ -58,8 +58,25 @@ export default function PortalHud3D() {
 
     setTimeout(() => {
       setTeletransportando(false);
-    }, 550);
+    }, 650);
   };
+
+  // Navegación por teclado (Flecha Arriba / Flecha Abajo entre dimensiones)
+  useEffect(() => {
+    const manejarTeclas = (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      const idxActual = NODOS_RADAR.findIndex((n) => n.id === seccionActiva);
+      if (e.key === "ArrowDown" && idxActual < NODOS_RADAR.length - 1) {
+        e.preventDefault();
+        irASeccion(NODOS_RADAR[idxActual + 1].id);
+      } else if (e.key === "ArrowUp" && idxActual > 0) {
+        e.preventDefault();
+        irASeccion(NODOS_RADAR[idxActual - 1].id);
+      }
+    };
+    window.addEventListener("keydown", manejarTeclas);
+    return () => window.removeEventListener("keydown", manejarTeclas);
+  }, [seccionActiva]);
 
   return (
     <>
@@ -157,7 +174,31 @@ export default function PortalHud3D() {
             );
           })}
         </div>
-      </aside>
+        </aside>
+              {/* 5. DOCK FLOTANTE INFERIOR HUD (Teletransporte rápido en PC y móvil) */}
+      <nav
+        aria-label="Navegación rápida de dimensiones"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] overflow-x-auto no-scrollbar"
+      >
+        <div className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#404744]/90 backdrop-blur-md border border-[#C5A36B]/50 shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
+          {NODOS_RADAR.map((nodo) => {
+            const activo = seccionActiva === nodo.id;
+            return (
+              <button
+                key={nodo.id}
+                onClick={() => irASeccion(nodo.id)}
+                className={`relative px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wider uppercase whitespace-nowrap transition-all ${
+                  activo
+                    ? "bg-[#C5A36B] text-[#404744] shadow-sm scale-105"
+                    : "text-[#F4F1E9]/80 hover:text-[#C5A36B]"
+                }`}
+              >
+                {nodo.label}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </>
   );
 }

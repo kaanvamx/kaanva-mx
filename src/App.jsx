@@ -204,12 +204,25 @@ export default function App() {
             <span>Agendar consulta</span>
           </motion.button>
 
-          <div className="relative">
+          <div
+            className="relative"
+            onMouseLeave={() => setMenuOpen(false)}
+          >
+            {/* Capa invisible para cerrar el menú al hacer clic en cualquier parte */}
+            {menuOpen && (
+              <div
+                onClick={() => setMenuOpen(false)}
+                className="fixed inset-0 z-40"
+                aria-hidden="true"
+              />
+            )}
+
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="group cantera-block px-4 py-2 rounded-xl border border-[#404744]/15 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-[#404744] hover:border-[#C5A36B] transition-all shadow-sm"
+              onMouseEnter={() => setMenuOpen(true)}
+              className="relative z-50 group cantera-block px-4 py-2 rounded-xl border border-[#404744]/15 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-widest text-[#404744] hover:border-[#C5A36B] transition-all shadow-sm"
             >
               <motion.svg
                 animate={{ rotate: menuOpen ? 90 : 0 }}
@@ -242,7 +255,8 @@ export default function App() {
                   initial={{ opacity: 0, y: -12, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -10, scale: 0.96 }}
-                  className="absolute left-1/2 -translate-x-1/2 mt-3 w-72 cantera-block rounded-2xl border-2 border-[#C5A36B]/50 shadow-xl overflow-hidden z-50"
+                  transition={{ duration: 0.2 }}
+                  className="absolute left-1/2 -translate-x-1/2 mt-2 w-72 cantera-block rounded-2xl border-2 border-[#C5A36B]/50 shadow-2xl overflow-hidden z-50"
                 >
                   <ul className="divide-y divide-[#404744]/10">
                     {NAV_ITEMS.map((item) => (
@@ -291,7 +305,7 @@ export default function App() {
         </div>
       </header>
 
-      <section id="inicio" className="relative pt-12 pb-20 px-6 overflow-hidden">
+      <section id="inicio" className="group/section relative pt-12 pb-20 px-6 overflow-hidden">
         <CodexCorner className="absolute top-4 left-4" />
         <CodexCorner className="absolute top-4 right-4 rotate-90" />
 
