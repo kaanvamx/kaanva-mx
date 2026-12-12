@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, BookOpen, CheckCircle2, Sparkles, X } from "lucide-react";
-import { Service3DGraphic } from "./GrecasCantera";
+import { GrecaFrieze, Service3DGraphic } from "./GrecasCantera";
 import { getWhatsAppUrl } from "../utils/whatsapp";
 
 const SERVICE_ARTICLES = [
@@ -64,118 +64,81 @@ export default function AboutAndServices({
   const currentArticle = SERVICE_ARTICLES[activeArticleIdx];
   return (
     <>
-      {/* 2.- NOSOTROS */}
-      <section id="nosotros" className="py-20 px-6 border-t border-[#404744]/10">
-        <div className="max-w-6xl mx-auto">
+      {/* NOSOTROS */}
+      <section id="nosotros" className="py-24 px-6 border-t border-[#404744]/10 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-start">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-center max-w-2xl mx-auto mb-14"
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5"
           >
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#C5A36B] mb-2">
+              <span className="w-2 h-2 rounded-full bg-[#C5A36B] animate-ping" />
+              <span>Identidad • Innovación</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-1 mb-6">
               Nosotros
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-2">
-              Identidad y Propósito
             </h2>
+            <p className="text-base text-[#404744]/85 leading-relaxed mb-4">
+              En <strong className="text-[#404744]">Kaanva.mx</strong> entendemos que tu negocio es
+              el resultado de años de esfuerzo. Nuestra misión es traducir ese valor en una
+              presencia digital sólida, funcional y estética.
+            </p>
+            <p className="text-base text-[#404744]/80 leading-relaxed mb-6">
+              Honramos la solidez de lo bien hecho —como la piedra cantera— y lo integramos con
+              herramientas modernas de diseño web, tiendas en línea y automatización.
+            </p>
+            <div className="p-5 rounded-2xl bg-[#71877B]/10 border-l-4 border-[#71877B] text-sm font-medium text-[#404744]">
+              "No vendemos páginas de adorno; construimos activos digitales que trabajan por ti."
+            </div>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-14">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="cantera-block rounded-2xl p-8 border border-[#404744]/15"
-            >
-              <span className="text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
-                Misión
-              </span>
-              <h3 className="font-serif text-2xl font-semibold text-[#404744] mt-2 mb-3">
-                Impulsar negocios oaxaqueños con sistemas digitales claros
-              </h3>
-              <p className="text-sm text-[#404744]/85 leading-relaxed">
-                Traducimos el potencial de las empresas de Oaxaca al mundo digital mediante
-                estrategia, diseño y automatización, creando sistemas claros que les permiten
-                vender más, atender mejor y crecer sin depender de intermediarios.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="bg-[#71877B] text-[#F4F1E9] rounded-2xl p-8 border border-[#C5A36B]"
-            >
-              <span className="text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
-                Visión
-              </span>
-              <h3 className="font-serif text-2xl font-semibold mt-2 mb-3">
-                Referente tecnológico desde la Mixteca hacia el mundo
-              </h3>
-              <p className="text-sm text-[#F4F1E9]/90 leading-relaxed">
-                Ser la consultora digital referente en Oaxaca y el sur-sureste de México,
-                posicionando negocios de turismo, bienes raíces y comercio regional como marcas
-                competitivas de clase mundial creadas desde la Mixteca.
-              </p>
-            </motion.div>
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5" style={{ perspective: 1000 }}>
+            {[
+              {
+                title: "Diseño con Estrategia",
+                desc: "Cada sección, botón y texto está pensado para guiar a tus visitantes hacia el contacto o la compra.",
+              },
+              {
+                title: "Tecnología Accesible",
+                desc: "Implementamos soluciones modernas y autoadministrables sin que tengas que lidiar con tecnicismos.",
+              },
+              {
+                title: "Identidad Auténtica",
+                desc: "Creamos marcas memorables que proyectan confianza profesional y conectan con tus clientes.",
+              },
+              {
+                title: "Acompañamiento Real",
+                desc: "Te guiamos desde la idea inicial hasta el lanzamiento y optimización continua de tu ecosistema.",
+              },
+            ].map((val, idx) => (
+              <motion.div
+                key={val.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.08 }}
+                whileHover={{ y: -6, rotateX: 3, rotateY: -3 }}
+                className="cantera-block rounded-2xl p-6 border border-[#404744]/15 hover:border-[#C5A36B] shadow-sm hover:shadow-lg transition-all"
+              >
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#C5A36B]" />
+                  <span className="text-[11px] font-semibold uppercase tracking-widest text-[#71877B]">
+                    Pilar KAANVA
+                  </span>
+                </div>
+                <h3 className="font-serif text-xl font-semibold text-[#404744] mb-2">
+                  {val.title}
+                </h3>
+                <p className="text-sm text-[#404744]/80 leading-relaxed">{val.desc}</p>
+              </motion.div>
+            ))}
           </div>
-
-          {/* Filosofía */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="cantera-block rounded-3xl p-8 sm:p-10 border border-[#404744]/15"
-          >
-            <div className="max-w-3xl mb-8">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
-                Filosofía • To’on Ndavi (Mixteca Baja)
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#404744] mt-2">
-                Kaanva significa “hablar bien”: comunicación clara y efectiva
-              </h3>
-              <p className="text-sm text-[#404744]/80 mt-2">
-                Traducimos el potencial de las empresas de Oaxaca al lenguaje digital moderno.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-[#F4F1E9] rounded-2xl p-6 border border-[#404744]/10">
-                <h4 className="font-serif text-xl font-semibold text-[#71877B] mb-2">
-                  Hablar bien (Kaanva)
-                </h4>
-                <p className="text-sm text-[#404744]/80 leading-relaxed">
-                  Comunicamos con claridad absoluta: qué hacemos, cuánto cuesta y cómo contribuirá
-                  al crecimiento real de tu negocio.
-                </p>
-              </div>
-
-              <div className="bg-[#F4F1E9] rounded-2xl p-6 border border-[#404744]/10">
-                <h4 className="font-serif text-xl font-semibold text-[#71877B] mb-2">
-                  Raíz con estándar global
-                </h4>
-                <p className="text-sm text-[#404744]/80 leading-relaxed">
-                  Honramos nuestra identidad, cercanía y palabra, operando con tecnología y
-                  métricas de firmas internacionales.
-                </p>
-              </div>
-
-              <div className="bg-[#F4F1E9] rounded-2xl p-6 border border-[#404744]/10">
-                <h4 className="font-serif text-xl font-semibold text-[#71877B] mb-2">
-                  Alianza honesta
-                </h4>
-                <p className="text-sm text-[#404744]/80 leading-relaxed">
-                  Trabajamos como socios estratégicos del empresario oaxaqueño, cuidando su
-                  inversión como propia y recomendando únicamente lo que su negocio realmente
-                  necesita en cada etapa.
-                </p>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
+      <GrecaFrieze />
 
       {/* 3.- SERVICIOS */}
       <section id="servicios" className="py-20 px-6 border-t border-[#404744]/10">
@@ -205,10 +168,11 @@ export default function AboutAndServices({
                 onClick={() => setSelectedService(service)}
                 className="cantera-block rounded-2xl p-7 border border-[#404744]/15 hover:border-[#C5A36B] text-center flex flex-col items-center justify-between transition-all shadow-sm group"
               >
-                <div className="w-full">
-                  <span className="inline-block text-xs font-bold tracking-widest text-[#C5A36B] mb-4">
-                    SERVICIO {service.id}
-                  </span>
+<div className="w-full">
+  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#71877B] mb-4">
+    <span className="w-2 h-2 rounded-full bg-[#C5A36B]" />
+    <span>Solución Integral</span>
+  </span>
                   <div className="mb-5">
                     <Service3DGraphic id={service.id} />
                   </div>
@@ -341,7 +305,7 @@ href={getWhatsAppUrl(
           </div>
         </div>
       </section>
-
+      <GrecaFrieze />
       {/* Modal detallado al dar clic en cada servicio */}
       <AnimatePresence>
         {selectedService && (
@@ -364,7 +328,7 @@ href={getWhatsAppUrl(
                   <Service3DGraphic id={selectedService.id} />
                   <div>
                     <span className="text-xs font-bold uppercase tracking-widest text-[#C5A36B]">
-                      Servicio {selectedService.id}
+                    Solución Especializada KAANVA
                     </span>
                     <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#404744]">
                       {selectedService.title}
