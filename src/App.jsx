@@ -658,27 +658,20 @@ export default function App() {
                       </span>
                     </div>
                   ) : (
-                    <>
-                      <img
-                        src={client.file}
-                        alt={client.name}
-                        className="max-h-14 max-w-full object-contain"
-                        style={{
-                          filter:
-                            "brightness(0) invert(1) sepia(55%) saturate(580%) hue-rotate(356deg) brightness(92%) contrast(90%)",
-                        }}
-                        onError={(e) => {
-                          e.currentTarget.style.display = "none";
-                          e.currentTarget.nextSibling.style.display = "block";
-                        }}
-                      />
-                      <span
-                        style={{ display: "none" }}
-                        className="text-xs font-bold uppercase tracking-wider text-[#C5A36B] text-center"
-                      >
-                        {client.name}
-                      </span>
-                    </>
+                    <div
+                      aria-label={client.name}
+                      className="w-full h-14 bg-[#C5A36B]"
+                      style={{
+                        WebkitMaskImage: `url(${client.file})`,
+                        maskImage: `url(${client.file})`,
+                        WebkitMaskSize: "contain",
+                        maskSize: "contain",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskPosition: "center",
+                        maskPosition: "center",
+                      }}
+                    />
                   )}
                 </motion.div>
               ))}

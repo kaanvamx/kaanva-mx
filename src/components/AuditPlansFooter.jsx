@@ -83,6 +83,7 @@ export default function AuditPlansFooter({
   const [activePillar, setActivePillar] = useState(AUDIT_PILLARS[0]);
   const [openFaq, setOpenFaq] = useState(0);
   const [hoveredPlan, setHoveredPlan] = useState(0);
+  const [faqModalOpen, setFaqModalOpen] = useState(false);
   const [ventanasAbiertas, setVentanasAbiertas] = useState(false);
 
   return (
@@ -349,75 +350,8 @@ export default function AuditPlansFooter({
           </div>
         </div>
       </section>
-      {/* 7.- PREGUNTAS FRECUENTES (FAQ) */}
-      <section id="faq" className="py-20 px-6 border-t border-[#404744]/10 bg-[#F4F1E9]">
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A36B]">
-              Claridad Total
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#404744] mt-2">
-              Preguntas Frecuentes
-            </h2>
-            <p className="text-sm sm:text-base text-[#404744]/80 mt-3">
-              Resolvemos tus dudas sobre tiempos de entrega, inversión y forma de trabajo.
-            </p>
-          </motion.div>
-
-          <div className="space-y-3.5">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={item.q}
-                  className={`rounded-2xl border transition-all overflow-hidden ${
-                    isOpen
-                      ? "bg-[#EFECE2] border-[#C5A36B] shadow-sm"
-                      : "cantera-block border-[#404744]/15 hover:border-[#C5A36B]/60"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4"
-                  >
-                    <span className="font-serif text-lg sm:text-xl font-semibold text-[#404744]">
-                      {item.q}
-                    </span>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#71877B] shrink-0 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-[#C5A36B]" : ""
-                      }`}
-                    />
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                      >
-                        <div className="px-6 pb-5 pt-1 text-sm sm:text-base text-[#404744]/85 leading-relaxed border-t border-[#404744]/10">
-                          {item.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
       {/* PIE DE PÁGINA */}
-      <footer className="bg-[#404744] text-[#F4F1E9] pt-14 pb-20 px-6 border-t-2 border-[#C5A36B]">
+      <footer className="bg-[#404744] text-[#F4F1E9] pt-14 pb-24 px-6 border-t-2 border-[#C5A36B]">
         <div className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-[#F4F1E9]/15 text-sm">
           <div className="space-y-3">
             <div className="font-serif text-2xl font-bold tracking-wider">
@@ -441,6 +375,15 @@ export default function AuditPlansFooter({
                   </a>
                 </li>
               ))}
+              <li className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => setFaqModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 text-[#C5A36B] font-semibold hover:underline cursor-pointer"
+                >
+                  <span>Preguntas Frecuentes</span>
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -564,6 +507,92 @@ export default function AuditPlansFooter({
                 </button>
               </div>
               <ContactForm compact />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+            {/* VENTANA EMERGENTE DE PREGUNTAS FRECUENTES */}
+            <AnimatePresence>
+        {faqModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setFaqModalOpen(false)}
+            className="fixed inset-0 z-50 bg-[#1e2220]/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 20 }}
+              transition={{ duration: 0.3 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-3xl max-h-[85vh] overflow-y-auto cantera-stone-block rounded-3xl p-6 sm:p-10 border-2 border-[#C5A36B] shadow-2xl relative"
+            >
+              <div className="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-[#404744]/15">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#71877B]">
+                    Claridad Total
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-4xl font-semibold text-[#404744] mt-1">
+                    Preguntas Frecuentes
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setFaqModalOpen(false)}
+                  className="p-2 rounded-full bg-[#404744] text-[#F4F1E9] hover:bg-[#71877B] transition-colors"
+                  aria-label="Cerrar preguntas frecuentes"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="space-y-3">
+                {FAQ_ITEMS.map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div
+                      key={item.q}
+                      className={`rounded-2xl border transition-all overflow-hidden ${
+                        isOpen
+                          ? "bg-[#EFECE2] border-[#C5A36B] shadow-sm"
+                          : "bg-[#F4F1E9]/80 border-[#404744]/15 hover:border-[#C5A36B]/60"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                        className="w-full px-5 py-4 text-left flex items-center justify-between gap-4"
+                      >
+                        <span className="font-serif text-base sm:text-lg font-semibold text-[#404744]">
+                          {item.q}
+                        </span>
+                        <ChevronDown
+                          className={`w-5 h-5 text-[#71877B] shrink-0 transition-transform duration-300 ${
+                            isOpen ? "rotate-180 text-[#C5A36B]" : ""
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                          >
+                            <div className="px-5 pb-4 pt-1 text-sm text-[#404744]/85 leading-relaxed border-t border-[#404744]/10">
+                              {item.a}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
             </motion.div>
           </motion.div>
         )}
