@@ -91,13 +91,13 @@ export default function ServiciosSection({ servicioExternoId, onClearExterno }: 
   return (
     <section id="servicios" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <div className="text-center">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#C8963E]">
+        <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">
           Portafolio de Soluciones
         </span>
-        <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+        <h2 className="mt-2 text-3xl font-extrabold text-mineral-white sm:text-4xl">
           Sistemas diseñados para vender
         </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400">
+        <p className="mx-auto mt-3 max-w-2xl text-sm text-silver-sheen">
           Selecciona cualquier área para conocer los entregables detallados y solicitar una propuesta a la medida.
         </p>
       </div>
@@ -113,19 +113,19 @@ export default function ServiciosSection({ servicioExternoId, onClearExterno }: 
               viewport={{ once: true }}
               transition={{ delay: index * 0.08 }}
               onClick={() => setModalServicio(srv)}
-              className="group cursor-pointer rounded-2xl border border-[#2D3640] bg-[#1A2026] p-6 transition hover:-translate-y-1.5 hover:border-[#C8963E] hover:shadow-2xl"
+              className="group cursor-pointer rounded-2xl border border-[#2D3640] bg-[#1A2026] p-6 transition hover:-translate-y-1.5 hover:border-gold-sheen hover:shadow-2xl"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-sm font-extrabold text-[#C8963E]">{srv.id}</span>
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2D3640] bg-[#0C0F12] text-[#C8963E] transition group-hover:scale-110 group-hover:border-[#C8963E]">
+                <span className="font-mono text-sm font-extrabold text-gold-sheen">{srv.id}</span>
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2D3640] bg-[#0C0F12] text-gold-sheen transition group-hover:scale-110 group-hover:border-gold-sheen">
                   <IconoComp className="h-5 w-5" />
                 </div>
               </div>
-              <h3 className="mt-5 text-lg font-bold text-white group-hover:text-[#E5B869]">
+              <h3 className="mt-5 text-lg font-bold text-mineral-white group-hover:text-[#E5B869]">
                 {srv.titulo}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">{srv.resumen}</p>
-              <div className="mt-5 text-xs font-bold text-[#C8963E]">
+              <p className="mt-2 text-xs leading-relaxed text-silver-sheen">{srv.resumen}</p>
+              <div className="mt-5 text-xs font-bold text-gold-sheen">
                 Ver alcance y entregables →
               </div>
             </motion.div>
@@ -141,19 +141,19 @@ export default function ServiciosSection({ servicioExternoId, onClearExterno }: 
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
-              className="relative w-full max-w-lg rounded-2xl border border-[#C8963E]/50 bg-[#14191F] p-6 text-slate-100 shadow-2xl"
+              className="relative w-full max-w-lg rounded-2xl border border-gold-sheen/50 bg-[#14191F] p-6 text-slate-100 shadow-2xl"
             >
               <button
                 onClick={() => setModalServicio(null)}
-                className="absolute top-4 right-4 rounded-lg p-1.5 text-slate-400 hover:bg-[#1A2026] hover:text-white"
+                className="absolute top-4 right-4 rounded-lg p-1.5 text-silver-sheen hover:bg-[#1A2026] hover:text-mineral-white"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <span className="font-mono text-xs font-bold text-[#C8963E]">
+              <span className="font-mono text-xs font-bold text-gold-sheen">
                 SERVICIO {modalServicio.id}
               </span>
-              <h3 className="mt-1 text-2xl font-extrabold text-white">{modalServicio.titulo}</h3>
+              <h3 className="mt-1 text-2xl font-extrabold text-mineral-white">{modalServicio.titulo}</h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-300">{modalServicio.resumen}</p>
 
               <div className="mt-5 space-y-2.5 border-t border-[#2D3640] pt-4">
@@ -172,7 +172,7 @@ export default function ServiciosSection({ servicioExternoId, onClearExterno }: 
                 href={`https://whatsapp.com{encodeURIComponent(modalServicio.whatsappMsg)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2E6F5E] py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#255A4C]"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#2E6F5E] py-3.5 text-xs font-bold uppercase tracking-wider text-mineral-white transition hover:bg-[#255A4C]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Solicitar este servicio por WhatsApp →</span>

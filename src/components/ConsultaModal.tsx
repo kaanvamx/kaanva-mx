@@ -58,20 +58,20 @@ export default function ConsultaModal({ isOpen, onClose }: ConsultaModalProps) {
           >
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 rounded-lg p-1.5 text-slate-400 hover:bg-[#1A2026] hover:text-white"
+              className="absolute top-4 right-4 rounded-lg p-1.5 text-silver-sheen hover:bg-[#1A2026] hover:text-mineral-white"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <h3 className="text-xl font-bold text-white">Agendar Consulta Estratégica</h3>
-            <p className="mt-1 text-xs text-slate-400">
+            <h3 className="text-xl font-bold text-mineral-white">Agendar Consulta Estratégica</h3>
+            <p className="mt-1 text-xs text-silver-sheen">
               Completa tus datos para preparar tu diagnóstico comercial.
             </p>
 
             {enviado ? (
               <div className="my-8 flex flex-col items-center text-center">
                 <CheckCircle2 className="h-12 w-12 text-[#2E6F5E]" />
-                <p className="mt-3 text-base font-bold text-white">
+                <p className="mt-3 text-base font-bold text-mineral-white">
                   ¡Solicitud registrada! Abriendo WhatsApp para atención directa...
                 </p>
               </div>
@@ -84,7 +84,7 @@ export default function ConsultaModal({ isOpen, onClose }: ConsultaModalProps) {
                     required
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-white focus:border-[#C8963E] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-mineral-white focus:border-gold-sheen focus:outline-none"
                   />
                 </div>
 
@@ -96,7 +96,7 @@ export default function ConsultaModal({ isOpen, onClose }: ConsultaModalProps) {
                       required
                       value={telefono}
                       onChange={(e) => setTelefono(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-white focus:border-[#C8963E] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-mineral-white focus:border-gold-sheen focus:outline-none"
                     />
                   </div>
                   <div>
@@ -106,7 +106,7 @@ export default function ConsultaModal({ isOpen, onClose }: ConsultaModalProps) {
                       required
                       value={empresa}
                       onChange={(e) => setEmpresa(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-white focus:border-[#C8963E] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-mineral-white focus:border-gold-sheen focus:outline-none"
                     />
                   </div>
                 </div>
@@ -116,7 +116,7 @@ export default function ConsultaModal({ isOpen, onClose }: ConsultaModalProps) {
                   <select
                     value={sector}
                     onChange={(e) => setSector(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-white focus:border-[#C8963E] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-mineral-white focus:border-gold-sheen focus:outline-none"
                   >
                     {sectores.map((sec) => (
                       <option key={sec} value={sec}>{sec}</option>
@@ -131,19 +131,19 @@ export default function ConsultaModal({ isOpen, onClose }: ConsultaModalProps) {
                     value={necesidad}
                     onChange={(e) => setNecesidad(e.target.value)}
                     placeholder="Ej. Quiero modernizar mi catálogo, mejorar atención en WhatsApp..."
-                    className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2 text-white focus:border-[#C8963E] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2 text-mineral-white focus:border-gold-sheen focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2E6F5E] py-3 text-sm font-bold text-white transition hover:bg-[#255A4C]"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2E6F5E] py-3 text-sm font-bold text-mineral-white transition hover:bg-[#255A4C]"
                 >
                   <Send className="h-4 w-4" />
                   <span>Enviar solicitud y abrir WhatsApp →</span>
                 </button>
 
-                <p className="text-center text-[11px] text-slate-400">
+                <p className="text-center text-[11px] text-silver-sheen">
                   Tus datos se utilizan exclusivamente para preparar tu diagnóstico comercial conforme a nuestro aviso de confidencialidad.
                 </p>
               </form>

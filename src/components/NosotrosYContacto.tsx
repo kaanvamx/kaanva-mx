@@ -67,21 +67,21 @@ export default function NosotrosYContacto({ soloNosotros, soloContacto }: Props)
               viewport={{ once: true }}
               className="rounded-2xl border border-[#2D3640] bg-[#1A2026] p-7"
             >
-              <span className="text-xs font-bold uppercase tracking-widest text-[#C8963E]">Identidad y Propósito</span>
-              <h2 className="mt-2 text-2xl font-extrabold text-white">Kaanva: Hablar Bien (To’on Ndavi)</h2>
+              <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">Identidad y Propósito</span>
+              <h2 className="mt-2 text-2xl font-extrabold text-mineral-white">Kaanva: Hablar Bien (To’on Ndavi)</h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
                 En lengua mixteca baja, <strong className="text-[#E5B869]">Kaanva</strong> significa hablar bien: comunicación clara y efectiva. Traducimos el potencial de las empresas de Oaxaca al lenguaje digital moderno.
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-xl border border-[#2D3640] bg-[#0C0F12] p-4">
-                  <h3 className="text-xs font-bold uppercase text-[#C8963E]">Misión</h3>
+                  <h3 className="text-xs font-bold uppercase text-gold-sheen">Misión</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                     Transformamos el potencial de las empresas oaxaqueñas en sistemas digitales claros, rápidos y automatizados que convierten visitantes en clientes reales.
                   </p>
                 </div>
                 <div className="rounded-xl border border-[#2D3640] bg-[#0C0F12] p-4">
-                  <h3 className="text-xs font-bold uppercase text-[#C8963E]">Visión</h3>
+                  <h3 className="text-xs font-bold uppercase text-gold-sheen">Visión</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                     Ser la firma referente en estrategia y tecnología comercial en el sur-sureste de México, impulsando marcas locales hacia estándares de competencia nacional e internacional.
                   </p>
@@ -122,18 +122,18 @@ export default function NosotrosYContacto({ soloNosotros, soloContacto }: Props)
         <section id="contacto" className="border-t border-[#2D3640] bg-[#11161B] py-20 px-4 sm:px-6">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#C8963E]">Contacto Directo</span>
-              <h2 className="mt-2 text-3xl font-extrabold text-white">Hablemos de tu negocio</h2>
+              <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">Contacto Directo</span>
+              <h2 className="mt-2 text-3xl font-extrabold text-mineral-white">Hablemos de tu negocio</h2>
               <p className="mt-2 text-sm font-semibold text-[#E5B869]">Da el primer paso hacia tus ventas directas.</p>
               <p className="mt-3 text-xs leading-relaxed text-slate-300">
                 Atendemos empresas en Región Mixteca Alta y Baja, Oaxaca de Juárez, la Costa y todo el sur-sureste de México.
               </p>
 
               <div className="mt-6 space-y-3 text-xs text-slate-300">
-                <p className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-[#C8963E]" /> WhatsApp Directo: +52 953 128 5659</p>
-                <p className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-[#C8963E]" /> Correo Oficial: kaanvamx@gmail.com</p>
-                <p className="flex items-center gap-2.5"><MapPin className="h-4 w-4 text-[#C8963E]" /> Heroica Ciudad de Tlaxiaco / Oaxaca, México</p>
-                <p className="flex items-center gap-2.5"><Clock className="h-4 w-4 text-[#C8963E]" /> Lunes a Viernes, 9:00 a 18:00 hrs.</p>
+                <p className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-gold-sheen" /> WhatsApp Directo: +52 953 128 5659</p>
+                <p className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-gold-sheen" /> Correo Oficial: kaanvamx@gmail.com</p>
+                <p className="flex items-center gap-2.5"><MapPin className="h-4 w-4 text-gold-sheen" /> Heroica Ciudad de Tlaxiaco / Oaxaca, México</p>
+                <p className="flex items-center gap-2.5"><Clock className="h-4 w-4 text-gold-sheen" /> Lunes a Viernes, 9:00 a 18:00 hrs.</p>
               </div>
             </div>
 
@@ -141,7 +141,7 @@ export default function NosotrosYContacto({ soloNosotros, soloContacto }: Props)
               {enviado ? (
                 <div className="py-12 text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-[#2E6F5E]" />
-                  <p className="mt-3 text-sm font-bold text-white">
+                  <p className="mt-3 text-sm font-bold text-mineral-white">
                     ¡Solicitud registrada! Abriendo WhatsApp para atención directa...
                   </p>
                 </div>
@@ -150,22 +150,22 @@ export default function NosotrosYContacto({ soloNosotros, soloContacto }: Props)
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-semibold text-slate-300">Tu nombre *</label>
-                      <input type="text" required value={nombre} onChange={(e) => setNombre(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-white focus:border-[#C8963E] focus:outline-none" />
+                      <input type="text" required value={nombre} onChange={(e) => setNombre(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-mineral-white focus:border-gold-sheen focus:outline-none" />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-slate-300">WhatsApp / Teléfono *</label>
-                      <input type="tel" required value={telefono} onChange={(e) => setTelefono(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-white focus:border-[#C8963E] focus:outline-none" />
+                      <input type="tel" required value={telefono} onChange={(e) => setTelefono(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-mineral-white focus:border-gold-sheen focus:outline-none" />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className="block text-xs font-semibold text-slate-300">Nombre de tu empresa *</label>
-                      <input type="text" required value={empresa} onChange={(e) => setEmpresa(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-white focus:border-[#C8963E] focus:outline-none" />
+                      <input type="text" required value={empresa} onChange={(e) => setEmpresa(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-mineral-white focus:border-gold-sheen focus:outline-none" />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-slate-300">Sector *</label>
-                      <select value={sector} onChange={(e) => setSector(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-white focus:border-[#C8963E] focus:outline-none">
+                      <select value={sector} onChange={(e) => setSector(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-mineral-white focus:border-gold-sheen focus:outline-none">
                         {sectores.map((s) => <option key={s} value={s}>{s}</option>)}
                       </select>
                     </div>
@@ -173,14 +173,14 @@ export default function NosotrosYContacto({ soloNosotros, soloContacto }: Props)
 
                   <div>
                     <label className="block text-xs font-semibold text-slate-300">¿Qué necesitas resolver hoy?</label>
-                    <textarea rows={2} value={necesidad} onChange={(e) => setNecesidad(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-white focus:border-[#C8963E] focus:outline-none" />
+                    <textarea rows={2} value={necesidad} onChange={(e) => setNecesidad(e.target.value)} className="mt-1 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3 py-2 text-mineral-white focus:border-gold-sheen focus:outline-none" />
                   </div>
 
-                  <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2E6F5E] py-3 text-sm font-bold text-white transition hover:bg-[#255A4C]">
+                  <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#2E6F5E] py-3 text-sm font-bold text-mineral-white transition hover:bg-[#255A4C]">
                     <Send className="h-4 w-4" />
                     <span>Enviar solicitud y abrir WhatsApp →</span>
                   </button>
-                  <p className="text-center text-[11px] text-slate-400">
+                  <p className="text-center text-[11px] text-silver-sheen">
                     Tus datos se utilizan exclusivamente para preparar tu diagnóstico comercial conforme a nuestro aviso de confidencialidad.
                   </p>
                 </form>

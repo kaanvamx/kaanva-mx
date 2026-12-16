@@ -51,20 +51,20 @@ export default function AdminProspectosPage() {
           }}
           className="w-full max-w-sm rounded-2xl border border-[#2D3640] bg-[#1A2026] p-6 shadow-2xl"
         >
-          <Lock className="mx-auto h-8 w-8 text-[#C8963E]" />
-          <h1 className="mt-3 text-center text-lg font-extrabold text-white">Panel Privado KAANVA</h1>
+          <Lock className="mx-auto h-8 w-8 text-gold-sheen" />
+          <h1 className="mt-3 text-center text-lg font-extrabold text-mineral-white">Panel Privado KAANVA</h1>
           <input
             type="password"
             placeholder="Contraseña de administrador"
             value={clave}
             onChange={(e) => setClave(e.target.value)}
-            className="mt-4 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-sm text-white focus:border-[#C8963E] focus:outline-none"
+            className="mt-4 w-full rounded-lg border border-[#2D3640] bg-[#0C0F12] px-3.5 py-2.5 text-sm text-mineral-white focus:border-gold-sheen focus:outline-none"
           />
           {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
           <button
             type="submit"
             disabled={cargando}
-            className="mt-4 w-full rounded-xl bg-[#C8963E] py-2.5 text-xs font-extrabold uppercase text-[#0C0F12]"
+            className="mt-4 w-full rounded-xl bg-gold-sheen py-2.5 text-xs font-extrabold uppercase text-[#0C0F12]"
           >
             {cargando ? 'Verificando...' : 'Entrar al panel'}
           </button>
@@ -78,12 +78,12 @@ export default function AdminProspectosPage() {
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-extrabold text-white">Prospectos Registrados ({prospectos.length})</h1>
-            <p className="text-xs text-slate-400">Leads capturados desde KAANVA.mx</p>
+            <h1 className="text-2xl font-extrabold text-mineral-white">Prospectos Registrados ({prospectos.length})</h1>
+            <p className="text-xs text-silver-sheen">Leads capturados desde KAANVA.mx</p>
           </div>
           <button
             onClick={() => cargarProspectos(clave)}
-            className="flex items-center gap-2 rounded-lg border border-[#2D3640] bg-[#1A2026] px-4 py-2 text-xs font-bold text-[#C8963E]"
+            className="flex items-center gap-2 rounded-lg border border-[#2D3640] bg-[#1A2026] px-4 py-2 text-xs font-bold text-gold-sheen"
           >
             <RefreshCw className="h-4 w-4" /> Actualizar
           </button>
@@ -91,7 +91,7 @@ export default function AdminProspectosPage() {
 
         <div className="mt-6 overflow-x-auto rounded-2xl border border-[#2D3640] bg-[#1A2026]">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#2D3640] bg-[#14191F] text-slate-400">
+            <thead className="border-b border-[#2D3640] bg-[#14191F] text-silver-sheen">
               <tr>
                 <th className="p-3.5">Fecha</th>
                 <th className="p-3.5">Nombre / Empresa</th>
@@ -103,9 +103,9 @@ export default function AdminProspectosPage() {
             <tbody className="divide-y divide-[#2D3640]">
               {prospectos.map((p) => (
                 <tr key={p.id} className="hover:bg-[#14191F]/60">
-                  <td className="p-3.5 text-slate-400">{new Date(p.creado_en).toLocaleDateString('es-MX')}</td>
+                  <td className="p-3.5 text-silver-sheen">{new Date(p.creado_en).toLocaleDateString('es-MX')}</td>
                   <td className="p-3.5">
-                    <p className="font-bold text-white">{p.nombre}</p>
+                    <p className="font-bold text-mineral-white">{p.nombre}</p>
                     <p className="text-[#E5B869]">{p.empresa} • {p.telefono}</p>
                   </td>
                   <td className="p-3.5 text-slate-300">{p.sector}</td>
@@ -115,7 +115,7 @@ export default function AdminProspectosPage() {
                       href={`https://api.whatsapp.com/send?phone=52${p.telefono.replace(/\D/g, '')}&text=${encodeURIComponent(`Hola ${p.nombre}, soy de KAANVA Consultoría Digital respecto a ${p.empresa}.`)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#2E6F5E] px-3 py-1.5 font-bold text-white"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#2E6F5E] px-3 py-1.5 font-bold text-mineral-white"
                     >
                       <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
                     </a>

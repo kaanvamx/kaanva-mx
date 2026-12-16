@@ -19,7 +19,7 @@ export default function Escena3DSpline({
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
           <span className="font-mono text-[11px] text-slate-300">ENTORNO INTERACTIVO • OAXACA</span>
         </div>
-        <Cpu className="h-4 w-4 text-[#C8963E]" />
+        <Cpu className="h-4 w-4 text-gold-sheen" />
       </div>
 
       <div className="relative mt-4 flex h-[320px] w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#080A0E]">
@@ -34,17 +34,17 @@ export default function Escena3DSpline({
           />
         ) : (
           <div className="flex flex-col items-center px-6 text-center">
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-2xl border border-[#C8963E]/40 bg-gradient-to-tr from-[#C8963E]/20 to-emerald-500/20 shadow-inner">
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-2xl border border-gold-sheen/40 bg-gradient-to-tr from-gold-sheen/20 to-emerald-500/20 shadow-inner">
               <Sparkles className="h-10 w-10 text-[#E5B869] animate-pulse" />
             </div>
-            <p className="mt-4 text-sm font-bold text-white">Arquitectura Digital & 3D Web</p>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-4 text-sm font-bold text-mineral-white">Arquitectura Digital & 3D Web</p>
+            <p className="mt-1 text-xs text-silver-sheen">
               Optimizado para carga ultrarrápida en datos móviles
             </p>
             {splineUrl && (
               <button
                 onClick={() => setCargar3D(true)}
-                className="mt-4 rounded-xl border border-[#C8963E] bg-[#C8963E]/15 px-4 py-2 text-xs font-bold text-[#E5B869] transition hover:bg-[#C8963E] hover:text-black"
+                className="mt-4 rounded-xl border border-gold-sheen bg-gold-sheen/15 px-4 py-2 text-xs font-bold text-[#E5B869] transition hover:bg-gold-sheen hover:text-black"
               >
                 Activar Modelo 3D Interactivo
               </button>
@@ -55,11 +55,11 @@ export default function Escena3DSpline({
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-          <p className="text-[11px] text-slate-400">Tiempo de Carga</p>
+          <p className="text-[11px] text-silver-sheen">Tiempo de Carga</p>
           <p className="text-lg font-black text-[#E5B869]">&lt; 1.0 seg</p>
         </div>
         <div className="rounded-xl border border-white/10 bg-white/5 p-3">
-          <p className="text-[11px] text-slate-400">Conversión Activa</p>
+          <p className="text-[11px] text-silver-sheen">Conversión Activa</p>
           <p className="text-lg font-black text-emerald-400">WhatsApp + IA</p>
         </div>
       </div>

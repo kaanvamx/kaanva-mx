@@ -92,10 +92,10 @@ export default function AuditoriaYPlanes() {
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#C8963E]">
+              <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">
                 Metodología de Rescate Comercial
               </span>
-              <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+              <h2 className="mt-2 text-3xl font-extrabold text-mineral-white sm:text-4xl">
                 Auditoría de Fugas en 5 Días
               </h2>
               <p className="mt-3 text-sm text-slate-300">
@@ -112,11 +112,11 @@ export default function AuditoriaYPlanes() {
                       onClick={() => setPilarActivo(pilar)}
                       className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition ${
                         activo
-                          ? 'border-[#C8963E] bg-[#1A2026] text-white shadow-lg'
-                          : 'border-[#2D3640] bg-[#14191F] text-slate-400 hover:border-slate-500'
+                          ? 'border-gold-sheen bg-[#1A2026] text-mineral-white shadow-lg'
+                          : 'border-[#2D3640] bg-[#14191F] text-silver-sheen hover:border-slate-500'
                       }`}
                     >
-                      <IconoComp className={`h-5 w-5 ${activo ? 'text-[#C8963E]' : 'text-slate-500'}`} />
+                      <IconoComp className={`h-5 w-5 ${activo ? 'text-gold-sheen' : 'text-slate-500'}`} />
                       <span className="mt-2 text-xs font-bold">{pilar.titulo}</span>
                     </button>
                   );
@@ -136,12 +136,12 @@ export default function AuditoriaYPlanes() {
               </motion.div>
             </div>
 
-            <div className="rounded-2xl border-2 border-[#C8963E] bg-gradient-to-b from-[#1A2026] to-[#12161B] p-7 shadow-2xl lg:col-span-5">
-              <span className="inline-block rounded-full bg-[#C8963E]/20 px-3 py-1 text-[11px] font-bold uppercase text-[#E5B869]">
+            <div className="rounded-2xl border-2 border-gold-sheen bg-gradient-to-b from-[#1A2026] to-[#12161B] p-7 shadow-2xl lg:col-span-5">
+              <span className="inline-block rounded-full bg-gold-sheen/20 px-3 py-1 text-[11px] font-bold uppercase text-[#E5B869]">
                 100 % Bonificable
               </span>
-              <h3 className="mt-3 text-2xl font-extrabold text-white">Diagnóstico Completo</h3>
-              <p className="mt-1 text-3xl font-black text-[#C8963E]">$3,500 MXN</p>
+              <h3 className="mt-3 text-2xl font-extrabold text-mineral-white">Diagnóstico Completo</h3>
+              <p className="mt-1 text-3xl font-black text-gold-sheen">$3,500 MXN</p>
               <p className="mt-2 text-xs leading-relaxed text-slate-300">
                 Entrega garantizada en <strong>5 días hábiles</strong>. Si decides implementar tu sistema digital con nosotros, descontamos íntegros los $3,500 MXN de tu proyecto.
               </p>
@@ -151,7 +151,7 @@ export default function AuditoriaYPlanes() {
                 )}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#C8963E] py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#0C0F12] transition hover:bg-[#d9a64c]"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gold-sheen py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#0C0F12] transition hover:bg-[#d9a64c]"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Solicitar Auditoría de 5 Días →</span>
@@ -163,13 +163,13 @@ export default function AuditoriaYPlanes() {
 
       <section id="planes" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <div className="text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#C8963E]">
+          <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">
             Esquema de Trabajo Transparente
           </span>
-          <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-extrabold text-mineral-white sm:text-4xl">
             Tres niveles para escalar tu empresa
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-silver-sheen">
             Avanza a tu ritmo: desde el diagnóstico inicial hasta la construcción y operación de tu ecosistema comercial.
           </p>
         </div>
@@ -184,16 +184,16 @@ export default function AuditoriaYPlanes() {
               transition={{ delay: idx * 0.1 }}
               className={`flex flex-col justify-between rounded-2xl border p-7 shadow-xl ${
                 plan.destacado
-                  ? 'border-[#C8963E] bg-gradient-to-b from-[#202730] to-[#151A20]'
+                  ? 'border-gold-sheen bg-gradient-to-b from-[#202730] to-[#151A20]'
                   : 'border-[#2D3640] bg-[#1A2026]'
               }`}
             >
               <div>
-                <span className="font-mono text-[11px] font-bold tracking-wider text-[#C8963E]">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-gold-sheen">
                   {plan.nivel}
                 </span>
-                <h3 className="mt-2 text-xl font-extrabold text-white">{plan.nombre}</h3>
-                <p className="mt-3 text-2xl font-black text-white">{plan.precio}</p>
+                <h3 className="mt-2 text-xl font-extrabold text-mineral-white">{plan.nombre}</h3>
+                <p className="mt-3 text-2xl font-black text-mineral-white">{plan.precio}</p>
                 <p className="mt-1 text-[11px] font-semibold text-[#E5B869]">{plan.nota}</p>
                 <p className="mt-3 text-xs leading-relaxed text-slate-300">{plan.descripcion}</p>
 
@@ -213,8 +213,8 @@ export default function AuditoriaYPlanes() {
                 rel="noreferrer"
                 className={`mt-8 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-xs font-extrabold uppercase tracking-wider transition ${
                   plan.destacado
-                    ? 'bg-[#C8963E] text-[#0C0F12] hover:bg-[#d9a64c]'
-                    : 'bg-[#2E6F5E] text-white hover:bg-[#255A4C]'
+                    ? 'bg-gold-sheen text-[#0C0F12] hover:bg-[#d9a64c]'
+                    : 'bg-[#2E6F5E] text-mineral-white hover:bg-[#255A4C]'
                 }`}
               >
                 <MessageCircle className="h-4 w-4" />

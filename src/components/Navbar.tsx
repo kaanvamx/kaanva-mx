@@ -26,7 +26,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         {/* Izquierda: Botón Agendar Consulta */}
         <button
           onClick={onOpenModal}
-          className="flex items-center gap-2 rounded-lg border border-[#C8963E] bg-[#C8963E]/15 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#E5B869] transition hover:bg-[#C8963E] hover:text-[#0C0F12]"
+          className="flex items-center gap-2 rounded-lg border border-gold-sheen bg-gold-sheen/15 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#E5B869] transition hover:bg-gold-sheen hover:text-[#0C0F12]"
         >
           <Calendar className="h-4 w-4" />
           <span>Agendar consulta</span>
@@ -36,12 +36,12 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Abrir menú de grecas"
-          className="group flex items-center gap-2 rounded-lg border border-[#2D3640] bg-[#1A2026] px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-[#C8963E]"
+          className="group flex items-center gap-2 rounded-lg border border-[#2D3640] bg-[#1A2026] px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-gold-sheen"
         >
           {menuOpen ? (
-            <X className="h-5 w-5 text-[#C8963E]" />
+            <X className="h-5 w-5 text-gold-sheen" />
           ) : (
-            <svg width="28" height="18" viewBox="0 0 28 18" fill="none" className="text-[#C8963E]">
+            <svg width="28" height="18" viewBox="0 0 28 18" fill="none" className="text-gold-sheen">
               <path
                 d="M1 17V1H11V11H5V5H8M17 17V1H27V11H21V5H24"
                 stroke="currentColor"
@@ -59,17 +59,17 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           className="group flex items-center gap-2.5 text-right focus:outline-none"
         >
           <div>
-            <span className="block text-lg font-extrabold tracking-widest text-white transition group-hover:text-[#C8963E]">
+            <span className="block text-lg font-extrabold tracking-widest text-mineral-white transition group-hover:text-gold-sheen">
               KAANVA
             </span>
-            <span className="block text-[9px] uppercase tracking-[0.2em] text-slate-400">
+            <span className="block text-[9px] uppercase tracking-[0.2em] text-silver-sheen">
               Consultoría Digital
             </span>
           </div>
           <motion.div
             whileHover={{ rotate: 90 }}
             transition={{ duration: 0.4 }}
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-[#C8963E]/60 bg-[#1A2026] text-[#C8963E]"
+            className="flex h-9 w-9 items-center justify-center rounded-md border border-gold-sheen/60 bg-[#1A2026] text-gold-sheen"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M4 4H20V20H8V8H16V16H12" stroke="currentColor" strokeWidth="2.2" />
@@ -85,7 +85,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="border-b-2 border-[#C8963E] bg-[#14191F] px-6 py-6 shadow-2xl"
+            className="border-b-2 border-gold-sheen bg-[#14191F] px-6 py-6 shadow-2xl"
           >
             <div className="mx-auto grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-3">
               {navItems.map((item, idx) => (
@@ -93,10 +93,10 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between rounded-xl border border-[#2D3640] bg-[#1A2026] px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-[#C8963E] hover:text-[#C8963E]"
+                  className="flex items-center justify-between rounded-xl border border-[#2D3640] bg-[#1A2026] px-4 py-3 text-sm font-semibold text-slate-200 transition hover:border-gold-sheen hover:text-gold-sheen"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-xs text-[#C8963E]/70">0{idx + 1}</span>
+                  <span className="font-mono text-xs text-gold-sheen/70">0{idx + 1}</span>
                 </a>
               ))}
             </div>

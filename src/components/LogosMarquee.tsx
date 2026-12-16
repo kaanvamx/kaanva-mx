@@ -41,10 +41,10 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
     <>
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#C8963E]">
+          <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">
             Nuestro Diferenciador
           </span>
-          <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-extrabold text-mineral-white sm:text-4xl">
             ¿Por qué deberías elegirnos?
           </h2>
         </div>
@@ -61,9 +61,9 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
                 transition={{ delay: i * 0.1 }}
                 className="rounded-2xl border border-[#2D3640] bg-[#1A2026] p-5"
               >
-                <IconoComp className="h-6 w-6 text-[#C8963E]" />
-                <h3 className="mt-3 text-sm font-bold text-white">{r.titulo}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{r.desc}</p>
+                <IconoComp className="h-6 w-6 text-gold-sheen" />
+                <h3 className="mt-3 text-sm font-bold text-mineral-white">{r.titulo}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-silver-sheen">{r.desc}</p>
               </motion.div>
             );
           })}
@@ -73,9 +73,9 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="mt-14 rounded-2xl border border-[#C8963E]/50 bg-gradient-to-r from-[#1A2026] via-[#222933] to-[#1A2026] p-8 text-center shadow-2xl"
+          className="mt-14 rounded-2xl border border-gold-sheen/50 bg-gradient-to-r from-[#1A2026] via-[#222933] to-[#1A2026] p-8 text-center shadow-2xl"
         >
-          <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
+          <h3 className="text-2xl font-extrabold text-mineral-white sm:text-3xl">
             Eleva tu negocio con herramientas digitales
           </h3>
           <p className="mt-2 text-sm text-[#E5B869]">
@@ -83,7 +83,7 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
           </p>
           <button
             onClick={onOpenModal}
-            className="mt-5 rounded-xl bg-[#C8963E] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0C0F12] transition hover:bg-[#d9a64c]"
+            className="mt-5 rounded-xl bg-gold-sheen px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0C0F12] transition hover:bg-[#d9a64c]"
           >
             Comenzar ahora →
           </button>
@@ -92,7 +92,7 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
 
       <section className="overflow-hidden border-y border-[#2D3640] bg-[#0E1216] py-14">
         <div className="mx-auto max-w-6xl px-4 text-center">
-          <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
+          <h2 className="text-2xl font-extrabold text-mineral-white sm:text-3xl">
             Hemos ayudado a digitalizar a empresas
           </h2>
         </div>
@@ -110,8 +110,8 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
               >
                 <img src={emp.logo} alt={emp.nombre} className="h-10 w-10 rounded object-contain bg-white/5 p-1" />
                 <div>
-                  <p className="text-xs font-bold text-white">{emp.nombre}</p>
-                  <p className="text-[10px] text-slate-400">{emp.giro}</p>
+                  <p className="text-xs font-bold text-mineral-white">{emp.nombre}</p>
+                  <p className="text-[10px] text-silver-sheen">{emp.giro}</p>
                 </div>
               </div>
             ))}
@@ -132,7 +132,7 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
                 <img src={emp.logo} alt={emp.nombre} className="h-10 w-10 rounded object-contain bg-white/5 p-1" />
                 <div>
                   <p className="text-xs font-bold text-slate-200">{emp.nombre}</p>
-                  <p className="text-[10px] text-[#C8963E]">{emp.giro}</p>
+                  <p className="text-[10px] text-gold-sheen">{emp.giro}</p>
                 </div>
               </div>
             ))}

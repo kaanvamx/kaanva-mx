@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #070908;
+  --foreground: #F4F5F4;
 }
 
 @theme inline {
@@ -10,17 +10,35 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Paleta Obsidian & Cyber-Jade KAANVA */
+  --color-obsidian-void: #070908;
+  --color-obsidian-card: #0E1311;
+  --color-navajas-deep: #13221D;
+  --color-cyber-jade: #1ED796;
+  --color-gold-sheen: #D8B46C;
+  --color-silver-sheen: #9AA6A1;
+  --color-mineral-white: #F4F5F4;
+
+  /* Resplandores tecnológicos */
+  --shadow-glow-jade: 0 0 28px -4px rgba(30, 215, 150, 0.35);
+  --shadow-glow-gold: 0 0 28px -4px rgba(216, 180, 108, 0.42);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #070908;
+  color: #F4F5F4;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #070908;
+  color: #F4F5F4;
+  overflow-x: hidden;
+}
+
+.obsidian-card {
+  background: linear-gradient(145deg, rgba(14, 19, 17, 0.94), rgba(19, 34, 29, 0.55));
+  border: 1px solid rgba(154, 166, 161, 0.16);
+  backdrop-filter: blur(14px);
 }
