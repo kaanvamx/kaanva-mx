@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import QuantumOS from '@/components/QuantumOS';
+import QuantumOS from '@/components/QuantumOS';
 import ConsultaModal from '@/components/ConsultaModal';
 import Escena3DSpline from '@/components/Escena3DSpline';
 import ProyectosCarrusel from '@/components/ProyectosCarrusel';
