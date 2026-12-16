@@ -42,7 +42,7 @@ export default function HomeInteractivo() {
       <ConsultaModal isOpen={modalAbierto} onClose={() => setModalAbierto(false)} />
 
       {/* 1. HERO INTERACTIVO CON ESCENARIO 3D */}
-      <section className="relative px-4 pt-28 pb-20 sm:px-6 lg:pt-36">
+      <section className="relative z-10 relative px-4 pt-28 pb-20 sm:px-6 lg:pt-36">
         <div className="pointer-events-none absolute top-20 left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#2E6F5E]/25 via-gold-sheen/15 to-transparent blur-3xl" />
 
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
@@ -246,7 +246,7 @@ export default function HomeInteractivo() {
       </section>
 
       {/* PIE DE PÁGINA */}
-      <footer className="border-t border-white/10 bg-[#05070A] px-6 py-10 text-center text-xs text-silver-sheen">
+      <footer className="relative z-10 border-t border-white/10 bg-[#05070A] px-6 py-10 text-center text-xs text-silver-sheen">
         <p className="font-semibold text-slate-300">
           KAANVA Consultoría Digital • Hablamos claro. Generamos resultados.
         </p>

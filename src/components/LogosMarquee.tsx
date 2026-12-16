@@ -39,7 +39,7 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">
             Nuestro Diferenciador
@@ -90,7 +90,7 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
         </motion.div>
       </section>
 
-      <section className="overflow-hidden border-y border-[#2D3640] bg-[#0E1216] py-14">
+      <section className="relative z-10 overflow-hidden border-y border-[#2D3640] bg-[#0E1216] py-14">
         <div className="mx-auto max-w-6xl px-4 text-center">
           <h2 className="text-2xl font-extrabold text-mineral-white sm:text-3xl">
             Hemos ayudado a digitalizar a empresas

@@ -50,7 +50,7 @@ export default function QuantumOS({ onOpenModal }: QuantumOSProps) {
     }
     const targetText = keywords[id];
     if (targetText) {
-      const heading = Array.from(document.querySelectorAll('h2, section')).find((el) =>
+      const heading = Array.from(document.querySelectorAll('h2')).find((el) =>
         el.textContent?.includes(targetText)
       );
       if (heading) heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
