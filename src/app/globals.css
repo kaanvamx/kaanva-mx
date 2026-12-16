@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #070908;
+  --background: #05060E;
   --foreground: #F4F5F4;
 }
 
@@ -11,34 +11,39 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* Paleta Obsidian & Cyber-Jade KAANVA */
-  --color-obsidian-void: #070908;
-  --color-obsidian-card: #0E1311;
-  --color-navajas-deep: #13221D;
+  /* Paleta Obsidiana Cuántica, Cyber-Jade y Gold Sheen */
+  --color-obsidian-void: #05060E;
+  --color-obsidian-card: #0C0E1D;
+  --color-navajas-deep: #131936;
   --color-cyber-jade: #1ED796;
   --color-gold-sheen: #D8B46C;
-  --color-silver-sheen: #9AA6A1;
+  --color-silver-sheen: #A3A8BD;
   --color-mineral-white: #F4F5F4;
 
   /* Resplandores tecnológicos */
-  --shadow-glow-jade: 0 0 28px -4px rgba(30, 215, 150, 0.35);
-  --shadow-glow-gold: 0 0 28px -4px rgba(216, 180, 108, 0.42);
+  --shadow-glow-jade: 0 0 32px -4px rgba(30, 215, 150, 0.4);
+  --shadow-glow-gold: 0 0 32px -4px rgba(216, 180, 108, 0.45);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #070908;
+  background-color: #05060E;
   color: #F4F5F4;
 }
 
 body {
-  background-color: #070908;
+  background-color: #05060E;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -5%, rgba(99, 102, 241, 0.22) 0%, transparent 60%),
+    radial-gradient(circle at 82% 35%, rgba(30, 215, 150, 0.13) 0%, transparent 45%),
+    radial-gradient(circle at 18% 75%, rgba(99, 102, 241, 0.14) 0%, transparent 50%);
+  background-attachment: fixed;
   color: #F4F5F4;
   overflow-x: hidden;
 }
 
 .obsidian-card {
-  background: linear-gradient(145deg, rgba(14, 19, 17, 0.94), rgba(19, 34, 29, 0.55));
-  border: 1px solid rgba(154, 166, 161, 0.16);
-  backdrop-filter: blur(14px);
+  background: linear-gradient(145deg, rgba(12, 14, 29, 0.88), rgba(23, 27, 54, 0.55));
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  backdrop-filter: blur(18px);
 }
