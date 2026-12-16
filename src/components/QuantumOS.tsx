@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
@@ -37,8 +37,24 @@ export default function QuantumOS({ onOpenModal }: QuantumOSProps) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const keywords: Record<string, string> = {
+      ecosistema: 'Ecosistema Modular',
+      proyectos: 'Proyectos construidos',
+      servicios: 'Sistemas diseñados',
+      planes: 'Tres niveles para escalar',
+    };
+    const byId = document.getElementById(id);
+    if (byId) {
+      byId.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const targetText = keywords[id];
+    if (targetText) {
+      const heading = Array.from(document.querySelectorAll('h2, section')).find((el) =>
+        el.textContent?.includes(targetText)
+      );
+      if (heading) heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const nextQuantumJump = () => {
