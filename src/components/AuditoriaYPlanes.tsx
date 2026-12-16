@@ -89,7 +89,7 @@ export default function AuditoriaYPlanes() {
   return (
     <>
       <section id="auditoria" className="border-y border-[#2D3640] bg-[#0E1216] py-20 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl">
+        <div className="relative z-10 mx-auto max-w-6xl">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">

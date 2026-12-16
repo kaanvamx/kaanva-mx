@@ -91,7 +91,7 @@ export default function LogosMarquee({ onOpenModal }: { onOpenModal: () => void 
       </section>
 
       <section className="relative z-10 overflow-hidden border-y border-[#2D3640] bg-[#0E1216] py-14">
-        <div className="mx-auto max-w-6xl px-4 text-center">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 text-center">
           <h2 className="text-2xl font-extrabold text-mineral-white sm:text-3xl">
             Hemos ayudado a digitalizar a empresas
           </h2>

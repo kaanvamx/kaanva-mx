@@ -1,7 +1,7 @@
 export default function TerminosPage() {
     return (
       <main className="min-h-screen bg-[#0C0F12] px-6 py-20 text-slate-300">
-        <div className="mx-auto max-w-3xl space-y-4">
+        <div className="relative z-10 mx-auto max-w-3xl space-y-4">
           <a href="/" className="text-xs font-bold text-gold-sheen">← Volver al inicio</a>
           <h1 className="text-3xl font-extrabold text-mineral-white">Términos y Condiciones</h1>
           <p className="text-sm leading-relaxed">

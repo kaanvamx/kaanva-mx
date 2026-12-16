@@ -2,7 +2,7 @@
 export default function PrivacidadPage() {
     return (
       <main className="min-h-screen bg-[#0C0F12] px-6 py-20 text-slate-300">
-        <div className="mx-auto max-w-3xl space-y-4">
+        <div className="relative z-10 mx-auto max-w-3xl space-y-4">
           <a href="/" className="text-xs font-bold text-gold-sheen">← Volver al inicio</a>
           <h1 className="text-3xl font-extrabold text-mineral-white">Aviso de Privacidad</h1>
           <p className="text-xs text-silver-sheen">Última actualización: 2026 • KAANVA Consultoría Digital</p>

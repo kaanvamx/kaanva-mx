@@ -70,7 +70,7 @@ export default function ProyectosCarrusel() {
 
   return (
     <section id="proyectos" className="border-y border-white/10 bg-[#0A0D12] py-20 px-4 sm:px-6">
-      <div className="mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">

@@ -75,7 +75,7 @@ export default function AdminProspectosPage() {
 
   return (
     <main className="min-h-screen bg-[#0C0F12] px-4 py-12 text-slate-100 sm:px-8">
-      <div className="mx-auto max-w-6xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-extrabold text-mineral-white">Prospectos Registrados ({prospectos.length})</h1>
