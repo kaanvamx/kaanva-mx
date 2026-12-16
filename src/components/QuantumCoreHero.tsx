@@ -17,10 +17,7 @@ export default function QuantumCoreHero() {
     { cx: 130, cy: 174, r: 3.5, c: '#1ED796' },
   ];
 
-  const links: [number, number][] = [, [1, 2], [2, 3], [3, 4], [4, 5], [5, 0],
-, [1, 6], [1, 7], [2, 7], [2, 9], [3, 9],
-, [4, 9], [5, 8], [5, 6], [6, 7], [7, 9], [9, 8], [8, 6],
-  ];
+  const links = [ [ 0, 1 ], [ 1, 2 ], [ 2, 3 ], [ 3, 4 ], [ 4, 5 ], [ 5, 0 ], [ 0, 6 ], [ 1, 6 ], [ 1, 7 ], [ 2, 7 ], [ 2, 9 ], [ 3, 9 ], [ 3, 8 ], [ 4, 9 ], [ 5, 8 ], [ 5, 6 ], [ 6, 7 ], [ 7, 9 ], [ 9, 8 ], [ 8, 6 ] ];
 
   return (
     <div className="relative z-20 flex flex-col items-center justify-center py-2 select-none">
