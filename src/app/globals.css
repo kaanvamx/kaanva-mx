@@ -47,3 +47,12 @@ body {
   border: 1px solid rgba(99, 102, 241, 0.22);
   backdrop-filter: blur(18px);
 }
+
+section, footer, .obsidian-card {
+  position: relative;
+  z-index: 20;
+}
+
+.obsidian-card {
+  background: linear-gradient(145deg, rgba(12, 14, 29, 0.96), rgba(19, 25, 54, 0.92)) !important;
+}
