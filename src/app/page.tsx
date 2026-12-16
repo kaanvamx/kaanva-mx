@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import QuantumOS from '@/components/QuantumOS';
+import QuantumCoreHero from '@/components/QuantumCoreHero';
 import ConsultaModal from '@/components/ConsultaModal';
 import Escena3DSpline from '@/components/Escena3DSpline';
 import ProyectosCarrusel from '@/components/ProyectosCarrusel';
@@ -87,7 +88,7 @@ export default function HomeInteractivo() {
           </motion.div>
 
           <div className="lg:col-span-5">
-            <Escena3DSpline />
+            <QuantumCoreHero />
           </div>
         </div>
       </section>
