@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
@@ -12,6 +12,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import QuantumOS from '@/components/QuantumOS';
 import ConsultaModal from '@/components/ConsultaModal';
 import Escena3DSpline from '@/components/Escena3DSpline';
 import ProyectosCarrusel from '@/components/ProyectosCarrusel';
@@ -21,7 +22,7 @@ import AuditoriaYPlanes from '@/components/AuditoriaYPlanes';
 export default function HomeInteractivo() {
   const [modalAbierto, setModalAbierto] = useState(false);
   const [giroSeleccionado, setGiroSeleccionado] = useState('Inmobiliaria / Terrenos');
-  const [extras, setExtras] = useState<string[]>(['Catálogo / Web Dinámica']);
+  const [extras, setExtras] = useState<string[]>(['CatÃ¡logo / Web DinÃ¡mica']);
 
   const toggleExtra = (item: string) => {
     setExtras((prev) =>
@@ -30,13 +31,13 @@ export default function HomeInteractivo() {
   };
 
   const generarMensajeCotizacion = () => {
-    const texto = `Hola KAANVA, probé su cotizador interactivo.\n• Giro: ${giroSeleccionado}\n• Módulos de interés: ${extras.join(', ')}\nMe gustaría recibir una propuesta.`;
+    const texto = `Hola KAANVA, probÃ© su cotizador interactivo.\nâ€¢ Giro: ${giroSeleccionado}\nâ€¢ MÃ³dulos de interÃ©s: ${extras.join(', ')}\nMe gustarÃ­a recibir una propuesta.`;
     return `https://whatsapp.com{encodeURIComponent(texto)}`;
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-obsidian-void text-slate-100 selection:bg-gold-sheen selection:text-black">
-      <Navbar onOpenModal={() => setModalAbierto(true)} />
+    <div className="min-h-screen overflow-x-hidden bg-transparent relative pb-24 text-slate-100 selection:bg-gold-sheen selection:text-black">
+      <QuantumOS onOpenModal={() => setModalAbierto(true)} />
       <ConsultaModal isOpen={modalAbierto} onClose={() => setModalAbierto(false)} />
 
       {/* 1. HERO INTERACTIVO CON ESCENARIO 3D */}
@@ -52,18 +53,18 @@ export default function HomeInteractivo() {
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-cyber-jade/35 bg-navajas-deep/80 text-cyber-jade px-4 py-1.5 text-xs font-semibold text-[#E5B869]">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Ingeniería Comercial & Sistemas Web Interactivos</span>
+              <span>IngenierÃ­a Comercial & Sistemas Web Interactivos</span>
             </div>
 
             <h1 className="mt-6 text-4xl font-black leading-[1.08] tracking-tight text-mineral-white sm:text-6xl">
               Transformamos empresas en{' '}
               <span className="bg-gradient-to-r from-[#E5B869] via-mineral-white to-cyber-jade bg-clip-text text-transparent">
-                máquinas digitales de venta.
+                mÃ¡quinas digitales de venta.
               </span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-silver-sheen">
-              Olvídate de páginas estáticas que nadie lee. Construimos plataformas dinámicas, mapas interactivos, catálogos conectados a WhatsApp y automatización con IA en Oaxaca.
+              OlvÃ­date de pÃ¡ginas estÃ¡ticas que nadie lee. Construimos plataformas dinÃ¡micas, mapas interactivos, catÃ¡logos conectados a WhatsApp y automatizaciÃ³n con IA en Oaxaca.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -71,7 +72,7 @@ export default function HomeInteractivo() {
                 onClick={() => setModalAbierto(true)}
                 className="group flex items-center gap-2 rounded-xl bg-gold-sheen px-6 py-4 text-sm font-extrabold text-[#07090D] shadow-lg shadow-gold-sheen/20 transition hover:scale-105 hover:bg-[#dfa94b]"
               >
-                <span>Agendar Diagnóstico</span>
+                <span>Agendar DiagnÃ³stico</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
 
@@ -97,7 +98,7 @@ export default function HomeInteractivo() {
             Ecosistema Modular
           </span>
           <h2 className="mt-2 text-3xl font-extrabold text-mineral-white sm:text-4xl">
-            Tecnología interactiva adaptada a tu negocio
+            TecnologÃ­a interactiva adaptada a tu negocio
           </h2>
         </div>
 
@@ -108,15 +109,15 @@ export default function HomeInteractivo() {
           >
             <MapPin className="h-8 w-8 text-gold-sheen" />
             <h3 className="mt-4 text-2xl font-bold text-mineral-white">
-              Mapas Interactivos de Lotes & Catálogos en Vivo
+              Mapas Interactivos de Lotes & CatÃ¡logos en Vivo
             </h3>
             <p className="mt-2 text-sm text-silver-sheen">
               Tus clientes tocan cada terreno en vista satelital, ven medidas y precios actualizados desde Google Sheets o Supabase y apartan por WhatsApp al instante.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <span className="rounded-full bg-navajas-deep/80 border border-cyber-jade/30 px-3 py-1 text-xs font-bold text-cyber-jade">● Disponible</span>
-              <span className="rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-400">● Apartado</span>
-              <span className="rounded-full bg-rose-500/20 px-3 py-1 text-xs font-bold text-rose-400">● Vendido</span>
+              <span className="rounded-full bg-navajas-deep/80 border border-cyber-jade/30 px-3 py-1 text-xs font-bold text-cyber-jade">â— Disponible</span>
+              <span className="rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-400">â— Apartado</span>
+              <span className="rounded-full bg-rose-500/20 px-3 py-1 text-xs font-bold text-rose-400">â— Vendido</span>
             </div>
           </motion.div>
 
@@ -126,10 +127,10 @@ export default function HomeInteractivo() {
           >
             <QrCode className="h-8 w-8 text-cyber-jade" />
             <h3 className="mt-4 text-xl font-bold text-mineral-white">
-              Tarjetas de Fidelización Digital QR
+              Tarjetas de FidelizaciÃ³n Digital QR
             </h3>
             <p className="mt-2 text-sm text-silver-sheen">
-              Sistema propio sin rentas mensuales para cafeterías, pizzerías y comercios. Escanea desde el celular del cajero y suma sellos al instante.
+              Sistema propio sin rentas mensuales para cafeterÃ­as, pizzerÃ­as y comercios. Escanea desde el celular del cajero y suma sellos al instante.
             </p>
           </motion.div>
 
@@ -155,16 +156,16 @@ export default function HomeInteractivo() {
               Sitios Web Corporativos & Tiendas de Alta Velocidad
             </h3>
             <p className="mt-2 text-sm text-silver-sheen">
-              Diseño editorial personalizado, animaciones fluidas, pasarelas de pago (Mercado Pago / Stripe) y posicionamiento SEO local en Google.
+              DiseÃ±o editorial personalizado, animaciones fluidas, pasarelas de pago (Mercado Pago / Stripe) y posicionamiento SEO local en Google.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* 3. CARRUSEL DINÁMICO DE PROYECTOS (SUPABASE) */}
+      {/* 3. CARRUSEL DINÃMICO DE PROYECTOS (SUPABASE) */}
       <ProyectosCarrusel />
 
-      {/* 4. SERVICIOS Y AUDITORÍA / PLANES */}
+      {/* 4. SERVICIOS Y AUDITORÃA / PLANES */}
       <ServiciosSection />
       <AuditoriaYPlanes />
 
@@ -172,10 +173,10 @@ export default function HomeInteractivo() {
       <section id="cotizador" className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
         <div className="rounded-3xl border border-gold-sheen/40 bg-obsidian-card p-8 shadow-2xl">
           <span className="text-xs font-bold uppercase tracking-widest text-gold-sheen">
-            Configurador Rápido
+            Configurador RÃ¡pido
           </span>
           <h2 className="mt-2 text-2xl font-extrabold text-mineral-white sm:text-3xl">
-            Arma tu solución digital en 15 segundos
+            Arma tu soluciÃ³n digital en 15 segundos
           </h2>
 
           <p className="mt-6 text-xs font-bold uppercase text-silver-sheen">1. Selecciona tu giro:</p>
@@ -201,16 +202,16 @@ export default function HomeInteractivo() {
           </div>
 
           <p className="mt-6 text-xs font-bold uppercase text-silver-sheen">
-            2. Elige los módulos que necesitas:
+            2. Elige los mÃ³dulos que necesitas:
           </p>
           <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {[
-              'Catálogo / Web Dinámica',
+              'CatÃ¡logo / Web DinÃ¡mica',
               'Mapa Interactivo de Lotes',
-              'Tarjeta de Fidelización QR',
+              'Tarjeta de FidelizaciÃ³n QR',
               'Asistente Virtual con IA',
-              'Pasarela de Pagos en Línea',
-              'Auditoría de Fugas (5 Días)',
+              'Pasarela de Pagos en LÃ­nea',
+              'AuditorÃ­a de Fugas (5 DÃ­as)',
             ].map((mod) => {
               const activo = extras.includes(mod);
               return (
@@ -238,19 +239,19 @@ export default function HomeInteractivo() {
             rel="noreferrer"
             className="mt-8 flex w-full items-center justify-center rounded-xl bg-emerald-600 py-4 text-sm font-extrabold text-mineral-white transition hover:bg-emerald-500"
           >
-            Recibir Cotización Personalizada por WhatsApp →
+            Recibir CotizaciÃ³n Personalizada por WhatsApp â†’
           </a>
         </div>
       </section>
 
-      {/* PIE DE PÁGINA */}
+      {/* PIE DE PÃGINA */}
       <footer className="border-t border-white/10 bg-[#05070A] px-6 py-10 text-center text-xs text-silver-sheen">
         <p className="font-semibold text-slate-300">
-          KAANVA Consultoría Digital • Hablamos claro. Generamos resultados.
+          KAANVA ConsultorÃ­a Digital â€¢ Hablamos claro. Generamos resultados.
         </p>
         <div className="mt-3 flex justify-center gap-6">
           <a href="/privacidad" className="hover:text-gold-sheen">Aviso de Privacidad</a>
-          <a href="/terminos" className="hover:text-gold-sheen">Términos y Condiciones</a>
+          <a href="/terminos" className="hover:text-gold-sheen">TÃ©rminos y Condiciones</a>
           <a href="/admin" className="hover:text-gold-sheen">Acceso Admin</a>
         </div>
       </footer>
