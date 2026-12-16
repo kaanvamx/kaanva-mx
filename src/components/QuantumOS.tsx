@@ -148,10 +148,10 @@ export default function QuantumOS({ onOpenModal }: QuantumOSProps) {
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.4, duration: 0.6 }}
         aria-label="Navegación Espacial KAANVA"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-3xl"
+        className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-50 w-[96%] max-w-3xl pb-[env(safe-area-inset-bottom)]"
       >
         <div className="flex items-center justify-between gap-1.5 rounded-2xl bg-[#0C0E1D]/90 backdrop-blur-xl border border-indigo-500/35 px-2.5 py-2 shadow-[0_12px_40px_rgba(5,6,14,0.9),0_0_24px_rgba(99,102,241,0.28)]">
-          <div className="flex items-center gap-1 overflow-x-auto">
+          <div className="flex items-center gap-0.5 sm:gap-1 overflow-x-auto">
             {NAV_MODULES.map((mod) => {
               const Icon = mod.icon;
               const isActive = activeModule === mod.id;
@@ -160,7 +160,7 @@ export default function QuantumOS({ onOpenModal }: QuantumOSProps) {
                   key={mod.id}
                   type="button"
                   onClick={() => jumpToModule(mod.id)}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                  className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl touch-manipulation text-xs font-semibold whitespace-nowrap transition-all ${
                     isActive
                       ? 'bg-[#131936] text-[#1ED796] border border-[#1ED796]/40 shadow-[0_0_15px_rgba(30,215,150,0.25)]'
                       : 'text-[#A3A8BD] hover:text-[#F4F5F4] hover:bg-white/5'
@@ -176,7 +176,7 @@ export default function QuantumOS({ onOpenModal }: QuantumOSProps) {
             <button
               type="button"
               onClick={nextQuantumJump}
-              className="flex items-center gap-1 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-semibold transition-all"
+              className="hidden sm:flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl touch-manipulation bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-semibold transition-all"
             >
               <span className="hidden md:inline">Siguiente</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -184,7 +184,7 @@ export default function QuantumOS({ onOpenModal }: QuantumOSProps) {
             <button
               type="button"
               onClick={onOpenModal}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D8B46C] text-[#05060E] text-xs font-bold hover:shadow-[0_0_20px_rgba(216,180,108,0.5)] transition-all"
+              className="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl touch-manipulation bg-[#D8B46C] text-[#05060E] text-xs font-bold hover:shadow-[0_0_20px_rgba(216,180,108,0.5)] transition-all"
             >
               <Rocket className="w-3.5 h-3.5" />
               <span>Diagnóstico</span>
