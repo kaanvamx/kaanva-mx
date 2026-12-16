@@ -2,87 +2,90 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { LayoutGrid, MapPin, Bot, CreditCard } from 'lucide-react';
+
+const AI_MODULES = [
+  { title: 'Catálogo / Web Dinámica IA', tag: 'AI Telemetry', icon: LayoutGrid, active: true },
+  { title: 'Mapa Interactivo de Lotes 3D', tag: '98.4% IA • Ready', icon: MapPin, active: false },
+  { title: 'Asistente Virtual IA 24/7', tag: 'NLP • WhatsApp', icon: Bot, active: false },
+  { title: 'Pasarela de Pagos FinTech', tag: 'Stripe • SPEI', icon: CreditCard, active: false },
+];
 
 export default function QuantumCoreHero() {
-  const nodes = [
-    { cx: 130, cy: 36, r: 4, c: '#1ED796' },
-    { cx: 206, cy: 76, r: 4.5, c: '#818CF8' },
-    { cx: 212, cy: 168, r: 4, c: '#1ED796' },
-    { cx: 130, cy: 222, r: 4.5, c: '#D8B46C' },
-    { cx: 48, cy: 168, r: 4, c: '#818CF8' },
-    { cx: 54, cy: 76, r: 4.5, c: '#1ED796' },
-    { cx: 130, cy: 84, r: 3.5, c: '#F4F5F4' },
-    { cx: 172, cy: 130, r: 3.5, c: '#1ED796' },
-    { cx: 88, cy: 130, r: 3.5, c: '#818CF8' },
-    { cx: 130, cy: 174, r: 3.5, c: '#1ED796' },
-  ];
-
-  const links = [ [ 0, 1 ], [ 1, 2 ], [ 2, 3 ], [ 3, 4 ], [ 4, 5 ], [ 5, 0 ], [ 0, 6 ], [ 1, 6 ], [ 1, 7 ], [ 2, 7 ], [ 2, 9 ], [ 3, 9 ], [ 3, 8 ], [ 4, 9 ], [ 5, 8 ], [ 5, 6 ], [ 6, 7 ], [ 7, 9 ], [ 9, 8 ], [ 8, 6 ] ];
-
   return (
-    <div className="relative z-20 flex flex-col items-center justify-center py-2 select-none">
-      <div className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-[#6366F1]/35 via-[#1ED796]/25 to-[#D8B46C]/15 blur-3xl pointer-events-none" />
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ repeat: Infinity, duration: 28, ease: 'linear' }}
-        className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-dashed border-[#1ED796]/35 pointer-events-none"
-      />
-      <motion.div
-        animate={{ rotate: -360 }}
-        transition={{ repeat: Infinity, duration: 19, ease: 'linear' }}
-        className="absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full border border-[#818CF8]/45 pointer-events-none"
-      />
-      <motion.svg
-        animate={{ y: [-7, 7, -7], scale: [0.98, 1.02, 0.98] }}
-        transition={{ repeat: Infinity, duration: 5.5, ease: 'easeInOut' }}
-        viewBox="0 0 260 260"
-        className="relative z-10 w-60 h-60 sm:w-72 sm:h-72 drop-shadow-[0_0_28px_rgba(99,102,241,0.55)]"
-        fill="none"
-      >
-        <defs>
-          <linearGradient id="neuralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1ED796" stopOpacity="0.9" />
-            <stop offset="50%" stopColor="#818CF8" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#D8B46C" stopOpacity="0.85" />
-          </linearGradient>
-          <radialGradient id="corePulse" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#F4F5F4" stopOpacity="1" />
-            <stop offset="35%" stopColor="#1ED796" stopOpacity="0.8" />
-            <stop offset="70%" stopColor="#6366F1" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
-          </radialGradient>
-        </defs>
+    <div className="relative z-20 flex flex-col items-center w-full select-none">
+      {/* CUBO / POLIEDRO NEURONAL HOLOGRÁFICO + TELEMETRÍA 99.4% */}
+      <div className="relative w-full max-w-sm h-64 sm:h-72 flex items-center justify-center">
+        <div className="absolute w-56 h-56 rounded-full bg-gradient-to-tr from-[#6366F1]/35 via-[#1ED796]/25 to-transparent blur-3xl pointer-events-none" />
 
-        <ellipse cx="130" cy="130" rx="108" ry="42" transform="rotate(-24 130 130)" stroke="url(#neuralGrad)" strokeWidth="1.2" strokeOpacity="0.6" />
-        <ellipse cx="130" cy="130" rx="108" ry="42" transform="rotate(24 130 130)" stroke="url(#neuralGrad)" strokeWidth="1.2" strokeOpacity="0.6" />
+        {/* Etiqueta flotante superior derecha idéntica al modelo */}
+        <div className="absolute top-5 right-2 sm:right-4 z-20 flex flex-col items-end">
+          <span className="text-sm font-extrabold text-[#F4F5F4] tracking-tight">99.4%</span>
+          <span className="text-[10px] font-mono text-[#1ED796] flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1ED796] animate-pulse" />
+            IA • Ready
+          </span>
+        </div>
 
-        {links.map(([a, b], idx) => (
-          <line
-            key={idx}
-            x1={nodes[a].cx}
-            y1={nodes[a].cy}
-            x2={nodes[b].cx}
-            y2={nodes[b].cy}
-            stroke="url(#neuralGrad)"
-            strokeWidth="1.4"
-            strokeOpacity="0.78"
-          />
-        ))}
+        {/* Cubo Isométrico Neuronal 3D */}
+        <motion.svg
+          animate={{ y: [-6, 6, -6], rotate: [0, 4, -4, 0] }}
+          transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
+          viewBox="0 0 240 240"
+          className="w-56 h-56 sm:w-64 sm:h-64 drop-shadow-[0_0_26px_rgba(30,215,150,0.45)]"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="cubeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#1ED796" />
+              <stop offset="55%" stopColor="#818CF8" />
+              <stop offset="100%" stopColor="#D8B46C" />
+            </linearGradient>
+          </defs>
+          {/* Hexágono exterior del cubo */}
+          <polygon points="120,24 202,72 202,168 120,216 38,168 38,72" stroke="url(#cubeGlow)" strokeWidth="2" fill="rgba(99,102,241,0.07)" />
+          {/* Aristas internas 3D */}
+          <line x1="120" y1="24" x2="120" y2="216" stroke="url(#cubeGlow)" strokeWidth="1.4" />
+          <line x1="38" y1="72" x2="202" y2="168" stroke="url(#cubeGlow)" strokeWidth="1.4" />
+          <line x1="202" y1="72" x2="38" y2="168" stroke="url(#cubeGlow)" strokeWidth="1.4" />
+          {/* Cubo interior */}
+          <polygon points="120,62 170,91 170,149 120,178 70,149 70,91" stroke="#1ED796" strokeWidth="1.5" strokeOpacity="0.85" />
+          {/* Nodos en vértices */}
+          {[ [ 120, 24 ], [ 202, 72 ], [ 202, 168 ], [ 120, 216 ], [ 38, 168 ], [ 38, 72 ], [ 120, 62 ], [ 170, 91 ], [ 170, 149 ], [ 120, 178 ], [ 70, 149 ], [ 70, 91 ] ].map(([cx, cy], i) => (
+            <circle key={i} cx={cx} cy={cy} r="3.5" fill={i % 2 === 0 ? '#1ED796' : '#818CF8'} />
+          ))}
+          {/* Núcleo central */}
+          <circle cx="120" cy="120" r="18" fill="rgba(30,215,150,0.22)" stroke="#1ED796" strokeWidth="1.8" />
+          <circle cx="120" cy="120" r="6" fill="#F4F5F4" />
+        </motion.svg>
+      </div>
 
-        {nodes.map((n, idx) => (
-          <g key={idx}>
-            <circle cx={n.cx} cy={n.cy} r={n.r * 2.4} fill={n.c} fillOpacity="0.22" />
-            <circle cx={n.cx} cy={n.cy} r={n.r} fill={n.c} />
-          </g>
-        ))}
-
-        <circle cx="130" cy="130" r="32" fill="url(#corePulse)" />
-        <circle cx="130" cy="130" r="7" fill="#F4F5F4" />
-      </motion.svg>
-
-      <div className="mt-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0C0E1D]/85 backdrop-blur-xl border border-[#1ED796]/35 text-[11px] font-mono text-[#1ED796] shadow-[0_0_20px_rgba(30,215,150,0.2)]">
-        <span className="w-2 h-2 rounded-full bg-[#1ED796] animate-pulse" />
-        <span>NÚCLEO NEURONAL • 99.4% IA READY</span>
+      {/* CARRUSEL HORIZONTAL DESLIZABLE DE MÓDULOS IA */}
+      <div className="w-full overflow-x-auto pb-2 pt-1 flex gap-3 snap-x snap-mandatory">
+        {AI_MODULES.map((mod, idx) => {
+          const Icon = mod.icon;
+          return (
+            <div
+              key={idx}
+              className={`snap-start shrink-0 w-44 sm:w-48 rounded-2xl p-3.5 backdrop-blur-xl border transition-all ${
+                mod.active
+                  ? 'bg-[#0C1424]/90 border-[#1ED796]/55 shadow-[0_0_24px_rgba(30,215,150,0.2)]'
+                  : 'bg-[#0B0E1D]/85 border-white/10'
+              }`}
+            >
+              <div className="flex items-center justify-between mb-2">
+                <Icon className="w-4 h-4 text-[#1ED796]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1ED796]" />
+              </div>
+              <p className="text-xs font-bold text-[#F4F5F4] leading-snug mb-2">
+                {mod.title}
+              </p>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#131936] border border-[#1ED796]/30 text-[10px] font-mono text-[#1ED796]">
+                • {mod.tag}
+              </span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
