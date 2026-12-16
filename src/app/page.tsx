@@ -50,14 +50,14 @@ export default function HomeInteractivo() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold-sheen/40 bg-gold-sheen/10 px-4 py-1.5 text-xs font-semibold text-[#E5B869]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyber-jade/35 bg-navajas-deep/80 text-cyber-jade px-4 py-1.5 text-xs font-semibold text-[#E5B869]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Ingeniería Comercial & Sistemas Web Interactivos</span>
             </div>
 
             <h1 className="mt-6 text-4xl font-black leading-[1.08] tracking-tight text-mineral-white sm:text-6xl">
               Transformamos empresas en{' '}
-              <span className="bg-gradient-to-r from-[#E5B869] via-gold-sheen to-[#389E84] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#E5B869] via-mineral-white to-cyber-jade bg-clip-text text-transparent">
                 máquinas digitales de venta.
               </span>
             </h1>
@@ -114,7 +114,7 @@ export default function HomeInteractivo() {
               Tus clientes tocan cada terreno en vista satelital, ven medidas y precios actualizados desde Google Sheets o Supabase y apartan por WhatsApp al instante.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <span className="rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-400">● Disponible</span>
+              <span className="rounded-full bg-navajas-deep/80 border border-cyber-jade/30 px-3 py-1 text-xs font-bold text-cyber-jade">● Disponible</span>
               <span className="rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-400">● Apartado</span>
               <span className="rounded-full bg-rose-500/20 px-3 py-1 text-xs font-bold text-rose-400">● Vendido</span>
             </div>
@@ -124,7 +124,7 @@ export default function HomeInteractivo() {
             whileHover={{ y: -5 }}
             className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#161D29] to-[#0F131A] p-8 md:col-span-5"
           >
-            <QrCode className="h-8 w-8 text-emerald-400" />
+            <QrCode className="h-8 w-8 text-cyber-jade" />
             <h3 className="mt-4 text-xl font-bold text-mineral-white">
               Tarjetas de Fidelización Digital QR
             </h3>
@@ -150,7 +150,7 @@ export default function HomeInteractivo() {
             whileHover={{ y: -5 }}
             className="rounded-3xl border border-white/10 bg-gradient-to-tr from-[#11161F] via-[#15221E] to-[#11161F] p-8 md:col-span-7"
           >
-            <Layers className="h-8 w-8 text-emerald-400" />
+            <Layers className="h-8 w-8 text-cyber-jade" />
             <h3 className="mt-4 text-2xl font-bold text-mineral-white">
               Sitios Web Corporativos & Tiendas de Alta Velocidad
             </h3>
@@ -225,7 +225,7 @@ export default function HomeInteractivo() {
                 >
                   <span>{mod}</span>
                   <CheckCircle2
-                    className={`h-4 w-4 ${activo ? 'text-emerald-400' : 'text-slate-600'}`}
+                    className={`h-4 w-4 ${activo ? 'text-cyber-jade' : 'text-slate-600'}`}
                   />
                 </button>
               );

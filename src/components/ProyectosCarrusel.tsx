@@ -116,7 +116,7 @@ export default function ProyectosCarrusel() {
               <p className="mt-3 text-sm leading-relaxed text-slate-300">{actual.descripcion}</p>
 
               <div className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-semibold text-emerald-300">
-                <Award className="h-4 w-4 shrink-0 text-emerald-400" />
+                <Award className="h-4 w-4 shrink-0 text-cyber-jade" />
                 <span>{actual.resultado_metrica}</span>
               </div>
             </div>

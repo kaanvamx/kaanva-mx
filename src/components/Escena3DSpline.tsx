@@ -16,7 +16,7 @@ export default function Escena3DSpline({
     <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#141922] via-[#0E1218] to-[#090B0F] p-5 shadow-2xl">
       <div className="flex items-center justify-between border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="h-2.5 w-2.5 rounded-full bg-cyber-jade animate-pulse" />
           <span className="font-mono text-[11px] text-slate-300">ENTORNO INTERACTIVO • OAXACA</span>
         </div>
         <Cpu className="h-4 w-4 text-gold-sheen" />
@@ -60,7 +60,7 @@ export default function Escena3DSpline({
         </div>
         <div className="rounded-xl border border-white/10 bg-white/5 p-3">
           <p className="text-[11px] text-silver-sheen">Conversión Activa</p>
-          <p className="text-lg font-black text-emerald-400">WhatsApp + IA</p>
+          <p className="text-lg font-black text-cyber-jade">WhatsApp + IA</p>
         </div>
       </div>
     </div>
