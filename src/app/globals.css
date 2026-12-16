@@ -56,3 +56,13 @@ section, footer, .obsidian-card {
 .obsidian-card {
   background: linear-gradient(145deg, rgba(12, 14, 29, 0.96), rgba(19, 25, 54, 0.92)) !important;
 }
+@media (max-width: 768px) {
+  .obsidian-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  section {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 600px;
+  }
+}

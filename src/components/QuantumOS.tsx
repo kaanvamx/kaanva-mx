@@ -27,6 +27,7 @@ export default function QuantumOS({ onOpenModal }: QuantumOSProps) {
         y: (e.clientY / window.innerHeight) * 100,
       });
     };
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     window.addEventListener('mousemove', handleMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMove);
   }, []);
@@ -78,12 +79,12 @@ export default function QuantumOS({ onOpenModal }: QuantumOSProps) {
         <motion.div
           animate={{ x: [-40, 40, -40], y: [-20, 30, -20], scale: [1, 1.15, 1] }}
           transition={{ repeat: Infinity, duration: 14, ease: 'easeInOut' }}
-          className="absolute -top-32 left-1/4 h-[480px] w-[680px] rounded-full bg-[#6366F1]/25 blur-[120px]"
+          className="absolute -top-32 left-1/4 h-[480px] w-[680px] rounded-full bg-[#6366F1]/25 blur-3xl transform-gpu"
         />
         <motion.div
           animate={{ x: [30, -50, 30], y: [20, -30, 20], scale: [1.1, 0.95, 1.1] }}
           transition={{ repeat: Infinity, duration: 16, ease: 'easeInOut' }}
-          className="absolute top-1/3 -right-24 h-[440px] w-[540px] rounded-full bg-[#1ED796]/18 blur-[120px]"
+          className="absolute top-1/3 -right-24 h-[440px] w-[540px] rounded-full bg-[#1ED796]/18 blur-3xl transform-gpu"
         />
         <svg
           viewBox="0 0 1440 900"
