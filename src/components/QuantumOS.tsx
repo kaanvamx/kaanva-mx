@@ -66,7 +66,7 @@ export default function QuantumOS({ onOpenModal }: QuantumOSProps) {
   return (
     <>
       <div
-        className="fixed inset-0 z-0 overflow-hidden bg-[#05060E] pointer-events-none select-none"
+        className="fixed inset-0 -z-10 overflow-hidden bg-[#05060E] pointer-events-none select-none"
         aria-hidden="true"
       >
         <div
