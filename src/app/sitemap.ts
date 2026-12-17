@@ -1,28 +1,10 @@
-// Archivo 2: src/app/sitemap.ts
-import type { MetadataRoute } from 'next';
+﻿import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://kaanva-mx.vercel.app';
-  const lastModified = new Date();
-
+  const base = "https://vercel.app";
   return [
-    {
-      url: baseUrl,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/privacidad`,
-      lastModified,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terminos`,
-      lastModified,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
+    { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/privacidad`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.4 },
+    { url: `${base}/terminos`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.4 },
   ];
 }
