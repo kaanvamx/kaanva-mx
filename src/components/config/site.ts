@@ -12,6 +12,7 @@ export const SITE_CONFIG = {
   whatsappNumero: "5219531285659",
   whatsappDisplay: "+52 953 128 5659",
   correo: "kaanvamx@gmail.com",
+  email: "kaanvamx@gmail.com",
   ubicacion: "Región Mixteca de Oaxaca, México",
   horario: "Lunes a Viernes, 9:00 a 18:00 hrs.",
   waLink: (texto: string) =>
@@ -54,5 +55,6 @@ export const SITE_CONFIG = {
     },
   ],
 };
+
 
 
