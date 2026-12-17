@@ -1,4 +1,4 @@
-// Archivo 1: src/app/robots.ts
+﻿// Archivo 1: src/app/robots.ts
 import type { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
@@ -14,3 +14,5 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: `${baseUrl}/sitemap.xml`,
   };
 }
+
+

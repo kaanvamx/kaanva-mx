@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, Inter } from 'next/font/google';
 import './globals.css';
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   keywords: [
     'consultoría digital Oaxaca',
     'diseño web Oaxaca',
-    'páginas web Tlaxiaco',
+    'páginas web Región Mixteca de Oaxaca',
     'automatización WhatsApp CRM',
     'marketing digital Oaxaca',
     'KAANVA',
@@ -61,3 +61,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+

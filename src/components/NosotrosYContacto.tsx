@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
@@ -132,7 +132,7 @@ export default function NosotrosYContacto({ soloNosotros, soloContacto }: Props)
               <div className="mt-6 space-y-3 text-xs text-slate-300">
                 <p className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-gold-sheen" /> WhatsApp Directo: +52 953 128 5659</p>
                 <p className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-gold-sheen" /> Correo Oficial: kaanvamx@gmail.com</p>
-                <p className="flex items-center gap-2.5"><MapPin className="h-4 w-4 text-gold-sheen" /> Heroica Ciudad de Tlaxiaco / Oaxaca, México</p>
+                <p className="flex items-center gap-2.5"><MapPin className="h-4 w-4 text-gold-sheen" /> Región Mixteca de Oaxaca / Oaxaca, México</p>
                 <p className="flex items-center gap-2.5"><Clock className="h-4 w-4 text-gold-sheen" /> Lunes a Viernes, 9:00 a 18:00 hrs.</p>
               </div>
             </div>
@@ -192,3 +192,4 @@ export default function NosotrosYContacto({ soloNosotros, soloContacto }: Props)
     </>
   );
 }
+
