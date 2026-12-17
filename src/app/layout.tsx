@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-kaanva.png",
+        url: "/og-kaanva.jpg",
         width: 1200,
         height: 630,
         alt: "KAANVA.MX Consultoría Digital Oaxaca",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KAANVA.MX | Consultoría Digital en Oaxaca",
     description: "Sitios web, catálogos automatizados, CRM y estrategia comercial.",
-    images: ["/og-kaanva.png"],
+    images: ["/og-kaanva.jpg"],
   },
 };
 
@@ -100,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
 
 
 
