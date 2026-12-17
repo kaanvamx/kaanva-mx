@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vista Celular — Reactor Cuántico Ancestral | KAANVA</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+  body{background:#020308;color:#F4F5F4;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+  .label{font:11px monospace;color:#1ED796;margin-bottom:10px;letter-spacing:.12em}
+  /* MARCO DE CELULAR 390x820 */
+  .phone{width:385px;max-width:100%;height:790px;background:#05060E;border:3px solid #1E2448;border-radius:42px;overflow:hidden;position:relative;box-shadow:0 25px 70px #000,0 0 40px #1ED79622;display:flex;flex-direction:column}
+  .notch{width:130px;height:22px;background:#020308;border-radius:0 0 16px 16px;margin:0 auto}
+  /* FONDO GRECAS MITLA + VACÍO CUÁNTICO */
+  .screen{flex:1;overflow-y:auto;padding:12px 16px 100px;background-image:radial-gradient(circle at 50% 28%,#1ED79624,transparent 52%),repeating-linear-gradient(45deg,#D8B46C0a 0 10px,transparent 10px 20px),repeating-linear-gradient(-45deg,#1ED79608 0 10px,transparent 10px 20px)}
+  .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #D8B46C33}
+  .pill{font:10px monospace;color:#1ED796;background:#131936;border:1px solid #1ED79655;padding:4px 10px;border-radius:99px}
+  h1{font-size:24px;line-height:1.15;margin-top:12px;text-align:center}
+  /* INTERRUPTOR SUPERPOSICIÓN CUÁNTICA */
+  .q-switch{display:grid;grid-template-columns:1fr 1fr;background:#0C0E1D;border:1px solid #D8B46C66;border-radius:99px;padding:3px;margin:12px 0}
+  .q-switch button{border:none;background:none;color:#A3A8BD;padding:7px 8px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer}
+  .q-switch button.on{background:#1ED796;color:#05060E}
+  /* MONOLITO CÚBIT INTERACTIVO */
+  .monolith-box{position:relative;height:175px;display:flex;align-items:center;justify-content:center;margin:4px 0}
+  .diamond{width:122px;height:122px;border:2px solid #D8B46C;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px #D8B46C44,inset 0 0 20px #1ED79633;transition:.45s;cursor:pointer}
+  .diamond.active{border-color:#1ED796;transform:rotate(225deg) scale(1.06);box-shadow:0 0 40px #1ED79677,inset 0 0 25px #D8B46C44}
+  .diamond-inner{width:84px;height:84px;border:1px dashed #1ED796;display:flex;align-items:center;justify-content:center}
+  .diamond-text{transform:rotate(-45deg);font:800 11px monospace;color:#D8B46C;text-align:center;transition:.45s}
+  .diamond.active .diamond-text{transform:rotate(-225deg);color:#1ED796}
+  /* NODOS GEOMÉTRICOS TÁCTILES */
+  .nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  .node{background:#0C0E1Dee;border:1px solid #D8B46C55;border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;transition:.2s}
+  .node.sel{border-color:#1ED796;background:#131936;box-shadow:0 0 16px #1ED79633}
+  .node span{display:block;font-size:16px;margin-bottom:3px}
+  .node b{font-size:11px;color:#F4F5F4}
+  /* PANEL DINÁMICO DE SIMULACIÓN */
+  .hud-card{margin-top:12px;background:linear-gradient(145deg,#0C0E1D,#131936);border:1px solid #6366F155;border-radius:18px;padding:14px}
+  .hud-title{font:10px monospace;color:#D8B46C;letter-spacing:.1em;margin-bottom:6px;display:flex;justify-content:space-between}
+  .cta{width:100%;margin-top:12px;background:linear-gradient(135deg,#C89F53,#E6C784);color:#05060E;border:none;padding:11px;border-radius:99px;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 0 20px #D8B46C55}
+  /* ORBE CUÁNTICO RADIAL EN CELULAR */
+  .orb{position:absolute;bottom:16px;right:16px;display:flex;align-items:center;gap:8px}
+  .orb-pills{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .orb-pills.hide{display:none}
+  .orb-pills button{background:#0B0E1Eee;border:1px solid #1ED79666;color:#F4F5F4;padding:6px 12px;border-radius:99px;font-size:10px;font-weight:700;cursor:pointer}
+  .orb-core{width:54px;height:54px;border-radius:50%;background:#090D1C;border:2px solid #1ED796;color:#1ED796;font:800 9px monospace;cursor:pointer;box-shadow:0 0 24px #1ED79688}
+</style></head><body>
+<div class="label">SIMULADOR MÓVIL (385px) • REACTOR CUÁNTICO & MONOLITO ANCESTRAL</div>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="screen">
+    <div class="top">
+      <div><strong>KAANVA</strong> <span style="font:9px monospace;color:#D8B46C">• CÓDICE IA</span></div>
+      <span class="pill">● CÚBIT |1⟩</span>
+    </div>
+    <h1>Ingeniería Ancestral + <span style="color:#1ED796">IA Cuántica</span></h1>
+    <div class="q-switch">
+      <button id="s0" onclick="setQ(0)">|0⟩ Negocio Lento</button>
+      <button id="s1" class="on" onclick="setQ(1)">|1⟩ Reactor KAANVA</button>
+    </div>
+    <div class="monolith-box">
+      <div id="dia" class="diamond active" onclick="toggleQ()">
+        <div class="diamond-inner"><div id="dtxt" class="diamond-text">NÚCLEO<br>CÚBIT |1⟩</div></div>
+      </div>
+    </div>
+    <div class="nodes">
+      <div class="node sel" onclick="showNode(this,'lotes')"><span>🗺️</span><b>Lotes 3D</b></div>
+      <div class="node" onclick="showNode(this,'bot')"><span>🤖</span><b>Agente IA</b></div>
+      <div class="node" onclick="showNode(this,'cot')"><span>💎</span><b>Cotizar</b></div>
+    </div>
+    <div id="panel" class="hud-card">
+      <div class="hud-title"><span>NODO ACTIVO // LOTES 3D</span><b>EN VIVO</b></div>
+      <p style="font-size:12px;color:#A3A8BD;line-height:1.4">Toca un lote en Oaxaca: <strong style="color:#1ED796">Lote A-01 (200m²) • $185,000 MXN</strong> con ficha PDF automática a WhatsApp.</p>
+      <button class="cta" onclick="alert('Abre WhatsApp con diagnóstico inmediato')">✨ Activar en mi Negocio →</button>
+    </div>
+  </div>
+  <div class="orb">
+    <div id="op" class="orb-pills hide">
+      <button onclick="alert('Vista: Reactor Cuántico')">⚛️ Reactor</button>
+      <button onclick="alert('Vista: Casos Oaxaca')">🧭 Proyectos</button>
+      <button onclick="alert('Vista: Niveles')">💎 Planes</button>
+    </div>
+    <button class="orb-core" onclick="document.getElementById('op').classList.toggle('hide')">ORBE<br>IA</button>
+  </div>
+</div>
+<script>
+  let q=1;
+  function setQ(v){
+    q=v;
+    document.getElementById('dia').classList.toggle('active',v===1);
+    document.getElementById('s0').classList.toggle('on',v===0);
+    document.getElementById('s1').classList.toggle('on',v===1);
+    document.getElementById('dtxt').innerHTML=v?'NÚCLEO<br>CÚBIT |1⟩':'ESTADO<br>CLÁSICO |0⟩';
+  }
+  function toggleQ(){setQ(q?0:1)}
+  function showNode(el,type){
+    document.querySelectorAll('.node').forEach(n=>n.classList.remove('sel'));
+    el.classList.add('sel');
+    const data={
+      lotes:['NODO ACTIVO // LOTES 3D','Toca un lote en Oaxaca: <strong style="color:#1ED796">Lote A-01 (200m²) • $185,000 MXN</strong> con ficha PDF automática a WhatsApp.'],
+      bot:['NODO ACTIVO // AGENTE IA 24/7','<strong style="color:#1ED796">IA KAANVA:</strong> "Hola, sí tenemos 12 MSI sin intereses. ¿Te mando la ubicación por WhatsApp?"'],
+      cot:['NODO ACTIVO // COTIZADOR CUÁNTICO','Ecosistema Web + Mapa + Agente IA desde <strong style="color:#D8B46C">$12,900 MXN</strong> listo en 7 días.']
+    };
+    document.getElementById('panel').innerHTML=`<div class="hud-title"><span>${data[type][0]}</span><b>EN VIVO</b></div><p style="font-size:12px;color:#A3A8BD;line-height:1.4">${data[type][1]}</p><button class="cta" onclick="alert('Abre WhatsApp con diagnóstico inmediato')">✨ Activar en mi Negocio →</button>`;
+  }
+</script></body></html>

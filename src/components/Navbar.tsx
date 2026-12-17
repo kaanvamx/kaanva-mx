@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, X } from 'lucide-react';
+import KaanvaLogo from './KaanvaLogo';
 
 interface NavbarProps {
   onOpenModal: () => void;
@@ -52,31 +53,11 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           )}
           <span className="hidden sm:inline">Menú</span>
         </button>
-
-        {/* Derecha: Logotipo animado con regreso al inicio */}
-        <a
-          href="#inicio"
-          className="group flex items-center gap-2.5 text-right focus:outline-none"
-        >
-          <div>
-            <span className="block text-lg font-extrabold tracking-widest text-mineral-white transition group-hover:text-gold-sheen">
-              KAANVA
-            </span>
-            <span className="block text-[9px] uppercase tracking-[0.2em] text-silver-sheen">
-              Consultoría Digital
-            </span>
-          </div>
-          <motion.div
-            whileHover={{ rotate: 90 }}
-            transition={{ duration: 0.4 }}
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-gold-sheen/60 bg-[#1A2026] text-gold-sheen"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M4 4H20V20H8V8H16V16H12" stroke="currentColor" strokeWidth="2.2" />
-            </svg>
-          </motion.div>
+        {/* Derecha: Nuevo Logotipo Vectorial KAANVA */}
+        <a href="#inicio" className="focus:outline-none">
+          <KaanvaLogo />
         </a>
-      </div>
+        </div>
 
       {/* Menú Desplegable con estética de Cantera Tallada */}
       <AnimatePresence>

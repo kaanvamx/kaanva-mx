@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Celular 2 — Lienzo Espacial | KAANVA</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+  body{background:#020308;color:#F4F5F4;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+  .label{font:11px monospace;color:#1ED796;margin-bottom:10px;letter-spacing:.1em}
+  .phone{width:385px;max-width:100%;height:790px;background:#05060E;border:3px solid #1E2448;border-radius:42px;overflow:hidden;position:relative;box-shadow:0 25px 70px #000,0 0 40px #6366F133;display:flex;flex-direction:column}
+  .notch{width:130px;height:22px;background:#020308;border-radius:0 0 16px 16px;margin:0 auto;z-index:20}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#05060Edd;border-bottom:1px solid #6366F144;z-index:20}
+  .space{flex:1;position:relative;overflow:hidden;background-image:radial-gradient(#6366F155 1.2px,transparent 1.2px);background-size:26px 26px}
+  .canvas{width:620px;height:680px;position:absolute;top:0;left:0;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+  .glass{position:absolute;width:235px;background:rgba(19,25,54,.86);backdrop-filter:blur(14px);border:1px solid #1ED79666;border-radius:20px;padding:16px;box-shadow:0 15px 35px #000b}
+  .glass b{color:#1ED796;font-size:13px;display:block;margin-bottom:4px}
+  .glass p{font-size:11px;color:#A3A8BD;line-height:1.4}
+  .dock{position:absolute;bottom:16px;left:14px;right:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#0C0E1Dee;border:1px solid #1ED79655;padding:5px;border-radius:99px;z-index:20}
+  .dock button{background:none;border:none;color:#F4F5F4;padding:8px 4px;border-radius:99px;font-size:10px;font-weight:700;cursor:pointer}
+  .dock button.on{background:#1ED796;color:#05060E}
+</style></head><body>
+<div class="label">SIMULADOR MÓVIL (385px) • OPCIÓN 2: LIENZO ESPACIAL</div>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="top"><strong>KAANVA • SPATIAL OS</strong><span style="font:10px monospace;color:#1ED796">● VISTA LIBRE</span></div>
+  <div class="space">
+    <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.35"><line x1="120" y1="130" x2="260" y2="320" stroke="#1ED796" stroke-dasharray="4"/><line x1="260" y1="320" x2="140" y2="500" stroke="#D8B46C" stroke-dasharray="4"/></svg>
+    <div id="cv" class="canvas" style="transform:translate(-15px,10px)">
+      <div class="glass" style="top:30px;left:35px"><b>⚛️ 01. Núcleo IA Oaxaca</b><p>Arquitectura Edge ultrarrápida diseñada para convertir visitantes en clientes reales.</p></div>
+      <div class="glass" style="top:210px;left:185px;border-color:#818CF8"><b>🗺️ 02. Mapas de Lotes 3D</b><p>Planos interactivos táctiles con disponibilidad y apartado por WhatsApp.</p></div>
+      <div class="glass" style="top:395px;left:45px;border-color:#D8B46C"><b style="color:#D8B46C">✨ 03. Cotizador & Bot 24/7</b><p>Calcula tu ecosistema en segundos y agenda tu diagnóstico inmediato.</p></div>
+    </div>
+  </div>
+  <div class="dock">
+    <button class="on" onclick="pan(this,-15,10)">Núcleo</button>
+    <button onclick="pan(this,-165,-140)">Lotes 3D</button>
+    <button onclick="pan(this,-25,-310)">Cotizar</button>
+    <button onclick="alert('Abre WhatsApp directo')">WhatsApp</button>
+  </div>
+</div>
+<script>
+  function pan(btn,x,y){
+    document.querySelectorAll('.dock button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById('cv').style.transform=`translate(${x}px,${y}px)`;
+  }
+</script></body></html>
